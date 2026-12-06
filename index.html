@@ -54,6 +54,10 @@
     <div class="main-col" id="top">
       <header class="topbar">
         <div class="topbar-left">
+          <a href="#top" class="brand mobile-brand" data-mobile-nav="home">
+            <span class="brand-grid"><span></span><span></span><span></span><span></span></span>
+            <span class="brand-text-sm">A&amp;I Academy</span>
+          </a>
           <span class="crumb">A&amp;I Academy &bull; ICSE 10 Maths (511)</span>
           <button class="top-search-pill" id="topSearchBtn">
             <span>&#128269; Search chapters, PYQs, tests</span>
@@ -61,7 +65,7 @@
           </button>
         </div>
         <div class="topbar-right">
-          <span class="status-pill"><span class="status-dot"></span>2027 Board Ready</span>
+          <span class="status-pill"><span class="status-dot"></span><span class="status-text">2027 Ready</span></span>
           <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Theme">&#9788;</button>
           <a class="icon-btn" href="https://github.com/GitIshteaque/icse-class-10-maths-2027-ani-academy" target="_blank" rel="noopener" title="Open GitHub Repository">&#8599;</a>
         </div>
@@ -84,9 +88,8 @@
             <div class="hero-cta">
               <button class="btn-inv" id="heroViewEbookBtn">&#128214; View Complete A–Z eBook</button>
               <a class="btn-yellow" href="./04_Most_Predicted_Paper_2027/ICSE_2027_Maths_Most_Predicted_Paper_and_Analysis.pdf" download>&#11015; Download 2027 Predicted Paper</a>
-              <a class="btn-sec" href="#about-ani">Founder &amp; A&amp;I Details</a>
+              <button class="btn-sec" data-mobile-nav="ani">Founder &amp; A&amp;I Details</button>
             </div>
-            <div class="chip-row" id="quickFilterChips"></div>
           </div>
 
           <div class="hero-right">
@@ -206,12 +209,12 @@
   </div>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav">
-    <button class="m-tab" data-view-mode="all">&#8962;<span>Home</span></button>
-    <a class="m-tab" href="#browseGrid">&#9783;<span>Browse</span></a>
-    <button class="m-tab m-search" id="mobileSearchBtn">&#128269;<span>Search</span></button>
-    <button class="m-tab" data-view-mode="favorites">&#9733;<span>Saved</span></button>
-    <a class="m-tab" href="#about-ani">&#9432;<span>A&amp;I</span></a>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="m-tab active" data-mobile-nav="home">&#8962;<span>Home</span></button>
+    <button class="m-tab" data-mobile-nav="browse">&#9783;<span>Browse</span></button>
+    <button class="m-tab" id="mobileSearchBtn" data-mobile-nav="search">&#128269;<span>Search</span></button>
+    <button class="m-tab" data-mobile-nav="saved">&#9733;<span>Saved</span></button>
+    <button class="m-tab" data-mobile-nav="ani">&#9432;<span>A&amp;I</span></button>
   </nav>
 
   <!-- In-Site Fast PDF.js & Text Viewer Modal -->
@@ -247,7 +250,7 @@
       <div class="search-input-wrap">
         <span>&#128269;</span>
         <input type="text" id="searchInput" placeholder="Search any chapter, PYQ, RTP, MTP, eBook, or raw file…" autocomplete="off" />
-        <button class="kbd" id="searchCloseBtn">ESC</button>
+        <button class="icon-btn" id="searchCloseBtn" title="Close">&#10005;</button>
       </div>
       <div class="search-results" id="searchResults"></div>
     </div>

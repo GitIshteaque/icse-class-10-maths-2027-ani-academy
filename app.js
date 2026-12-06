@@ -349,8 +349,63 @@
     }
   }
 
+  function setMobileNavActive(key) {
+    document.querySelectorAll('#mobileNav .m-tab').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-mobile-nav') === key);
+    });
+  }
+
+  function handleMobileNav(key) {
+    if (key === 'search') {
+      openSearch();
+      return;
+    }
+    if (key === 'home') {
+      viewMode = 'all';
+      activeTab = 'OVERVIEW';
+      renderTabs();
+      renderCatalog();
+      setMobileNavActive('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (key === 'browse') {
+      viewMode = 'all';
+      activeTab = 'OVERVIEW';
+      renderTabs();
+      renderCatalog();
+      setMobileNavActive('browse');
+      const ov = document.getElementById('overviewSection');
+      if (ov) ov.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (key === 'saved') {
+      viewMode = 'favorites';
+      renderTabs();
+      renderCatalog();
+      setMobileNavActive('saved');
+      const tb = document.getElementById('tabBar');
+      if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (key === 'ani') {
+      viewMode = 'all';
+      renderTabs();
+      renderCatalog();
+      setMobileNavActive('ani');
+      const ani = document.getElementById('about-ani');
+      if (ani) ani.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   // Event Delegation
   document.addEventListener('click', (e) => {
+    const mobileBtn = e.target.closest('[data-mobile-nav]');
+    if (mobileBtn) {
+      e.preventDefault();
+      handleMobileNav(mobileBtn.getAttribute('data-mobile-nav'));
+      return;
+    }
     const viewBtn = e.target.closest('[data-view], [data-open-path]');
     if (viewBtn) {
       const p = viewBtn.getAttribute('data-view') || viewBtn.getAttribute('data-open-path');
@@ -412,10 +467,16 @@
 
   document.getElementById('sbSearchBtn').addEventListener('click', openSearch);
   document.getElementById('topSearchBtn').addEventListener('click', openSearch);
-  document.getElementById('mobileSearchBtn').addEventListener('click', openSearch);
   document.getElementById('searchCloseBtn').addEventListener('click', closeSearch);
   document.getElementById('viewerCloseBtn').addEventListener('click', closeViewer);
   document.getElementById('searchInput').addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (!pdfDoc) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => renderPdfPage(pdfPageNum), 160);
+  });
 
   document.getElementById('viewerModal').addEventListener('click', (e) => {
     if (e.target.id === 'viewerModal') closeViewer();
