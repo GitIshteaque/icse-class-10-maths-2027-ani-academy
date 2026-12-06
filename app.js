@@ -21,13 +21,21 @@
   let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
   let recent = JSON.parse(localStorage.getItem(REC_KEY) || '[]');
   let viewMode = 'all'; // 'all' | 'favorites' | 'recent'
-  let activeCatFilter = 'ALL';
+  let activeTab = 'OVERVIEW'; // 'OVERVIEW' | 'ALL' | category.id
+
+  // PDF.js state
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  let pdfDoc = null;
+  let pdfPageNum = 1;
+  let pdfScaleMul = 1.0;
+  let pdfRenderToken = 0;
 
   const fmtSize = (b) => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
   const fmtName = (name) => name.replace(/\.pdf$/i, '').replace(/_/g, ' ');
   const fileExt = (name) => name.split('.').pop().toUpperCase();
   const safeHref = (path) => './' + path.split('/').map(encodeURIComponent).join('/');
-
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function saveFavs() {
@@ -51,35 +59,48 @@
     const el = document.getElementById('sbCats');
     el.innerHTML = CATEGORIES.map((c) => {
       const count = FILES.filter((f) => f.folder === c.id).length;
-      return `<a class="sb-cat" href="#cat-${c.id}" data-jump="${c.id}">
+      return `<button class="sb-cat" data-tab="${c.id}">
         <span class="sb-cat-left">
           <span class="sb-cat-dot" style="background:${c.color}">${c.num}</span>
           <span class="sb-cat-name">${esc(c.short)}</span>
         </span>
         <span class="sb-cat-count">${count}</span>
-      </a>`;
+      </button>`;
     }).join('');
   }
 
-  function renderChips() {
-    const el = document.getElementById('quickFilterChips');
-    const chips = [{ id: 'ALL', label: `All ${FILES.length} Files` }, ...CATEGORIES.map((c) => ({ id: c.id, label: c.short }))];
-    el.innerHTML = chips.map((ch) =>
-      `<button class="chip ${activeCatFilter === ch.id ? 'active' : ''}" data-chip="${ch.id}">${esc(ch.label)}</button>`
+  function renderTabs() {
+    const tabs = [
+      { id: 'OVERVIEW', label: 'Overview', color: 'var(--yellow)' },
+      ...CATEGORIES.map((c) => ({ id: c.id, label: `${c.num} ${c.short}`, color: c.color })),
+      { id: 'ALL', label: `All (${FILES.length})`, color: 'var(--surface-2)' },
+    ];
+    document.getElementById('tabBar').innerHTML = tabs.map((t) =>
+      `<button class="tab-pill ${viewMode === 'all' && activeTab === t.id ? 'active' : ''}" data-tab="${t.id}" role="tab">
+        <span class="tab-dot" style="background:${t.color}"></span>
+        <span>${esc(t.label)}</span>
+      </button>`
     ).join('');
+
+    const chipsEl = document.getElementById('quickFilterChips');
+    if (chipsEl) {
+      chipsEl.innerHTML = tabs.slice(0, 7).map((t) =>
+        `<button class="chip ${viewMode === 'all' && activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${esc(t.label)}</button>`
+      ).join('');
+    }
   }
 
   function renderBrowseGrid() {
     const el = document.getElementById('browseGrid');
     el.innerHTML = CATEGORIES.map((c) => {
       const count = FILES.filter((f) => f.folder === c.id).length;
-      return `<a class="browse-tile" href="#cat-${c.id}" data-jump="${c.id}">
+      return `<button class="browse-tile" data-tab="${c.id}" style="text-align:left;">
         <div class="browse-top">
           <span class="sb-cat-dot" style="background:${c.color}">${c.num}</span>
           <span class="browse-count">${count}</span>
         </div>
         <div class="browse-name">${esc(c.short)}</div>
-      </a>`;
+      </button>`;
     }).join('');
   }
 
@@ -107,10 +128,11 @@
 
   function renderCatalog() {
     const container = document.getElementById('catalogSections');
+    const overviewEl = document.getElementById('overviewSection');
     const modeTag = document.getElementById('activeModeTag');
 
     if (viewMode === 'favorites') {
-      modeTag.textContent = `Favorites (${favorites.size})`;
+      overviewEl.style.display = 'none';
       const list = FILES.filter((f) => favorites.has(f.path));
       container.innerHTML = `<section class="cat-section">
         <div class="cat-banner" style="background:var(--p-yellow)">
@@ -123,7 +145,7 @@
     }
 
     if (viewMode === 'recent') {
-      modeTag.textContent = `Recent (${recent.length})`;
+      overviewEl.style.display = 'none';
       const byPath = Object.fromEntries(FILES.map((f) => [f.path, f]));
       const list = recent.map((p) => byPath[p]).filter(Boolean);
       container.innerHTML = `<section class="cat-section">
@@ -136,19 +158,37 @@
       return;
     }
 
-    const catsToShow = activeCatFilter === 'ALL' ? CATEGORIES : CATEGORIES.filter((c) => c.id === activeCatFilter);
-    modeTag.textContent = activeCatFilter === 'ALL' ? `Showing All ${FILES.length} Files` : `Filtered: ${catsToShow[0]?.short || ''}`;
+    if (activeTab === 'OVERVIEW') {
+      overviewEl.style.display = 'block';
+      modeTag.textContent = `Overview • ${CATEGORIES.length} Categories`;
+      const featuredCats = CATEGORIES.slice(0, 4);
+      container.innerHTML = featuredCats.map((c) => {
+        const list = FILES.filter((f) => f.folder === c.id);
+        return `<section class="cat-section" id="cat-${c.id}">
+          <div class="cat-banner" style="background:${c.color}">
+            <div class="cat-banner-left">
+              <span class="cat-num">${c.num}</span>
+              <div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div>
+            </div>
+            <div class="cat-banner-right">
+              <span class="cat-big-count">${list.length} ${list.length === 1 ? 'file' : 'files'}</span>
+            </div>
+          </div>
+          <div class="file-grid">${list.map(fileCardHTML).join('')}</div>
+        </section>`;
+      }).join('');
+      return;
+    }
 
+    overviewEl.style.display = 'none';
+    const catsToShow = activeTab === 'ALL' ? CATEGORIES : CATEGORIES.filter((c) => c.id === activeTab);
     container.innerHTML = catsToShow.map((c) => {
       const list = FILES.filter((f) => f.folder === c.id);
       return `<section class="cat-section" id="cat-${c.id}">
         <div class="cat-banner" style="background:${c.color}">
           <div class="cat-banner-left">
             <span class="cat-num">${c.num}</span>
-            <div>
-              <h3>${esc(c.title)}</h3>
-              <p>${esc(c.desc)}</p>
-            </div>
+            <div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div>
           </div>
           <div class="cat-banner-right">
             <span class="cat-big-count">${list.length} ${list.length === 1 ? 'file' : 'files'}</span>
@@ -157,6 +197,40 @@
         <div class="file-grid">${list.map(fileCardHTML).join('')}</div>
       </section>`;
     }).join('');
+  }
+
+  async function renderPdfPage(num) {
+    if (!pdfDoc) return;
+    const token = ++pdfRenderToken;
+    const body = document.getElementById('viewerBody');
+    pdfPageNum = Math.max(1, Math.min(num, pdfDoc.numPages));
+    document.getElementById('pdfPageInfo').textContent = `Page ${pdfPageNum} / ${pdfDoc.numPages}`;
+    document.getElementById('pdfZoomInfo').textContent = `${Math.round(pdfScaleMul * 100)}%`;
+
+    const page = await pdfDoc.getPage(pdfPageNum);
+    if (token !== pdfRenderToken) return;
+
+    const baseViewport = page.getViewport({ scale: 1 });
+    const availWidth = Math.max(280, body.clientWidth - 24);
+    const fitScale = availWidth / baseViewport.width;
+    const renderScale = fitScale * pdfScaleMul;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const viewport = page.getViewport({ scale: renderScale * dpr });
+
+    let canvas = body.querySelector('canvas.pdf-page-canvas');
+    if (!canvas) {
+      body.innerHTML = '';
+      canvas = document.createElement('canvas');
+      canvas.className = 'pdf-page-canvas';
+      body.appendChild(canvas);
+    }
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    canvas.style.width = `${Math.floor(viewport.width / dpr)}px`;
+
+    const ctx = canvas.getContext('2d');
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    body.scrollTop = 0;
   }
 
   async function openViewer(path) {
@@ -170,26 +244,58 @@
     dlBtn.href = href;
     dlBtn.setAttribute('download', f.name);
 
+    const toolbar = document.getElementById('viewerToolbar');
     const body = document.getElementById('viewerBody');
+    document.getElementById('viewerModal').classList.add('open');
+
     if (f.name.toLowerCase().endsWith('.txt')) {
-      body.innerHTML = '<div class="viewer-text">Loading text…</div>';
+      toolbar.style.display = 'none';
+      pdfDoc = null;
+      body.innerHTML = '<div class="pdf-loading">Loading text…</div>';
       try {
         const res = await fetch(href);
         const txt = await res.text();
         const linked = esc(txt).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">$1</a>');
         body.innerHTML = `<div class="viewer-text">${linked}</div>`;
       } catch {
-        body.innerHTML = `<div class="viewer-text">Unable to preview inline. Use "Open Tab" or "Download" above.</div>`;
+        body.innerHTML = `<div class="viewer-text">Unable to preview inline. Use "Tab" or "Download" above.</div>`;
+      }
+      return;
+    }
+
+    if (window.pdfjsLib) {
+      toolbar.style.display = 'flex';
+      pdfDoc = null;
+      pdfPageNum = 1;
+      pdfScaleMul = 1.0;
+      document.getElementById('pdfPageInfo').textContent = 'Loading…';
+      body.innerHTML = '<div class="pdf-loading">Rendering Page 1…</div>';
+      try {
+        const loadingTask = window.pdfjsLib.getDocument({
+          url: href,
+          disableAutoFetch: true,
+          disableStream: false,
+        });
+        pdfDoc = await loadingTask.promise;
+        await renderPdfPage(1);
+      } catch {
+        toolbar.style.display = 'none';
+        body.innerHTML = `<iframe src="${href}#view=FitH" style="width:100%;height:100%;border:0;" title="${esc(f.name)}"></iframe>`;
       }
     } else {
-      body.innerHTML = `<iframe src="${href}#view=FitH" title="${esc(f.name)}"></iframe>`;
+      toolbar.style.display = 'none';
+      body.innerHTML = `<iframe src="${href}#view=FitH" style="width:100%;height:100%;border:0;" title="${esc(f.name)}"></iframe>`;
     }
-    document.getElementById('viewerModal').classList.add('open');
   }
 
   function closeViewer() {
     document.getElementById('viewerModal').classList.remove('open');
     document.getElementById('viewerBody').innerHTML = '';
+    document.getElementById('viewerToolbar').style.display = 'none';
+    if (pdfDoc) {
+      try { pdfDoc.destroy(); } catch {}
+      pdfDoc = null;
+    }
   }
 
   function openSearch() {
@@ -229,6 +335,20 @@
     }).join('');
   }
 
+  function switchTab(tabId) {
+    viewMode = 'all';
+    activeTab = tabId;
+    document.querySelectorAll('.sb-link[data-view-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-view-mode') === 'all');
+    });
+    renderTabs();
+    renderCatalog();
+    const tabBar = document.getElementById('tabBar');
+    if (tabBar && window.scrollY > 360) {
+      tabBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   // Event Delegation
   document.addEventListener('click', (e) => {
     const viewBtn = e.target.closest('[data-view], [data-open-path]');
@@ -251,29 +371,32 @@
       renderCatalog();
       return;
     }
+    const tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) {
+      switchTab(tabBtn.getAttribute('data-tab'));
+      return;
+    }
     const modeBtn = e.target.closest('[data-view-mode]');
     if (modeBtn) {
       viewMode = modeBtn.getAttribute('data-view-mode');
       document.querySelectorAll('.sb-link[data-view-mode]').forEach((b) => b.classList.toggle('active', b === modeBtn));
+      renderTabs();
       renderCatalog();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
     }
-    const chipBtn = e.target.closest('[data-chip]');
-    if (chipBtn) {
-      viewMode = 'all';
-      activeCatFilter = chipBtn.getAttribute('data-chip');
-      renderChips();
-      renderCatalog();
-      return;
-    }
-    const jumpLink = e.target.closest('[data-jump]');
-    if (jumpLink) {
-      viewMode = 'all';
-      activeCatFilter = 'ALL';
-      renderChips();
-      renderCatalog();
-    }
+  });
+
+  document.getElementById('pdfPrevBtn').addEventListener('click', () => {
+    if (pdfDoc && pdfPageNum > 1) renderPdfPage(pdfPageNum - 1);
+  });
+  document.getElementById('pdfNextBtn').addEventListener('click', () => {
+    if (pdfDoc && pdfPageNum < pdfDoc.numPages) renderPdfPage(pdfPageNum + 1);
+  });
+  document.getElementById('pdfZoomInBtn').addEventListener('click', () => {
+    if (pdfDoc) { pdfScaleMul = Math.min(2.2, pdfScaleMul + 0.2); renderPdfPage(pdfPageNum); }
+  });
+  document.getElementById('pdfZoomOutBtn').addEventListener('click', () => {
+    if (pdfDoc) { pdfScaleMul = Math.max(0.6, pdfScaleMul - 0.2); renderPdfPage(pdfPageNum); }
   });
 
   document.getElementById('collapseBtn').addEventListener('click', () => {
@@ -307,6 +430,10 @@
     } else if (e.key === 'Escape') {
       closeViewer();
       closeSearch();
+    } else if (pdfDoc && e.key === 'ArrowRight') {
+      if (pdfPageNum < pdfDoc.numPages) renderPdfPage(pdfPageNum + 1);
+    } else if (pdfDoc && e.key === 'ArrowLeft') {
+      if (pdfPageNum > 1) renderPdfPage(pdfPageNum - 1);
     }
   });
 
@@ -316,7 +443,7 @@
   document.getElementById('favCountBadge').textContent = favorites.size;
   document.getElementById('recCountBadge').textContent = recent.length;
   renderSidebarCats();
-  renderChips();
+  renderTabs();
   renderBrowseGrid();
   renderCatalog();
 })();

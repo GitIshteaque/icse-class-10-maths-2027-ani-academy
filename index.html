@@ -138,14 +138,19 @@
           </div>
         </section>
 
-        <!-- Browse Grid -->
-        <div class="section-head">
-          <h2>Browse All Categories</h2>
-          <span class="fc-tag" id="activeModeTag">Showing All Files</span>
-        </div>
-        <div class="browse-grid" id="browseGrid"></div>
+        <!-- Tab Bar (Tab-Wise Category Navigation) -->
+        <div class="tab-bar" id="tabBar" role="tablist"></div>
 
-        <!-- Dynamic Category Sections -->
+        <!-- Overview Browse Grid (shown on Overview tab) -->
+        <div id="overviewSection">
+          <div class="section-head">
+            <h2>Browse All Categories</h2>
+            <span class="fc-tag" id="activeModeTag">Overview &bull; 10 Categories</span>
+          </div>
+          <div class="browse-grid" id="browseGrid"></div>
+        </div>
+
+        <!-- Dynamic Tab Content -->
         <div id="catalogSections"></div>
 
         <!-- Founder, A&I Academy & A&I Consultancy -->
@@ -209,15 +214,27 @@
     <a class="m-tab" href="#about-ani">&#9432;<span>A&amp;I</span></a>
   </nav>
 
-  <!-- In-Site File Viewer Modal -->
+  <!-- In-Site Fast PDF.js & Text Viewer Modal -->
   <div class="modal-backdrop" id="viewerModal">
     <div class="viewer-modal">
       <div class="viewer-head">
         <div class="viewer-title" id="viewerTitle">Document Preview</div>
         <div class="viewer-actions">
-          <a class="btn-sec" id="viewerNewTabBtn" target="_blank" rel="noopener" style="padding:6px 10px;font-size:12.5px;">Open Tab &#8599;</a>
-          <a class="btn-yellow" id="viewerDlBtn" download style="padding:6px 12px;font-size:12.5px;">&#11015; Download</a>
+          <a class="btn-sec" id="viewerNewTabBtn" target="_blank" rel="noopener" style="padding:6px 10px;font-size:12px;">Tab &#8599;</a>
+          <a class="btn-yellow" id="viewerDlBtn" download style="padding:6px 12px;font-size:12px;">&#11015; Download</a>
           <button class="icon-btn" id="viewerCloseBtn" title="Close (Esc)">&#10005;</button>
+        </div>
+      </div>
+      <div class="viewer-toolbar" id="viewerToolbar" style="display:none;">
+        <div class="viewer-pager">
+          <button class="btn-sec" id="pdfPrevBtn" style="padding:4px 10px;font-size:12px;">&larr; Prev</button>
+          <span id="pdfPageInfo" style="font-family:var(--font-mono);font-weight:700;padding:0 6px;">Page 1 / 1</span>
+          <button class="btn-sec" id="pdfNextBtn" style="padding:4px 10px;font-size:12px;">Next &rarr;</button>
+        </div>
+        <div class="viewer-pager">
+          <button class="btn-sec" id="pdfZoomOutBtn" style="padding:4px 9px;font-size:12px;">&minus;</button>
+          <span id="pdfZoomInfo" style="font-family:var(--font-mono);font-size:12px;">Fit</span>
+          <button class="btn-sec" id="pdfZoomInBtn" style="padding:4px 9px;font-size:12px;">+</button>
         </div>
       </div>
       <div class="viewer-body" id="viewerBody"></div>
@@ -236,6 +253,7 @@
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="./data.js"></script>
   <script src="./app.js"></script>
 </body>
