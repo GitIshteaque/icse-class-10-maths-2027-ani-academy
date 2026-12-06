@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A&amp;I Academy — ICSE Class 10 Mathematics (2027 Master Kit)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="sb-top">
+          <a href="#top" class="brand">
+            <span class="brand-grid"><span></span><span></span><span></span><span></span></span>
+            <span class="brand-text">A&amp;I ACADEMY</span>
+          </a>
+          <button class="icon-btn" id="collapseBtn" title="Toggle Sidebar">&#9776;</button>
+        </div>
+
+        <button class="sb-search" id="sbSearchBtn">
+          <span>Search 74 resources…</span>
+          <kbd class="kbd">Ctrl K</kbd>
+        </button>
+
+        <nav class="sb-nav">
+          <button class="sb-link active" data-view-mode="all"><span>&#8962; Home</span></button>
+          <button class="sb-link" data-view-mode="favorites"><span>&#9733; Favorites</span><kbd class="kbd" id="favCountBadge">0</kbd></button>
+          <button class="sb-link" data-view-mode="recent"><span>&#8635; Recent</span><kbd class="kbd" id="recCountBadge">0</kbd></button>
+        </nav>
+
+        <div class="sb-section-label">Study Library</div>
+      </div>
+
+      <div class="sb-cats" id="sbCats"></div>
+
+      <div class="sb-footer">
+        <a href="./08_Complete_Revision_eBook/ICSE_Class_10_Maths_Complete_Revision_eBook_2027.pdf" download class="btn-yellow">
+          &#11015; Download A–Z eBook
+        </a>
+        <div class="sb-meta-links">
+          <a href="#about-ani">A&amp;I Consultancy</a>
+          <a href="mailto:ishteaqueofficial@gmail.com">Contact</a>
+          <a href="https://github.com/GitIshteaque/icse-class-10-maths-2027-ani-academy" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-col" id="top">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="crumb">A&amp;I Academy &bull; ICSE 10 Maths (511)</span>
+          <button class="top-search-pill" id="topSearchBtn">
+            <span>&#128269; Search chapters, PYQs, tests</span>
+            <kbd class="kbd">Ctrl K</kbd>
+          </button>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill"><span class="status-dot"></span>2027 Board Ready</span>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Theme">&#9788;</button>
+          <a class="icon-btn" href="https://github.com/GitIshteaque/icse-class-10-maths-2027-ani-academy" target="_blank" rel="noopener" title="Open GitHub Repository">&#8599;</a>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- Hero -->
+        <section class="hero">
+          <div>
+            <div class="hero-meta">
+              <span class="meta-pill">&#9679; A&amp;I Academy &bull; A&amp;I Consultancy</span>
+              <span class="meta-pill" id="totalFilesPill">74 Study Resources</span>
+              <span class="meta-pill">View Online &amp; 1-Click Download</span>
+            </div>
+            <h1>Everything you need for 95+ in <mark>ICSE Maths.</mark></h1>
+            <p class="hero-sub">
+              Complete ICSE Class 10 Mathematics (Code 511) repository curated by <b>Ishteaque Ahmed Ishaqui</b> —
+              handwritten A–Z eBook, 21 chapter question banks, 30-mark tests, RTPs, MTPs, 2023–2027 PYQs &amp; raw input papers.
+            </p>
+            <div class="hero-cta">
+              <button class="btn-inv" id="heroViewEbookBtn">&#128214; View Complete A–Z eBook</button>
+              <a class="btn-yellow" href="./04_Most_Predicted_Paper_2027/ICSE_2027_Maths_Most_Predicted_Paper_and_Analysis.pdf" download>&#11015; Download 2027 Predicted Paper</a>
+              <a class="btn-sec" href="#about-ani">Founder &amp; A&amp;I Details</a>
+            </div>
+            <div class="chip-row" id="quickFilterChips"></div>
+          </div>
+
+          <div class="hero-right">
+            <div class="powered-banner">
+              <span>Curated by <b>Ishteaque Ahmed Ishaqui</b></span>
+              <span class="fc-tag">A&amp;I Academy</span>
+            </div>
+            <div class="spot-grid">
+              <button class="spot-card" data-open-path="08_Complete_Revision_eBook/ICSE_Class_10_Maths_Complete_Revision_eBook_2027.pdf">
+                <div class="spot-head">
+                  <span class="spot-icon" style="background:var(--p-yellow)">eB</span>
+                  <span class="fc-tag">42 Pages</span>
+                </div>
+                <div class="spot-title">Complete A–Z Handwritten eBook</div>
+                <div class="spot-desc">All 21 ML Aggarwal chapters, proofs, constructions &amp; 2mm graphs.</div>
+                <div class="spot-foot"><span>View in Site</span><span>&rarr;</span></div>
+              </button>
+
+              <button class="spot-card" data-open-path="04_Most_Predicted_Paper_2027/ICSE_2027_Maths_Most_Predicted_Paper_Solutions.pdf">
+                <div class="spot-head">
+                  <span class="spot-icon" style="background:var(--p-coral)">27</span>
+                  <span class="fc-tag">Exam Pad</span>
+                </div>
+                <div class="spot-title">2027 Most Predicted Solutions</div>
+                <div class="spot-desc">Full step-by-step board answering format with blueprint.</div>
+                <div class="spot-foot"><span>View in Site</span><span>&rarr;</span></div>
+              </button>
+
+              <a class="spot-card" href="#cat-03_Chapterwise_Question_Bank">
+                <div class="spot-head">
+                  <span class="spot-icon" style="background:var(--p-blue)">21</span>
+                  <span class="fc-tag">Ch 1–21</span>
+                </div>
+                <div class="spot-title">Chapterwise Question Banks</div>
+                <div class="spot-desc">High-probability ML Aggarwal &amp; PYQ sets with full solutions.</div>
+                <div class="spot-foot"><span>Browse All</span><span>&rarr;</span></div>
+              </a>
+
+              <a class="spot-card" href="#about-ani">
+                <div class="spot-head">
+                  <span class="spot-icon" style="background:var(--p-mint)">A&amp;I</span>
+                  <span class="fc-tag">Kolkata</span>
+                </div>
+                <div class="spot-title">A&amp;I Academy &amp; Consultancy</div>
+                <div class="spot-desc">Academic mentorship, board prep &amp; digital solutions.</div>
+                <div class="spot-foot"><span>Connect</span><span>&rarr;</span></div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Browse Grid -->
+        <div class="section-head">
+          <h2>Browse All Categories</h2>
+          <span class="fc-tag" id="activeModeTag">Showing All Files</span>
+        </div>
+        <div class="browse-grid" id="browseGrid"></div>
+
+        <!-- Dynamic Category Sections -->
+        <div id="catalogSections"></div>
+
+        <!-- Founder, A&I Academy & A&I Consultancy -->
+        <section id="about-ani" class="cat-section">
+          <div class="cat-banner" style="background: var(--p-lavender);">
+            <div class="cat-banner-left">
+              <span class="cat-num">A&amp;I</span>
+              <div>
+                <h3>A&amp;I Academy &amp; A&amp;I Consultancy</h3>
+                <p>Founded &amp; Directed by Ishteaque Ahmed Ishaqui &bull; ICSE Class 10 Mathematics Master Kit</p>
+              </div>
+            </div>
+            <div class="cat-banner-right">
+              <a class="btn-inv" href="mailto:ishteaqueofficial@gmail.com">Email Founder &rarr;</a>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-card">
+              <h4>&#127891; A&amp;I Academy</h4>
+              <p>Focused ICSE &amp; Commerce academic coaching designed to help Class 10 students master concepts, exam presentation, and score 95+ in Mathematics.</p>
+            </div>
+            <div class="about-card">
+              <h4>&#128188; A&amp;I Consultancy</h4>
+              <p>Academic &amp; professional growth consultancy offering mentorship, portfolio development, and digital education portals.<br><b>Address:</b> 65A/2/1 Tiljala Road, Kolkata, West Bengal.</p>
+            </div>
+            <div class="about-card">
+              <h4>&#9997; Founder &amp; Creator</h4>
+              <p><b>Ishteaque Ahmed Ishaqui</b><br>Email: <a href="mailto:ishteaqueofficial@gmail.com">ishteaqueofficial@gmail.com</a><br>Phone: <a href="tel:+918617273074">+91 86172 73074</a></p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-top">
+            <div>
+              <b style="font-size:17px;">A&amp;I Academy.</b>
+              <span style="color:var(--ink-muted);margin-left:8px;">Open study &amp; exam repository for ICSE Class 10 Mathematics.</span>
+            </div>
+            <a href="./08_Complete_Revision_eBook/ICSE_Class_10_Maths_Complete_Revision_eBook_2027.pdf" download class="btn-yellow">
+              &#11015; Download Complete eBook
+            </a>
+          </div>
+          <div class="footer-credits">
+            Created by <b>Ishteaque Ahmed Ishaqui</b> &bull; Founder &amp; Director, <b>A&amp;I Academy</b> &amp; <b>A&amp;I Consultancy</b> &bull;
+            <a href="mailto:ishteaqueofficial@gmail.com">ishteaqueofficial@gmail.com</a> &bull;
+            <a href="tel:+918617273074">+91 86172 73074</a> &bull;
+            <a href="https://github.com/GitIshteaque/icse-class-10-maths-2027-ani-academy" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <button class="m-tab" data-view-mode="all">&#8962;<span>Home</span></button>
+    <a class="m-tab" href="#browseGrid">&#9783;<span>Browse</span></a>
+    <button class="m-tab m-search" id="mobileSearchBtn">&#128269;<span>Search</span></button>
+    <button class="m-tab" data-view-mode="favorites">&#9733;<span>Saved</span></button>
+    <a class="m-tab" href="#about-ani">&#9432;<span>A&amp;I</span></a>
+  </nav>
+
+  <!-- In-Site File Viewer Modal -->
+  <div class="modal-backdrop" id="viewerModal">
+    <div class="viewer-modal">
+      <div class="viewer-head">
+        <div class="viewer-title" id="viewerTitle">Document Preview</div>
+        <div class="viewer-actions">
+          <a class="btn-sec" id="viewerNewTabBtn" target="_blank" rel="noopener" style="padding:6px 10px;font-size:12.5px;">Open Tab &#8599;</a>
+          <a class="btn-yellow" id="viewerDlBtn" download style="padding:6px 12px;font-size:12.5px;">&#11015; Download</a>
+          <button class="icon-btn" id="viewerCloseBtn" title="Close (Esc)">&#10005;</button>
+        </div>
+      </div>
+      <div class="viewer-body" id="viewerBody"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette Search Modal -->
+  <div class="modal-backdrop" id="searchModal">
+    <div class="search-modal">
+      <div class="search-input-wrap">
+        <span>&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search any chapter, PYQ, RTP, MTP, eBook, or raw file…" autocomplete="off" />
+        <button class="kbd" id="searchCloseBtn">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
