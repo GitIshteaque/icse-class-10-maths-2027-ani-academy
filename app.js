@@ -215,7 +215,8 @@
     const firstPage = await pdfDoc.getPage(1);
     if (token !== pdfRenderToken) return;
     const baseVp = firstPage.getViewport({ scale: 1 });
-    const availWidth = Math.max(280, body.clientWidth - 20);
+    const rawW = body.clientWidth > 0 ? Math.min(body.clientWidth, window.innerWidth) : window.innerWidth;
+    const availWidth = Math.max(260, rawW - 20);
     const fitScale = availWidth / baseVp.width;
     const cssWidth = Math.floor(baseVp.width * fitScale * pdfScaleMul);
     const cssHeight = Math.floor(baseVp.height * fitScale * pdfScaleMul);

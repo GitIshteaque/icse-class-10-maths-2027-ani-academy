@@ -185,6 +185,8 @@ th { background: var(--paper-2); font-size: 12px; text-transform: uppercase; let
   .level-body, .grid { grid-template-columns: 1fr; }
   .topbar { padding: 8px 10px; }
   .brand-text { display: none; }
+  .cs-pill { padding: 4px 8px; font-size: 11px; }
+  .pin-badge { padding: 4px 8px; font-size: 11px; }
 }
 @media (max-width: 960px) and (max-height: 520px) {
   .topbar { position: relative; }

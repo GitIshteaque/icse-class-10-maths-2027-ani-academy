@@ -850,8 +850,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .mobile-brand { display: inline-flex; }
   .crumb { display: none; }
   .top-search-pill { display: none; }
-  .topbar { padding: 10px 14px; }
+  .topbar { padding: 8px 10px; }
   .status-pill { font-size: 11px; padding: 4px 8px; }
+  .status-ready { display: none; }
   .hero { grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px; }
   .hero h1 { font-size: 30px; }
   .hero-sub { font-size: 14.5px; margin-bottom: 14px; }
