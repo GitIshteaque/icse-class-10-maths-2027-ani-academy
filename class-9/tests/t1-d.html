@@ -8,10 +8,17 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 16px 12px 48px;
+  margin: 0; padding: 14px 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15px; line-height: 1.65;
+  font-size: 15.5px; line-height: 1.72;
+  touch-action: pan-x pan-y pinch-zoom;
+  overflow-x: clip;
+}
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.elim-block {
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;
+  padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
   max-width: 860px; margin: 0 auto;

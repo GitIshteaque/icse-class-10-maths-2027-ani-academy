@@ -6,15 +6,22 @@
   const KEY_PIN = 'ani_c9_pin_ok_v1';
   const KEY_THEME = 'ani_maths_theme_v1';
 
-  const res = await fetch('./data/schedule.json?v=1');
+  const res = await fetch('./data/schedule.json?v=2');
   const DATA = await res.json();
+
+  const LEVELS = [
+    { num: 1, title: 'Level 1: Algebra Core', sub: '27–29 Dec • Logarithms & Simultaneous Equations + Boss T1-A', color: '#f6dc84', start: 0, end: 3 },
+    { num: 2, title: 'Level 2: Data & Trig Foundations', sub: '30 Dec – 1 Jan • Statistics & Trigonometry + Boss T1-B', color: '#aee3c6', start: 3, end: 6 },
+    { num: 3, title: 'Level 3: Word Problems & T1 Mastery', sub: '2–6 Jan • Word Problems + Mistake Drills + Bosses T1-C, T1-D, T2-A', color: '#a9b5ef', start: 6, end: 11 },
+    { num: 4, title: 'Level 4: Exam-Week Sprint & RT-1', sub: '7–14 Jan • Light Maintenance + Bosses T2-B, T2-C, RT-1', color: '#f4c79a', start: 11, end: 19 },
+    { num: 5, title: 'Level 5: Final Mock & 95+ Arena', sub: '15–18 Jan • Top-15 Must-Do + Error Audit + Final Boss MOCK', color: '#f3b1a8', start: 19, end: 23 },
+  ];
 
   let checks = JSON.parse(localStorage.getItem(KEY_CHK) || '{}');
   let scores = JSON.parse(localStorage.getItem(KEY_SCORES) || '{}');
   let matrix = JSON.parse(localStorage.getItem(KEY_MATRIX) || '{}');
   let pinUnlocked = sessionStorage.getItem(KEY_PIN) === '1';
-  let activeTab = 'timeline';
-  let dayFilter = 'all';
+  let activeTab = 'levels';
 
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -24,40 +31,58 @@
     document.getElementById('themeBtn').innerHTML = t === 'dark' ? '&#9790;' : '&#9788;';
   }
 
-  function updatePinBadge() {
+  function updatePinUI() {
     const b = document.getElementById('pinBtn');
-    b.textContent = pinUnlocked ? '🔓 Teacher PIN Unlocked' : '🔒 Teacher PIN';
+    b.textContent = pinUnlocked ? '🔓 Teacher Unlocked' : '🔒 Teacher Marks';
     b.classList.toggle('unlocked', pinUnlocked);
   }
 
-  function ensurePin(url) {
-    if (pinUnlocked) { window.open(url, '_blank'); return; }
-    const entered = prompt('Enter 4-digit Teacher PIN to view Solution Sheet / Marking Scheme (Default: 2027):');
-    if (entered === TEACHER_PIN) {
-      pinUnlocked = true;
-      sessionStorage.setItem(KEY_PIN, '1');
-      updatePinBadge();
-      window.open(url, '_blank');
-    } else if (entered !== null) {
-      alert('Incorrect Teacher PIN. Submit your work to Sir first!');
-    }
+  function openPinModal() {
+    document.getElementById('pinErr').textContent = '';
+    const inp = document.getElementById('pinInput');
+    inp.value = '';
+    document.getElementById('pinModal').classList.add('open');
+    setTimeout(() => inp.focus(), 40);
+  }
+
+  function closePinModal() {
+    document.getElementById('pinModal').classList.remove('open');
   }
 
   function daysUntil(iso) {
     const now = new Date();
     const tgt = new Date(iso + 'T09:00:00+05:30');
     const diff = Math.ceil((tgt - now) / (1000 * 60 * 60 * 24));
-    return diff > 0 ? `${diff} days` : (diff === 0 ? 'TODAY!' : 'Completed');
+    return diff > 0 ? `${diff} days` : (diff === 0 ? 'TODAY!' : 'Done');
   }
 
-  function renderCountdown() {
-    const totalDays = DATA.days.length;
-    const doneDays = DATA.days.filter((d) => checks[d.date]?.wb || checks[d.date]?.video).length;
-    const pct = Math.round((doneDays / totalDays) * 100);
+  function calcXP() {
+    let xp = 0;
+    let quests = 0;
+    for (const d of DATA.days) {
+      const c = checks[d.date] || {};
+      if (c.video) xp += 25;
+      if (c.wb) { xp += 50; quests++; }
+      if (c.sub) xp += 25;
+    }
+    const maxXp = DATA.days.length * 100;
+    let rank = 'Level 1: Apprentice';
+    if (xp >= 1600) rank = 'Level 5: ICSE 95+ Legend';
+    else if (xp >= 1100) rank = 'Level 4: Strategist';
+    else if (xp >= 650) rank = 'Level 3: Challenger';
+    else if (xp >= 250) rank = 'Level 2: Explorer';
+    return { xp, maxXp, quests, rank };
+  }
+
+  function renderHUD() {
+    const { xp, maxXp, quests, rank } = calcXP();
+    const pct = Math.min(100, Math.round((xp / maxXp) * 100));
+    document.getElementById('playerRank').textContent = rank;
+    document.getElementById('playerXp').textContent = `${xp} XP`;
+    document.getElementById('playerSub').textContent = `${quests} / ${DATA.workbooks.length} Workbooks Cleared (${pct}% XP)`;
+    document.getElementById('cdProgFill').style.width = pct + '%';
     document.getElementById('cdExamsStart').textContent = daysUntil(DATA.examsStart);
     document.getElementById('cdMathsExam').textContent = daysUntil(DATA.mathsExam);
-    document.getElementById('cdProgress').textContent = `${doneDays} / ${totalDays} days (${pct}%)`;
-    document.getElementById('cdProgFill').style.width = pct + '%';
   }
 
   function renderTodayMission() {
@@ -70,47 +95,46 @@
     document.getElementById('missionCard').innerHTML = `
       <div class="mission-top">
         <div>
-          <span class="badge-yellow">TODAY'S MISSION &bull; ${esc(dayObj.day)}</span>
-          ${dayObj.liveClass ? `<span class="badge-green" style="margin-left:6px;">Live Class Today</span>` : ''}
-          ${test ? `<span class="badge-red" style="margin-left:6px;">Test: ${esc(test.id)} (${esc(test.mode)})</span>` : ''}
+          <span class="badge-yellow">TODAY'S QUEST &bull; ${esc(dayObj.day)}</span>
+          ${dayObj.liveClass ? `<span class="badge-green" style="margin-left:6px;">Live Class</span>` : ''}
+          ${test ? `<span class="badge-red" style="margin-left:6px;">Boss Test: ${esc(test.id)}</span>` : ''}
         </div>
-        <span style="font-family:var(--font-mono);font-size:12.5px;font-weight:700;">Budget: ${esc(dayObj.budget)}</span>
+        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;">Budget: ${esc(dayObj.budget)}</span>
       </div>
-      <h2 style="margin:4px 0 8px;font-size:20px;">${esc(dayObj.task)}</h2>
+      <h2 style="margin:4px 0 8px;font-size:19px;">${esc(dayObj.task)}</h2>
       <div class="mission-grid">
         <div class="m-box">
-          <h4>1. Video Assignment (&le; 60m)</h4>
+          <h4>1. Video (+25 XP)</h4>
           ${dayObj.video
-            ? `<p style="margin:0 0 8px;font-size:13.5px;font-weight:600;">${esc(dayObj.video.title)}</p>
+            ? `<p style="margin:0 0 8px;font-size:13px;font-weight:600;">${esc(dayObj.video.title)}</p>
                <a class="btn-inv" href="${esc(dayObj.video.url)}" target="_blank" rel="noopener">&#9654; Watch (${esc(dayObj.video.badge)})</a>`
-            : `<p style="margin:0;font-size:13px;color:var(--ink-muted);">No video assigned today — focus on practice &amp; recall.</p>`}
+            : `<p style="margin:0;font-size:13px;color:var(--ink-muted);">No video today — practice &amp; recall!</p>`}
         </div>
         <div class="m-box">
-          <h4>2. Daily Workbook</h4>
+          <h4>2. Daily Workbook (+50 XP)</h4>
           ${wb
-            ? `<p style="margin:0 0 8px;font-size:13.5px;font-weight:600;">${esc(wb.id)}: ${esc(wb.title)} (${esc(wb.time)})</p>
+            ? `<p style="margin:0 0 8px;font-size:13px;font-weight:600;">${esc(wb.id)}: ${esc(wb.title)}</p>
                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                 <a class="btn-yellow" href="${esc(wb.url)}" target="_blank">Open / Print ${esc(wb.id)}</a>
-                 <button class="btn-sec" data-sol="${esc(wb.solUrl)}">&#128274; Solutions</button>
+                 <a class="btn-yellow" href="${esc(wb.url)}" target="_blank">Open ${esc(wb.id)}</a>
+                 <a class="btn-sec" href="${esc(wb.solUrl)}" target="_blank">Solutions</a>
                </div>`
-            : `<p style="margin:0;font-size:13px;color:var(--ink-muted);">${dayObj.liveClass ? esc(dayObj.liveClass) : 'Light formula sheet scan only.'}</p>`}
+            : `<p style="margin:0;font-size:13px;color:var(--ink-muted);">${dayObj.liveClass ? esc(dayObj.liveClass) : 'Formula glance only.'}</p>`}
         </div>
         <div class="m-box">
-          <h4>3. Pre-Decided Test / Class</h4>
+          <h4>3. Test / Boss Battle</h4>
           ${test
-            ? `<p style="margin:0 0 8px;font-size:13.5px;font-weight:600;">${esc(test.id)}: ${esc(test.chapters)} (${test.duration}, ${test.marks}M)</p>
+            ? `<p style="margin:0 0 8px;font-size:13px;font-weight:600;">${esc(test.id)}: ${esc(test.chapters)} (${test.marks}M)</p>
                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                 <a class="btn-inv" href="${esc(test.paperUrl)}" target="_blank">Open Test Paper</a>
-                 <button class="btn-sec" data-sol="${esc(test.keyUrl)}">&#128274; Marking Key</button>
+                 <a class="btn-inv" href="${esc(test.paperUrl)}" target="_blank">Open Test</a>
+                 <a class="btn-sec" href="${esc(test.keyUrl)}" target="_blank">Marking Key</a>
                </div>`
-            : `<p style="margin:0;font-size:13px;color:var(--ink-muted);">${dayObj.liveClass ? esc(dayObj.liveClass) : 'No scheduled test today.'}</p>`}
+            : `<p style="margin:0;font-size:13px;color:var(--ink-muted);">${dayObj.liveClass ? esc(dayObj.liveClass) : 'No test scheduled today.'}</p>`}
         </div>
       </div>
       <div class="checklist" data-chk-date="${esc(dayObj.date)}">
-        <label class="chk-label"><input type="checkbox" data-chk="video" ${ch.video ? 'checked' : ''}> Video Watched</label>
-        <label class="chk-label"><input type="checkbox" data-chk="wb" ${ch.wb ? 'checked' : ''}> Workbook Solved</label>
-        <label class="chk-label"><input type="checkbox" data-chk="sub" ${ch.sub ? 'checked' : ''}> Submitted to Sir</label>
-        <label class="chk-label"><input type="checkbox" data-chk="doubt" ${ch.doubt ? 'checked' : ''}> Doubts Flagged</label>
+        <label class="chk-label"><input type="checkbox" data-chk="video" ${ch.video ? 'checked' : ''}> Video (+25 XP)</label>
+        <label class="chk-label"><input type="checkbox" data-chk="wb" ${ch.wb ? 'checked' : ''}> Workbook (+50 XP)</label>
+        <label class="chk-label"><input type="checkbox" data-chk="sub" ${ch.sub ? 'checked' : ''}> Submitted (+25 XP)</label>
       </div>
     `;
   }
@@ -118,39 +142,47 @@
   function renderTabContent() {
     const out = document.getElementById('tabContent');
 
-    if (activeTab === 'timeline') {
-      const filtered = dayFilter === 'all' ? DATA.days : DATA.days.filter((d) => d.tags.includes(dayFilter));
-      out.innerHTML = `
-        <div class="filter-row">
-          ${[
-            ['all', 'All 23 Days'],
-            ['weekend', 'Weekend Classes (7)'],
-            ['online-test', 'Online Tests (7)'],
-            ['in-class-test', 'In-Class Tests (3)'],
-            ['exam-week', 'Exam Week (8–14 Jan)']
-          ].map(([id, lbl]) => `<button class="f-pill ${dayFilter === id ? 'active' : ''}" data-df="${id}">${lbl}</button>`).join('')}
-        </div>
-        <div class="grid">
-          ${filtered.map((d) => {
-            const wb = DATA.workbooks.find((w) => w.id === d.wbId);
-            const test = DATA.tests.find((t) => t.id === d.testId);
-            return `<article class="card">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-                  <span class="badge-yellow">${esc(d.day)}</span>
-                  <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">${esc(d.budget)}</span>
+    if (activeTab === 'levels') {
+      out.innerHTML = LEVELS.map((lv) => {
+        const slice = DATA.days.slice(lv.start, lv.end);
+        const cleared = slice.filter((d) => checks[d.date]?.wb).length;
+        return `<section class="level-card">
+          <div class="level-head" style="background:${lv.color}" data-toggle-lv>
+            <div>
+              <h3>${esc(lv.title)}</h3>
+              <p>${esc(lv.sub)}</p>
+            </div>
+            <span class="badge-yellow" style="background:rgba(255,255,255,0.85);">${cleared}/${slice.length} Days</span>
+          </div>
+          <div class="level-body">
+            ${slice.map((d) => {
+              const wb = DATA.workbooks.find((w) => w.id === d.wbId);
+              const test = DATA.tests.find((t) => t.id === d.testId);
+              const ch = checks[d.date] || {};
+              return `<article class="card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                    <span class="badge-yellow">${esc(d.day)}</span>
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">${esc(d.budget)}</span>
+                  </div>
+                  ${d.liveClass ? `<div style="font-size:12px;font-weight:700;color:var(--success);margin-bottom:4px;">&#9679; ${esc(d.liveClass)}</div>` : ''}
+                  <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${esc(d.task)}</div>
+                  ${d.video ? `<div style="font-size:12px;color:var(--ink-muted);">Video: <a href="${esc(d.video.url)}" target="_blank" style="color:var(--accent);text-decoration:underline;">${esc(d.video.title)}</a></div>` : ''}
+                  <div class="checklist" data-chk-date="${esc(d.date)}" style="margin-top:8px;padding-top:8px;">
+                    <label class="chk-label" style="font-size:11.5px;padding:4px 8px;"><input type="checkbox" data-chk="video" ${ch.video ? 'checked' : ''}> Vid</label>
+                    <label class="chk-label" style="font-size:11.5px;padding:4px 8px;"><input type="checkbox" data-chk="wb" ${ch.wb ? 'checked' : ''}> WB</label>
+                    <label class="chk-label" style="font-size:11.5px;padding:4px 8px;"><input type="checkbox" data-chk="sub" ${ch.sub ? 'checked' : ''}> Sub</label>
+                  </div>
                 </div>
-                ${d.liveClass ? `<div style="font-size:12.5px;font-weight:700;color:var(--success);margin-bottom:4px;">&#9679; ${esc(d.liveClass)}</div>` : ''}
-                <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${esc(d.task)}</div>
-                ${d.video ? `<div style="font-size:12px;color:var(--ink-muted);">Video: <a href="${esc(d.video.url)}" target="_blank" style="color:var(--accent);text-decoration:underline;">${esc(d.video.title)}</a></div>` : ''}
-              </div>
-              <div class="card-actions">
-                ${wb ? `<a class="btn-yellow" href="${esc(wb.url)}" target="_blank">${esc(wb.id)}</a><button class="btn-sec" data-sol="${esc(wb.solUrl)}">&#128274; Sol</button>` : ''}
-                ${test ? `<a class="btn-inv" href="${esc(test.paperUrl)}" target="_blank">${esc(test.id)}</a><button class="btn-sec" data-sol="${esc(test.keyUrl)}">&#128274; Key</button>` : ''}
-              </div>
-            </article>`;
-          }).join('')}
-        </div>`;
+                <div class="card-actions">
+                  ${wb ? `<a class="btn-yellow" href="${esc(wb.url)}" target="_blank">${esc(wb.id)}</a><a class="btn-sec" href="${esc(wb.solUrl)}" target="_blank">Solutions</a>` : ''}
+                  ${test ? `<a class="btn-inv" href="${esc(test.paperUrl)}" target="_blank">${esc(test.id)}</a><a class="btn-sec" href="${esc(test.keyUrl)}" target="_blank">Key</a>` : ''}
+                </div>
+              </article>`;
+            }).join('')}
+          </div>
+        </section>`;
+      }).join('');
       return;
     }
 
@@ -160,13 +192,13 @@
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <span class="badge-yellow">${esc(w.id)}</span>
-              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">${esc(w.chapter)} &bull; ${w.qCount} Qs &bull; ${esc(w.time)}</span>
+              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">${esc(w.chapter)} &bull; ${w.qCount} Qs</span>
             </div>
             <div style="font-weight:700;font-size:14.5px;">${esc(w.title)}</div>
           </div>
           <div class="card-actions">
-            <a class="btn-inv" href="${esc(w.url)}" target="_blank">Open / Print Workbook</a>
-            <button class="btn-sec" data-sol="${esc(w.solUrl)}">&#128274; Solution Sheet</button>
+            <a class="btn-inv" href="${esc(w.url)}" target="_blank">Open Workbook</a>
+            <a class="btn-sec" href="${esc(w.solUrl)}" target="_blank">Open Solutions</a>
           </div>
         </article>`).join('')}
       </div>`;
@@ -174,38 +206,40 @@
     }
 
     if (activeTab === 'tests') {
-      out.innerHTML = `<div class="tbl-wrap"><table>
-        <thead><tr><th>Test ID</th><th>Date</th><th>Mode</th><th>Chapters Covered</th><th>Time / Marks</th><th>Your Score</th><th>Actions</th></tr></thead>
+      const tableHtml = `<div class="tbl-wrap"><table>
+        <thead><tr><th>Test ID</th><th>Date</th><th>Mode</th><th>Chapters</th><th>Marks</th><th>Score (Teacher Only)</th><th>Actions</th></tr></thead>
         <tbody>
           ${DATA.tests.map((t) => `<tr>
             <td><b>${esc(t.id)}</b></td>
             <td>${esc(t.dayLabel)}</td>
             <td><span class="${t.mode.includes('In-Class') ? 'badge-red' : 'badge-green'}">${esc(t.mode)}</span></td>
-            <td>${esc(t.chapters)}<br><small style="color:var(--ink-muted)">${esc(t.purpose)}</small></td>
-            <td style="font-family:var(--font-mono);">${esc(t.duration)} / ${t.marks}M</td>
+            <td>${esc(t.chapters)}</td>
+            <td style="font-family:var(--font-mono);">${t.marks}M</td>
             <td><input class="score-inp" type="number" min="0" max="${t.marks}" data-score-id="${esc(t.id)}" value="${esc(scores[t.id] ?? '')}" placeholder="0"> / ${t.marks}</td>
             <td style="white-space:nowrap;">
               <a class="btn-inv" href="${esc(t.paperUrl)}" target="_blank">Paper</a>
-              <button class="btn-sec" data-sol="${esc(t.keyUrl)}">&#128274; Key</button>
+              <a class="btn-sec" href="${esc(t.keyUrl)}" target="_blank">Key</a>
             </td>
           </tr>`).join('')}
         </tbody>
       </table></div>`;
+
+      out.innerHTML = wrapWithBlurLock('Pre-Decided Test Results & Marks Input', tableHtml);
       return;
     }
 
     if (activeTab === 'matrix') {
       const cols = ['Recap', 'Workbooks', 'T1', 'T2', 'RT'];
-      out.innerHTML = `
+      const matrixHtml = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-          <span style="font-size:13.5px;color:var(--ink-muted);">Click any cell to toggle chapter mastery status (saved locally).</span>
+          <span style="font-size:13.5px;color:var(--ink-muted);">Teacher Mastery Tracker (saved locally).</span>
           <button class="btn-sec" id="exportMatrixBtn">Export Progress JSON</button>
         </div>
         <div class="tbl-wrap"><table>
           <thead><tr><th>Chapter</th>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
           <tbody>
             ${DATA.chapters.map((ch) => `<tr>
-              <td><b>Ch ${ch.num}. ${esc(ch.name)}</b><br><small style="color:var(--ink-muted);">${esc(ch.topics)}</small></td>
+              <td><b>Ch ${ch.num}. ${esc(ch.name)}</b></td>
               ${cols.map((c) => {
                 const k = `${ch.id}_${c}`;
                 const done = !!matrix[k];
@@ -214,12 +248,42 @@
             </tr>`).join('')}
           </tbody>
         </table></div>`;
+
+      out.innerHTML = wrapWithBlurLock('Chapter Mastery Matrix', matrixHtml);
     }
   }
 
+  function wrapWithBlurLock(title, innerHtml) {
+    if (pinUnlocked) return innerHtml;
+    return `<div class="lock-wrap">
+      <div class="locked-blur">${innerHtml}</div>
+      <div class="lock-overlay">
+        <div class="lock-box">
+          <h3>&#128274; ${esc(title)}</h3>
+          <p>This section is password-protected for Teacher Marks &amp; Mastery evaluation.</p>
+          <button class="btn-yellow" data-open-pin>Unlock with Teacher Password</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
   document.addEventListener('click', (e) => {
-    const sol = e.target.closest('[data-sol]');
-    if (sol) { ensurePin(sol.getAttribute('data-sol')); return; }
+    if (e.target.closest('[data-open-pin]') || e.target.id === 'pinBtn') {
+      if (pinUnlocked && e.target.id === 'pinBtn') {
+        pinUnlocked = false;
+        sessionStorage.removeItem(KEY_PIN);
+        updatePinUI();
+        renderTabContent();
+      } else {
+        openPinModal();
+      }
+      return;
+    }
+    const lh = e.target.closest('[data-toggle-lv]');
+    if (lh) {
+      lh.closest('.level-card').classList.toggle('collapsed');
+      return;
+    }
     const tb = e.target.closest('[data-tab]');
     if (tb) {
       activeTab = tb.getAttribute('data-tab');
@@ -227,17 +291,15 @@
       renderTabContent();
       return;
     }
-    const df = e.target.closest('[data-df]');
-    if (df) { dayFilter = df.getAttribute('data-df'); renderTabContent(); return; }
     const mx = e.target.closest('[data-mx]');
-    if (mx) {
+    if (mx && pinUnlocked) {
       const k = mx.getAttribute('data-mx');
       matrix[k] = !matrix[k];
       localStorage.setItem(KEY_MATRIX, JSON.stringify(matrix));
       renderTabContent();
       return;
     }
-    if (e.target.id === 'exportMatrixBtn') {
+    if (e.target.id === 'exportMatrixBtn' && pinUnlocked) {
       const blob = new Blob([JSON.stringify({ checks, scores, matrix }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -253,38 +315,39 @@
       checks[d] = checks[d] || {};
       checks[d][e.target.getAttribute('data-chk')] = e.target.checked;
       localStorage.setItem(KEY_CHK, JSON.stringify(checks));
-      renderCountdown();
+      renderHUD();
     }
-    if (e.target.matches('[data-score-id]')) {
+    if (e.target.matches('[data-score-id]') && pinUnlocked) {
       scores[e.target.getAttribute('data-score-id')] = e.target.value;
       localStorage.setItem(KEY_SCORES, JSON.stringify(scores));
     }
   });
 
+  document.getElementById('pinForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('pinInput').value.trim();
+    if (val === TEACHER_PIN) {
+      pinUnlocked = true;
+      sessionStorage.setItem(KEY_PIN, '1');
+      closePinModal();
+      updatePinUI();
+      renderTabContent();
+    } else {
+      document.getElementById('pinErr').textContent = 'Incorrect password. Please try again.';
+    }
+  });
+  document.getElementById('pinCancelBtn').addEventListener('click', closePinModal);
+  document.getElementById('pinModal').addEventListener('click', (e) => {
+    if (e.target.id === 'pinModal') closePinModal();
+  });
   document.getElementById('themeBtn').addEventListener('click', () => {
     const cur = document.documentElement.getAttribute('data-theme') || 'light';
     applyTheme(cur === 'dark' ? 'light' : 'dark');
   });
-  document.getElementById('pinBtn').addEventListener('click', () => {
-    if (pinUnlocked) {
-      pinUnlocked = false;
-      sessionStorage.removeItem(KEY_PIN);
-      updatePinBadge();
-    } else {
-      const entered = prompt('Enter 4-digit Teacher PIN (Default: 2027):');
-      if (entered === TEACHER_PIN) {
-        pinUnlocked = true;
-        sessionStorage.setItem(KEY_PIN, '1');
-        updatePinBadge();
-      } else if (entered !== null) {
-        alert('Incorrect PIN.');
-      }
-    }
-  });
 
   applyTheme(localStorage.getItem(KEY_THEME) || 'light');
-  updatePinBadge();
-  renderCountdown();
+  updatePinUI();
+  renderHUD();
   renderTodayMission();
   renderTabContent();
 })();

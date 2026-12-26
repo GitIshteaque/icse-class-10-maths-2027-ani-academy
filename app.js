@@ -199,38 +199,75 @@
     }).join('');
   }
 
-  async function renderPdfPage(num) {
+  let pdfObserver = null;
+
+  async function renderAllPdfPages() {
     if (!pdfDoc) return;
     const token = ++pdfRenderToken;
     const body = document.getElementById('viewerBody');
-    pdfPageNum = Math.max(1, Math.min(num, pdfDoc.numPages));
-    document.getElementById('pdfPageInfo').textContent = `Page ${pdfPageNum} / ${pdfDoc.numPages}`;
+    if (pdfObserver) { pdfObserver.disconnect(); pdfObserver = null; }
+    body.innerHTML = '';
+
+    const numPages = pdfDoc.numPages;
+    document.getElementById('pdfPageInfo').textContent = `${numPages} Pages • Scroll`;
     document.getElementById('pdfZoomInfo').textContent = `${Math.round(pdfScaleMul * 100)}%`;
 
-    const page = await pdfDoc.getPage(pdfPageNum);
+    const firstPage = await pdfDoc.getPage(1);
     if (token !== pdfRenderToken) return;
+    const baseVp = firstPage.getViewport({ scale: 1 });
+    const availWidth = Math.max(280, body.clientWidth - 20);
+    const fitScale = availWidth / baseVp.width;
+    const cssWidth = Math.floor(baseVp.width * fitScale * pdfScaleMul);
+    const cssHeight = Math.floor(baseVp.height * fitScale * pdfScaleMul);
 
-    const baseViewport = page.getViewport({ scale: 1 });
-    const availWidth = Math.max(280, body.clientWidth - 24);
-    const fitScale = availWidth / baseViewport.width;
-    const renderScale = fitScale * pdfScaleMul;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const viewport = page.getViewport({ scale: renderScale * dpr });
-
-    let canvas = body.querySelector('canvas.pdf-page-canvas');
-    if (!canvas) {
-      body.innerHTML = '';
-      canvas = document.createElement('canvas');
+    const slots = [];
+    for (let i = 1; i <= numPages; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'pdf-page-slot';
+      slot.dataset.page = String(i);
+      slot.style.minHeight = `${cssHeight}px`;
+      const canvas = document.createElement('canvas');
       canvas.className = 'pdf-page-canvas';
-      body.appendChild(canvas);
+      canvas.style.width = `${cssWidth}px`;
+      slot.appendChild(canvas);
+      body.appendChild(slot);
+      slots.push(slot);
     }
-    canvas.width = Math.floor(viewport.width);
-    canvas.height = Math.floor(viewport.height);
-    canvas.style.width = `${Math.floor(viewport.width / dpr)}px`;
 
-    const ctx = canvas.getContext('2d');
-    await page.render({ canvasContext: ctx, viewport }).promise;
-    body.scrollTop = 0;
+    const renderSlot = async (slot) => {
+      if (slot.dataset.rendered === '1' || token !== pdfRenderToken) return;
+      slot.dataset.rendered = '1';
+      const pno = parseInt(slot.dataset.page, 10);
+      const page = pno === 1 ? firstPage : await pdfDoc.getPage(pno);
+      if (token !== pdfRenderToken) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const vp = page.getViewport({ scale: fitScale * pdfScaleMul * dpr });
+      const canvas = slot.querySelector('canvas');
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+      canvas.style.width = `${Math.floor(vp.width / dpr)}px`;
+      slot.style.minHeight = 'auto';
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    };
+
+    // Render pages 1 & 2 immediately for instant paint
+    await renderSlot(slots[0]);
+    if (slots[1]) renderSlot(slots[1]);
+
+    if ('IntersectionObserver' in window) {
+      pdfObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            renderSlot(entry.target);
+            const pno = parseInt(entry.target.dataset.page, 10);
+            document.getElementById('pdfPageInfo').textContent = `Page ${pno} / ${numPages}`;
+          }
+        });
+      }, { root: body, rootMargin: '400px 0px' });
+      slots.forEach((s) => pdfObserver.observe(s));
+    } else {
+      for (const s of slots) await renderSlot(s);
+    }
   }
 
   async function openViewer(path) {
@@ -277,7 +314,7 @@
           disableStream: false,
         });
         pdfDoc = await loadingTask.promise;
-        await renderPdfPage(1);
+        await renderAllPdfPages();
       } catch {
         toolbar.style.display = 'none';
         body.innerHTML = `<iframe src="${href}#view=FitH" style="width:100%;height:100%;border:0;" title="${esc(f.name)}"></iframe>`;
@@ -441,17 +478,11 @@
     }
   });
 
-  document.getElementById('pdfPrevBtn').addEventListener('click', () => {
-    if (pdfDoc && pdfPageNum > 1) renderPdfPage(pdfPageNum - 1);
-  });
-  document.getElementById('pdfNextBtn').addEventListener('click', () => {
-    if (pdfDoc && pdfPageNum < pdfDoc.numPages) renderPdfPage(pdfPageNum + 1);
-  });
   document.getElementById('pdfZoomInBtn').addEventListener('click', () => {
-    if (pdfDoc) { pdfScaleMul = Math.min(2.2, pdfScaleMul + 0.2); renderPdfPage(pdfPageNum); }
+    if (pdfDoc) { pdfScaleMul = Math.min(2.4, pdfScaleMul + 0.2); renderAllPdfPages(); }
   });
   document.getElementById('pdfZoomOutBtn').addEventListener('click', () => {
-    if (pdfDoc) { pdfScaleMul = Math.max(0.6, pdfScaleMul - 0.2); renderPdfPage(pdfPageNum); }
+    if (pdfDoc) { pdfScaleMul = Math.max(0.6, pdfScaleMul - 0.2); renderAllPdfPages(); }
   });
 
   document.getElementById('collapseBtn').addEventListener('click', () => {
@@ -475,7 +506,7 @@
   window.addEventListener('resize', () => {
     if (!pdfDoc) return;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => renderPdfPage(pdfPageNum), 160);
+    resizeTimer = setTimeout(() => renderAllPdfPages(), 200);
   });
 
   document.getElementById('viewerModal').addEventListener('click', (e) => {
@@ -491,10 +522,6 @@
     } else if (e.key === 'Escape') {
       closeViewer();
       closeSearch();
-    } else if (pdfDoc && e.key === 'ArrowRight') {
-      if (pdfPageNum < pdfDoc.numPages) renderPdfPage(pdfPageNum + 1);
-    } else if (pdfDoc && e.key === 'ArrowLeft') {
-      if (pdfPageNum > 1) renderPdfPage(pdfPageNum - 1);
     }
   });
 

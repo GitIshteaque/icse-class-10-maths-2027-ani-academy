@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A&amp;I Academy — ICSE Class 9 Maths 22-Day Revision Portal (Jan 2027)</title>
+  <title>A&amp;I Academy — ICSE Class 9 Maths Gamified Quest Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css?v=1" />
+  <link rel="stylesheet" href="./assets/style.css?v=2" />
 </head>
 <body>
   <header class="topbar">
@@ -17,45 +17,65 @@
         <span class="brand-text">A&amp;I ACADEMY</span>
       </a>
       <nav class="class-switch" aria-label="Class Switcher">
-        <a class="cs-pill" href="../index.html">Class 10 (2027)</a>
-        <a class="cs-pill active" href="./index.html">Class 9 (Jan Sprint)</a>
+        <a class="cs-pill" href="../index.html">Class 10</a>
+        <a class="cs-pill active" href="./index.html">Class 9 Quest</a>
       </nav>
     </div>
     <div class="tb-right">
-      <button class="pin-badge" id="pinBtn">&#128274; Teacher PIN</button>
+      <button class="pin-badge" id="pinBtn">&#128274; Teacher Marks</button>
       <button class="icon-btn" id="themeBtn" title="Toggle Theme">&#9788;</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="countdown-bar">
-      <div class="cd-card">
-        <div class="cd-label">School Exams Start (8 Jan 2027)</div>
+    <!-- Gamified Player HUD -->
+    <section class="hud-grid">
+      <div class="hud-card">
+        <div class="hud-rank">
+          <span class="rank-pill" id="playerRank">Level 1: Apprentice</span>
+          <span class="xp-val" id="playerXp">0 XP</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;" id="playerSub">Complete videos &amp; workbooks to level up!</div>
+        <div class="prog-track"><div class="prog-fill" id="cdProgFill" style="width:0%"></div></div>
+      </div>
+      <div class="hud-card">
+        <div class="cd-label">School Exams Start (8 Jan)</div>
         <div class="cd-val" id="cdExamsStart">—</div>
       </div>
-      <div class="cd-card">
-        <div class="cd-label">Maths Exam Day (18 Jan 2027)</div>
+      <div class="hud-card">
+        <div class="cd-label">Maths Exam Day (18 Jan)</div>
         <div class="cd-val" id="cdMathsExam">—</div>
-      </div>
-      <div class="cd-card">
-        <div class="cd-label">22-Day Sprint Progress</div>
-        <div class="cd-val" id="cdProgress">0 / 23 days</div>
-        <div class="prog-track"><div class="prog-fill" id="cdProgFill" style="width:0%"></div></div>
       </div>
     </section>
 
-    <section class="mission-card" id="missionCard">Loading Today's Mission…</section>
+    <section class="mission-card" id="missionCard">Loading Today's Quest…</section>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="timeline">22-Day Timeline</button>
-      <button class="tab-btn" data-tab="workbooks">Workbooks (WB-1 to WB-15)</button>
-      <button class="tab-btn" data-tab="tests">Pre-Decided Tests (10)</button>
-      <button class="tab-btn" data-tab="matrix">Chapter Mastery Matrix</button>
+      <button class="tab-btn active" data-tab="levels">Level-Wise Quests (1–5)</button>
+      <button class="tab-btn" data-tab="workbooks">All Workbooks &amp; Solutions (15)</button>
+      <button class="tab-btn" data-tab="tests">&#128274; Test Results &amp; Marks</button>
+      <button class="tab-btn" data-tab="matrix">&#128274; Chapter Mastery Matrix</button>
     </div>
 
     <div id="tabContent"></div>
   </main>
 
-  <script src="./assets/app.js?v=1"></script>
+  <!-- Custom Teacher Password Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="pin-modal">
+      <h3>&#128274; Teacher Access</h3>
+      <p>Enter the 4-digit Teacher Password to unlock <b>Pre-Decided Test Marks</b> &amp; <b>Chapter Mastery Matrix</b>.</p>
+      <form id="pinForm">
+        <input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" />
+        <div class="pin-err" id="pinErr"></div>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button type="button" class="btn-sec" id="pinCancelBtn">Cancel</button>
+          <button type="submit" class="btn-yellow">Unlock Marks &amp; Matrix</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./assets/app.js?v=2"></script>
 </body>
 </html>
