@@ -7,96 +7,140 @@
   <style>
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
-body {
-  margin: 0; padding: 0 10px 48px;
-  background: #f2efe8; color: #1e293b;
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 13.8px; line-height: 1.62;
+html, body {
+  margin: 0; padding: 0;
+  background: #f1f5f9; color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px; line-height: 1.65;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
-.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+body { padding: 0 12px 44px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; max-width: 100%; }
 .elim-block {
-  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;
-  padding: 8px 12px; margin: 6px 0; overflow-x: auto;
-}
-.sheet {
-  max-width: 794px; margin: 10px auto 0;
-  background-color: #fffdf6;
-  background-image:
-    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
-    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
-  border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 18px 20px 24px 44px;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0; overflow-x: auto;
 }
 .top-actions {
   position: sticky; top: 0; z-index: 25;
   max-width: 794px; margin: 0 auto;
-  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  background: rgba(241, 245, 249, 0.96); backdrop-filter: blur(8px);
   border-bottom: 1px solid #cbd5e1;
-  padding: 8px 4px;
+  padding: 8px 6px;
   display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
   border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;
   border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer;
 }
-.btn-dark { background: #161513; color: #f7f5f0; border-color: #161513; }
-.btn-yellow { background: #f6dc84; color: #111; border-color: #ca8a04; }
-.hdr { border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
-.hdr-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; text-transform: uppercase; }
-.hdr h1 { margin: 4px 0 4px; font-family: "Segoe Print", "Segoe UI", cursive, sans-serif; font-size: 22px; color: #1e3a8a; }
-.hdr-sub { font-size: 13.5px; color: #334155; }
+.btn-dark { background: #1e293b; color: #f8fafc; border-color: #1e293b; }
+.btn-yellow { background: #fef08a; color: #713f12; border-color: #eab308; }
+
+.sheet {
+  max-width: 794px; margin: 12px auto 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 24px 26px 30px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+}
+.hdr {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #ffffff; border-radius: 10px;
+  padding: 16px 20px; margin-bottom: 18px;
+}
+.hdr-meta {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  font-size: 11.5px; font-weight: 700; color: #bfdbfe; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.hdr h1 { margin: 6px 0 6px; font-size: 20px; line-height: 1.3; color: #ffffff; font-weight: 800; }
+.hdr-sub { font-size: 13px; color: #e0f2fe; line-height: 1.5; }
+
 .formula-box {
-  background: rgba(254, 249, 195, 0.55); border: 1.5px solid #ca8a04; border-radius: 8px;
-  padding: 12px 16px; margin-bottom: 18px;
+  background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a;
+  border-radius: 8px; padding: 12px 16px; margin-bottom: 18px;
 }
 .formula-box h3 {
-  margin: 0 0 8px; font-family: "Segoe Print", cursive, sans-serif; font-size: 15px;
-  color: #713f12; border-bottom: 1.5px solid #eab308; display: inline-block;
+  margin: 0 0 8px; font-size: 14.5px; font-weight: 800; color: #166534;
 }
 .formula-box ul { margin: 4px 0 0 18px; padding: 0; }
 .formula-box li { margin-bottom: 5px; }
+
 .tier-h {
-  font-family: "Segoe Print", cursive, sans-serif; font-size: 16px; font-weight: 700;
-  color: #1e3a8a; border-bottom: 2px solid #1e3a8a; display: inline-block; margin: 16px 0 10px;
+  font-size: 16px; font-weight: 800; color: #1e3a8a;
+  border-bottom: 2px solid #2563eb; padding-bottom: 4px;
+  margin: 20px 0 12px;
 }
+.diagram-key {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+  padding: 8px 12px; margin-bottom: 14px; font-size: 12.5px; color: #475569;
+}
+.dk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
 .q-card {
-  background: rgba(255,255,255,0.88); border-left: 4px solid #2563eb;
-  border-bottom: 1px solid #e2e8f0; border-radius: 6px;
-  padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+  background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb;
+  border-radius: 8px; padding: 12px 15px; margin-bottom: 12px; break-inside: avoid;
 }
-.q-num { font-weight: 800; color: #1e3a8a; margin-right: 6px; }
-.q-marks { float: right; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 1px 8px; border-radius: 999px; }
+.q-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;
+}
+.q-num { font-weight: 800; color: #1e3a8a; font-size: 14.5px; }
+.q-marks {
+  font-size: 11.5px; font-weight: 700; background: #dcfce7; color: #166534;
+  padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+}
+.q-body { color: #1e293b; }
+
 .sol-card {
-  background: rgba(236, 253, 245, 0.9); border-left: 4px solid #047857;
-  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+  background: #ffffff; border: 1px solid #d1fae5; border-left: 4px solid #047857;
+  border-radius: 8px; padding: 13px 16px; margin-bottom: 14px; break-inside: avoid;
 }
-.sol-step { margin: 3px 0; }
+.sol-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+.sol-title { font-weight: 800; color: #065f46; font-size: 14.5px; }
+.sol-badge {
+  font-size: 11.5px; font-weight: 700; background: #ecfdf5; color: #047857;
+  border: 1px solid #a7f3d0; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+}
+.given-box {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 8px 12px; margin-bottom: 10px; font-size: 13.5px;
+}
+.given-lbl { font-weight: 700; color: #b91c1c; }
+.sol-step { margin: 5px 0; line-height: 1.65; }
 .ans-pill {
-  display: inline-block; margin-top: 6px; background: #fef08a; border: 1px solid #ca8a04;
-  color: #713f12; padding: 2px 10px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+  display: inline-block; margin-top: 8px; background: #dcfce7; border: 1px solid #86efac;
+  color: #065f46; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 13.5px;
 }
-.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12.5px; margin-left: 6px; }
-.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13.5px; }
-.data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: center; }
-.data-tbl th { background: #eff6ff; color: #1e3a8a; }
+.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12px; margin-left: 6px; }
+.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13px; }
+.data-tbl th, .data-tbl td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; }
+.data-tbl th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
 .footer-box {
-  margin-top: 22px; border: 1.5px dashed #dc2626; background: rgba(254, 242, 242, 0.88);
-  border-radius: 8px; padding: 12px 16px; font-family: "Segoe Print", cursive, sans-serif;
-  font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
+  margin-top: 20px; border: 1.5px dashed #dc2626; background: #fef2f2;
+  border-radius: 8px; padding: 12px 15px; font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
 }
-.svg-wrap { margin: 8px 0; text-align: center; }
+.svg-wrap { margin: 10px 0 4px; text-align: center; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
 @media (max-width: 640px) {
-  .sheet { padding: 14px 12px 18px 40px; }
-  .hdr h1 { font-size: 18px; }
+  body { padding: 0 0 36px; background: #ffffff; font-size: 13.5px; }
+  .top-actions { padding: 8px 10px; }
+  .btn { padding: 6px 10px; font-size: 12.5px; }
+  .sheet {
+    margin: 0; border: 0; border-radius: 0; box-shadow: none;
+    padding: 12px 12px 22px;
+  }
+  .hdr { padding: 13px 14px; border-radius: 8px; }
+  .hdr h1 { font-size: 17.5px; }
+  .q-card, .sol-card { padding: 11px 12px; }
 }
 @media print {
   body { background: #fff; padding: 0; }
   .top-actions { display: none; }
-  .sheet { box-shadow: none; border: 0; max-width: 100%; }
+  .sheet { box-shadow: none; border: 0; max-width: 100%; padding: 0; }
 }
 </style>
   
@@ -120,7 +164,7 @@ body {
       <h1>WB-4 Solutions: Statistics Guided Recap + 15 Important Sums</h1>
       <div class="hdr-sub">ICSE Step-by-Step Process-Marking Format &bull; Ch 3. Statistics</div>
     </div>
-    <div class="tier-h">Tier 1 — Direct / Foundation (5 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: Find the mean of \(12, 18, 25, 15, 20\).</div><div class="sol-step">\(\bar{x} = \dfrac{12+18+25+15+20}{5} = \dfrac{90}{5} = 18\).</div><div class="ans-pill">Answer: \(18\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: Find the median of \(9, 3, 14, 7, 11, 5, 18\).</div><div class="sol-step">Ascending: \(3, 5, 7, 9, 11, 14, 18\) (\(n=7\)).</div><div class="sol-step">Median \(= 4^{\text{th}}\) term \(= 9\).</div><div class="ans-pill">Answer: \(9\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [2M]: Find the median of \(24, 16, 30, 12, 20, 28\).</div><div class="sol-step">Ascending: \(12, 16, 20, 24, 28, 30\) (\(n=6\)).</div><div class="sol-step">Median \(= \dfrac{3^{\text{rd}} + 4^{\text{th}}}{2} = \dfrac{20+24}{2} = 22\).</div><div class="ans-pill">Answer: \(22\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [2M]: Find the class mark and class size of the interval \(25\text{–}35\).</div><div class="sol-step">Class mark \(= \dfrac{25+35}{2} = 30\); Class size \(= 35 - 25 = 10\).</div><div class="ans-pill">Answer: \(30,\; 10\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [2M]: Convert discontinuous classes \(1\text{–}10,\; 11\text{–}20,\; 21\text{–}30\) into continuous form.</div><div class="sol-step">Adjustment \(= \frac{11-10}{2} = 0.5\).</div><div class="ans-pill">Answer: \(0.5\text{–}10.5,\; 10.5\text{–}20.5,\; 20.5\text{–}30.5\)</div></div><div class="tier-h">Tier 2 — Standard ICSE Application (6 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: The mean of \(6\) numbers is \(24\). If one number is excluded, the mean becomes \(22\). Find the excluded number.</div><div class="sol-step">Sum of 6 \(= 6 \times 24 = 144\); Sum of 5 \(= 5 \times 22 = 110\).</div><div class="sol-step">Excluded number \(= 144 - 110 = 34\).</div><div class="ans-pill">Answer: \(34\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [3M]: If the mean of \(x, x+2, x+4, x+6, x+8\) is \(15\), find \(x\) and the mean of the first 3 observations.</div><div class="sol-step">\(\dfrac{5x + 20}{5} = 15 \implies x + 4 = 15 \implies x = 11\).</div><div class="sol-step">First 3: \(11, 13, 15 \implies\) Mean \(= 13\).</div><div class="ans-pill">Answer: \(x = 11,\; \text{Mean} = 13\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [3M]: Find the mean of the distribution: <table class="data-tbl"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><th>\(f\)</th><td>3</td><td>5</td><td>8</td><td>3</td><td>1</td></tr></table></div><div class="sol-step">\(\sum f x = 30 + 100 + 240 + 120 + 50 = 540\), \(\sum f = 20\).</div><div class="sol-step">\(\bar{x} = \dfrac{540}{20} = 27\).</div><div class="ans-pill">Answer: \(27\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: Observations \(12, 15, x+1, x+3, 24, 30\) are in ascending order with median \(20\). Find \(x\).</div><div class="sol-step">\(n = 6 \implies \text{Median} = \dfrac{(x+1)+(x+3)}{2} = x + 2 = 20 \implies x = 18\).</div><div class="ans-pill">Answer: \(x = 18\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [3M]: The mean of 10 observations was calculated as 40. Later it was found 52 was misread as 32. Find the correct mean.</div><div class="sol-step">Incorrect sum \(= 400\). Correct sum \(= 400 - 32 + 52 = 420\).</div><div class="sol-step">Correct mean \(= \dfrac{420}{10} = 42\).</div><div class="ans-pill">Answer: \(42\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [4M]: Find the mean of grouped data:<div style="overflow-x:auto;"><table class="data-tbl"><tr><th>Class</th><th>0–10</th><th>10–20</th><th>20–30</th><th>30–40</th></tr><tr><td>\(f\)</td><td>4</td><td>6</td><td>7</td><td>3</td></tr></table></div></div><div class="sol-step"><div style="overflow-x:auto;"><table class="data-tbl"><tr><th>Class / \(x\)</th><th>Freq (\(f_i\))</th><th>Mid-pt (\(x_i\))</th><th>\(f_i x_i\)</th></tr><tr><td>0–10</td><td>4</td><td>5</td><td>20</td></tr><tr><td>10–20</td><td>6</td><td>15</td><td>90</td></tr><tr><td>20–30</td><td>7</td><td>25</td><td>175</td></tr><tr><td>30–40</td><td>3</td><td>35</td><td>105</td></tr><tr style="font-weight:700;background:#fef9c3;"><td>Total</td><td>\(\sum f_i = 20\)</td><td>—</td><td>\(\sum f_i x_i = 390\)</td></tr></table></div></div><div class="sol-step">\(\bar{x} = \dfrac{\sum f_i x_i}{\sum f_i} = \dfrac{390}{20} = 19.5\).</div><div class="ans-pill">Answer: \(19.5\)</div></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [4M]: If the mean of the following distribution is \(24\), find \(p\): <table class="data-tbl"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><th>\(f\)</th><td>3</td><td>\(p\)</td><td>5</td><td>2</td></tr></table></div><div class="sol-step">\(\sum f_i x_i = 30 + 20p + 150 + 80 = 260 + 20p\), \(\sum f_i = 10 + p\).</div><div class="sol-step">\(\dfrac{260 + 20p}{10 + p} = 24 \implies 260 + 20p = 240 + 24p \implies 4p = 20 \implies p = 5\).</div><div class="ans-pill">Answer: \(p = 5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q13 [4M]: The mean weight of 25 students is \(48\text{ kg}\). The mean of the first 12 is \(45\text{ kg}\) and the last 12 is \(50\text{ kg}\). Find the \(13^{\text{th}}\) student\'s weight.</div><div class="sol-step">Total \(= 25 \times 48 = 1200\text{ kg}\). First 12 + Last 12 \(= 12(45) + 12(50) = 540 + 600 = 1140\text{ kg}\).</div><div class="sol-step">\(13^{\text{th}}\) weight \(= 1200 - 1140 = 60\text{ kg}\).</div><div class="ans-pill">Answer: \(60\text{ kg}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q14 [3M]: Draw a Histogram for: 10–20 (5), 20–30 (8), 30–40 (12), 40–50 (7), 50–60 (3). State the modal class.</div><div class="sol-step">Draw continuous rectangles of width 10 on x-axis and heights 5, 8, 12, 7, 3 on y-axis (kink between 0 and 10).</div><div class="sol-step">Highest bar is 30–40.</div><div class="ans-pill">Answer: Modal class: 30–40</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q15 [3M]: The mean of \(n\) numbers is \(\bar{x}\). If each observation is multiplied by \(2\) and increased by \(5\), find the new mean in terms of \(\bar{x}\).</div><div class="sol-step">New mean \(= 2\bar{x} + 5\).</div><div class="ans-pill">Answer: \(2\bar{x} + 5\)</div></div>
+    <div class="tier-h">Tier 1 — Direct / Foundation (5 Qs) — Solutions</div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 1</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Find the mean of \(12, 18, 25, 15, 20\).</div><div class="sol-step">\(\bar{x} = \dfrac{12+18+25+15+20}{5} = \dfrac{90}{5} = 18\).</div><div class="ans-pill">Answer: \(18\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 2</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Find the median of \(9, 3, 14, 7, 11, 5, 18\).</div><div class="sol-step">Ascending: \(3, 5, 7, 9, 11, 14, 18\) (\(n=7\)).</div><div class="sol-step">Median \(= 4^{\text{th}}\) term \(= 9\).</div><div class="ans-pill">Answer: \(9\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 3</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Find the median of \(24, 16, 30, 12, 20, 28\).</div><div class="sol-step">Ascending: \(12, 16, 20, 24, 28, 30\) (\(n=6\)).</div><div class="sol-step">Median \(= \dfrac{3^{\text{rd}} + 4^{\text{th}}}{2} = \dfrac{20+24}{2} = 22\).</div><div class="ans-pill">Answer: \(22\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 4</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Find the class mark and class size of the interval \(25\text{–}35\).</div><div class="sol-step">Class mark \(= \dfrac{25+35}{2} = 30\); Class size \(= 35 - 25 = 10\).</div><div class="ans-pill">Answer: \(30,\; 10\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 5</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Convert discontinuous classes \(1\text{–}10,\; 11\text{–}20,\; 21\text{–}30\) into continuous form.</div><div class="sol-step">Adjustment \(= \frac{11-10}{2} = 0.5\).</div><div class="ans-pill">Answer: \(0.5\text{–}10.5,\; 10.5\text{–}20.5,\; 20.5\text{–}30.5\)</div></div><div class="tier-h">Tier 2 — Standard ICSE Application (6 Qs) — Solutions</div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 6</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> The mean of \(6\) numbers is \(24\). If one number is excluded, the mean becomes \(22\). Find the excluded number.</div><div class="sol-step">Sum of 6 \(= 6 \times 24 = 144\); Sum of 5 \(= 5 \times 22 = 110\).</div><div class="sol-step">Excluded number \(= 144 - 110 = 34\).</div><div class="ans-pill">Answer: \(34\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 7</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> If the mean of \(x, x+2, x+4, x+6, x+8\) is \(15\), find \(x\) and the mean of the first 3 observations.</div><div class="sol-step">\(\dfrac{5x + 20}{5} = 15 \implies x + 4 = 15 \implies x = 11\).</div><div class="sol-step">First 3: \(11, 13, 15 \implies\) Mean \(= 13\).</div><div class="ans-pill">Answer: \(x = 11,\; \text{Mean} = 13\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 8</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Find the mean of the distribution: <table class="data-tbl"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><th>\(f\)</th><td>3</td><td>5</td><td>8</td><td>3</td><td>1</td></tr></table></div><div class="sol-step">\(\sum f x = 30 + 100 + 240 + 120 + 50 = 540\), \(\sum f = 20\).</div><div class="sol-step">\(\bar{x} = \dfrac{540}{20} = 27\).</div><div class="ans-pill">Answer: \(27\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 9</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Observations \(12, 15, x+1, x+3, 24, 30\) are in ascending order with median \(20\). Find \(x\).</div><div class="sol-step">\(n = 6 \implies \text{Median} = \dfrac{(x+1)+(x+3)}{2} = x + 2 = 20 \implies x = 18\).</div><div class="ans-pill">Answer: \(x = 18\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 10</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> The mean of 10 observations was calculated as 40. Later it was found 52 was misread as 32. Find the correct mean.</div><div class="sol-step">Incorrect sum \(= 400\). Correct sum \(= 400 - 32 + 52 = 420\).</div><div class="sol-step">Correct mean \(= \dfrac{420}{10} = 42\).</div><div class="ans-pill">Answer: \(42\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 11</span><span class="sol-badge">4M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Find the mean of grouped data:<div style="overflow-x:auto;"><table class="data-tbl"><tr><th>Class</th><th>0–10</th><th>10–20</th><th>20–30</th><th>30–40</th></tr><tr><td>\(f\)</td><td>4</td><td>6</td><td>7</td><td>3</td></tr></table></div></div><div class="sol-step"><div style="overflow-x:auto;"><table class="data-tbl"><tr><th>Class / \(x\)</th><th>Freq (\(f_i\))</th><th>Mid-pt (\(x_i\))</th><th>\(f_i x_i\)</th></tr><tr><td>0–10</td><td>4</td><td>5</td><td>20</td></tr><tr><td>10–20</td><td>6</td><td>15</td><td>90</td></tr><tr><td>20–30</td><td>7</td><td>25</td><td>175</td></tr><tr><td>30–40</td><td>3</td><td>35</td><td>105</td></tr><tr style="font-weight:700;background:#fef9c3;"><td>Total</td><td>\(\sum f_i = 20\)</td><td>—</td><td>\(\sum f_i x_i = 390\)</td></tr></table></div></div><div class="sol-step">\(\bar{x} = \dfrac{\sum f_i x_i}{\sum f_i} = \dfrac{390}{20} = 19.5\).</div><div class="ans-pill">Answer: \(19.5\)</div></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs) — Solutions</div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 12</span><span class="sol-badge">4M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> If the mean of the following distribution is \(24\), find \(p\): <table class="data-tbl"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><th>\(f\)</th><td>3</td><td>\(p\)</td><td>5</td><td>2</td></tr></table></div><div class="sol-step">\(\sum f_i x_i = 30 + 20p + 150 + 80 = 260 + 20p\), \(\sum f_i = 10 + p\).</div><div class="sol-step">\(\dfrac{260 + 20p}{10 + p} = 24 \implies 260 + 20p = 240 + 24p \implies 4p = 20 \implies p = 5\).</div><div class="ans-pill">Answer: \(p = 5\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 13</span><span class="sol-badge">4M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> The mean weight of 25 students is \(48\text{ kg}\). The mean of the first 12 is \(45\text{ kg}\) and the last 12 is \(50\text{ kg}\). Find the \(13^{\text{th}}\) student\'s weight.</div><div class="sol-step">Total \(= 25 \times 48 = 1200\text{ kg}\). First 12 + Last 12 \(= 12(45) + 12(50) = 540 + 600 = 1140\text{ kg}\).</div><div class="sol-step">\(13^{\text{th}}\) weight \(= 1200 - 1140 = 60\text{ kg}\).</div><div class="ans-pill">Answer: \(60\text{ kg}\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 14</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Draw a Histogram for: 10–20 (5), 20–30 (8), 30–40 (12), 40–50 (7), 50–60 (3). State the modal class.</div><div class="sol-step">Draw continuous rectangles of width 10 on x-axis and heights 5, 8, 12, 7, 3 on y-axis (kink between 0 and 10).</div><div class="sol-step">Highest bar is 30–40.</div><div class="ans-pill">Answer: Modal class: 30–40</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 15</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> The mean of \(n\) numbers is \(\bar{x}\). If each observation is multiplied by \(2\) and increased by \(5\), find the new mean in terms of \(\bar{x}\).</div><div class="sol-step">New mean \(= 2\bar{x} + 5\).</div><div class="ans-pill">Answer: \(2\bar{x} + 5\)</div></div>
     
     <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>

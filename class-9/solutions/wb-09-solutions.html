@@ -7,96 +7,140 @@
   <style>
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
-body {
-  margin: 0; padding: 0 10px 48px;
-  background: #f2efe8; color: #1e293b;
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 13.8px; line-height: 1.62;
+html, body {
+  margin: 0; padding: 0;
+  background: #f1f5f9; color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px; line-height: 1.65;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
-.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+body { padding: 0 12px 44px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; max-width: 100%; }
 .elim-block {
-  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;
-  padding: 8px 12px; margin: 6px 0; overflow-x: auto;
-}
-.sheet {
-  max-width: 794px; margin: 10px auto 0;
-  background-color: #fffdf6;
-  background-image:
-    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
-    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
-  border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 18px 20px 24px 44px;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0; overflow-x: auto;
 }
 .top-actions {
   position: sticky; top: 0; z-index: 25;
   max-width: 794px; margin: 0 auto;
-  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  background: rgba(241, 245, 249, 0.96); backdrop-filter: blur(8px);
   border-bottom: 1px solid #cbd5e1;
-  padding: 8px 4px;
+  padding: 8px 6px;
   display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
   border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;
   border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer;
 }
-.btn-dark { background: #161513; color: #f7f5f0; border-color: #161513; }
-.btn-yellow { background: #f6dc84; color: #111; border-color: #ca8a04; }
-.hdr { border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
-.hdr-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; text-transform: uppercase; }
-.hdr h1 { margin: 4px 0 4px; font-family: "Segoe Print", "Segoe UI", cursive, sans-serif; font-size: 22px; color: #1e3a8a; }
-.hdr-sub { font-size: 13.5px; color: #334155; }
+.btn-dark { background: #1e293b; color: #f8fafc; border-color: #1e293b; }
+.btn-yellow { background: #fef08a; color: #713f12; border-color: #eab308; }
+
+.sheet {
+  max-width: 794px; margin: 12px auto 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 24px 26px 30px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+}
+.hdr {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #ffffff; border-radius: 10px;
+  padding: 16px 20px; margin-bottom: 18px;
+}
+.hdr-meta {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  font-size: 11.5px; font-weight: 700; color: #bfdbfe; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.hdr h1 { margin: 6px 0 6px; font-size: 20px; line-height: 1.3; color: #ffffff; font-weight: 800; }
+.hdr-sub { font-size: 13px; color: #e0f2fe; line-height: 1.5; }
+
 .formula-box {
-  background: rgba(254, 249, 195, 0.55); border: 1.5px solid #ca8a04; border-radius: 8px;
-  padding: 12px 16px; margin-bottom: 18px;
+  background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a;
+  border-radius: 8px; padding: 12px 16px; margin-bottom: 18px;
 }
 .formula-box h3 {
-  margin: 0 0 8px; font-family: "Segoe Print", cursive, sans-serif; font-size: 15px;
-  color: #713f12; border-bottom: 1.5px solid #eab308; display: inline-block;
+  margin: 0 0 8px; font-size: 14.5px; font-weight: 800; color: #166534;
 }
 .formula-box ul { margin: 4px 0 0 18px; padding: 0; }
 .formula-box li { margin-bottom: 5px; }
+
 .tier-h {
-  font-family: "Segoe Print", cursive, sans-serif; font-size: 16px; font-weight: 700;
-  color: #1e3a8a; border-bottom: 2px solid #1e3a8a; display: inline-block; margin: 16px 0 10px;
+  font-size: 16px; font-weight: 800; color: #1e3a8a;
+  border-bottom: 2px solid #2563eb; padding-bottom: 4px;
+  margin: 20px 0 12px;
 }
+.diagram-key {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+  padding: 8px 12px; margin-bottom: 14px; font-size: 12.5px; color: #475569;
+}
+.dk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
 .q-card {
-  background: rgba(255,255,255,0.88); border-left: 4px solid #2563eb;
-  border-bottom: 1px solid #e2e8f0; border-radius: 6px;
-  padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+  background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb;
+  border-radius: 8px; padding: 12px 15px; margin-bottom: 12px; break-inside: avoid;
 }
-.q-num { font-weight: 800; color: #1e3a8a; margin-right: 6px; }
-.q-marks { float: right; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 1px 8px; border-radius: 999px; }
+.q-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;
+}
+.q-num { font-weight: 800; color: #1e3a8a; font-size: 14.5px; }
+.q-marks {
+  font-size: 11.5px; font-weight: 700; background: #dcfce7; color: #166534;
+  padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+}
+.q-body { color: #1e293b; }
+
 .sol-card {
-  background: rgba(236, 253, 245, 0.9); border-left: 4px solid #047857;
-  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+  background: #ffffff; border: 1px solid #d1fae5; border-left: 4px solid #047857;
+  border-radius: 8px; padding: 13px 16px; margin-bottom: 14px; break-inside: avoid;
 }
-.sol-step { margin: 3px 0; }
+.sol-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+.sol-title { font-weight: 800; color: #065f46; font-size: 14.5px; }
+.sol-badge {
+  font-size: 11.5px; font-weight: 700; background: #ecfdf5; color: #047857;
+  border: 1px solid #a7f3d0; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+}
+.given-box {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 8px 12px; margin-bottom: 10px; font-size: 13.5px;
+}
+.given-lbl { font-weight: 700; color: #b91c1c; }
+.sol-step { margin: 5px 0; line-height: 1.65; }
 .ans-pill {
-  display: inline-block; margin-top: 6px; background: #fef08a; border: 1px solid #ca8a04;
-  color: #713f12; padding: 2px 10px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+  display: inline-block; margin-top: 8px; background: #dcfce7; border: 1px solid #86efac;
+  color: #065f46; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 13.5px;
 }
-.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12.5px; margin-left: 6px; }
-.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13.5px; }
-.data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: center; }
-.data-tbl th { background: #eff6ff; color: #1e3a8a; }
+.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12px; margin-left: 6px; }
+.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13px; }
+.data-tbl th, .data-tbl td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; }
+.data-tbl th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
 .footer-box {
-  margin-top: 22px; border: 1.5px dashed #dc2626; background: rgba(254, 242, 242, 0.88);
-  border-radius: 8px; padding: 12px 16px; font-family: "Segoe Print", cursive, sans-serif;
-  font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
+  margin-top: 20px; border: 1.5px dashed #dc2626; background: #fef2f2;
+  border-radius: 8px; padding: 12px 15px; font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
 }
-.svg-wrap { margin: 8px 0; text-align: center; }
+.svg-wrap { margin: 10px 0 4px; text-align: center; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
 @media (max-width: 640px) {
-  .sheet { padding: 14px 12px 18px 40px; }
-  .hdr h1 { font-size: 18px; }
+  body { padding: 0 0 36px; background: #ffffff; font-size: 13.5px; }
+  .top-actions { padding: 8px 10px; }
+  .btn { padding: 6px 10px; font-size: 12.5px; }
+  .sheet {
+    margin: 0; border: 0; border-radius: 0; box-shadow: none;
+    padding: 12px 12px 22px;
+  }
+  .hdr { padding: 13px 14px; border-radius: 8px; }
+  .hdr h1 { font-size: 17.5px; }
+  .q-card, .sol-card { padding: 11px 12px; }
 }
 @media print {
   body { background: #fff; padding: 0; }
   .top-actions { display: none; }
-  .sheet { box-shadow: none; border: 0; max-width: 100%; }
+  .sheet { box-shadow: none; border: 0; max-width: 100%; padding: 0; }
 }
 </style>
   
@@ -120,7 +164,7 @@ body {
       <h1>WB-9 Solutions: Logarithms + Simultaneous T1-Mistake Drill</h1>
       <div class="hdr-sub">ICSE Step-by-Step Process-Marking Format &bull; Ch 1 & Ch 2</div>
     </div>
-    <div class="tier-h">Tier 1 — Trap Check (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: Evaluate \(\log_{10} 0.0001 + \log_2 32\).</div><div class="sol-step">\(-4 + 5 = 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: Find \(x\): \(\log_5(3x - 2) = 2\).</div><div class="sol-step">\(3x - 2 = 25 \implies 3x = 27 \implies x = 9\).</div><div class="ans-pill">Answer: \(x = 9\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [2M]: Solve: \(7x - 3y = 15,\; 2x + 3y = 12\).</div><div class="sol-step">Adding: \(9x = 27 \implies x = 3,\; y = 2\).</div><div class="ans-pill">Answer: \(x = 3,\; y = 2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [2M]: Simplify: \(3\log 2 + \log 5 - \log 4\).</div><div class="sol-step">\(\log(8 \times 5 \div 4) = \log 10 = 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="tier-h">Tier 2 — T1-Error Correction (6 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [3M]: Solve: \(\dfrac{4}{x} + 3y = 14,\; \dfrac{3}{x} - 4y = 23\).</div><div class="sol-step">Let \(\frac{1}{x} = u\): \(4u+3y=14,\; 3u-4y=23\).</div><div class="sol-step">\(4(1)+3(2) \implies 25u = 125 \implies u = 5 \implies x = \frac{1}{5},\; y = -2\).</div><div class="ans-pill">Answer: \(x = \frac{1}{5},\; y = -2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: Given \(\log 2 = 0.3010, \log 3 = 0.4771\), find \(\log\sqrt{12}\).</div><div class="sol-step">\(\frac{1}{2}\log(4\times 3) = \frac{1}{2}(2\log 2 + \log 3) = \frac{1}{2}(0.6020+0.4771) = 0.53955\).</div><div class="ans-pill">Answer: \(0.53955\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [3M]: Solve the symmetric system: \(23x - 29y = 98,\; 29x - 23y = 110\).</div><div class="sol-step">Adding (1) and (2): \(52x - 52y = 208 \implies x - y = 4 \;\text{...(3)}\).</div><div class="sol-step">Subtracting (1) from (2): \(6x + 6y = 12 \implies x + y = 2 \;\text{...(4)}\).</div><div class="sol-step">Adding (3) and (4): \(2x = 6 \implies x = 3\). Substituting in (4): \(3 + y = 2 \implies y = -1\).</div><div class="ans-pill">Answer: \(x = 3,\; y = -1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [3M]: Solve for \(x\): \(\log_{10}(x+5) + \log_{10}(x-4) = 1\).</div><div class="sol-step">\(\log_{10}[(x+5)(x-4)] = 1 \implies (x+5)(x-4) = 10\).</div><div class="sol-step">\(x^2 + x - 30 = 0 \implies (x+6)(x-5) = 0\).</div><div class="sol-step">Reject \(x = -6\) (domain \(x > 4\)) \(\implies x = 5\).</div><div class="ans-pill">Answer: \(x = 5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: Evaluate without tables: \(\dfrac{\log 64 - \log 8}{\log 4}\).</div><div class="sol-step">\(= \dfrac{\log(64/8)}{\log 4} = \dfrac{\log 8}{\log 4} = \dfrac{3\log 2}{2\log 2} = \dfrac{3}{2}\).</div><div class="ans-pill">Answer: \(\dfrac{3}{2}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [3M]: Solve by cross-multiplication: \(5x - 2y = 11,\; 3x + 4y = 17\).</div><div class="sol-step">\(2(1)+(2) \implies 13x = 39 \implies x = 3,\; y = 2\).</div><div class="ans-pill">Answer: \(x = 3,\; y = 2\)</div></div><div class="tier-h">Tier 3 — Exam-Level Challenge (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [4M]: If \(\log\left(\frac{a+b}{3}\right) = \frac{1}{2}(\log a + \log b)\), prove \(a^2 + b^2 = 7ab\).</div><div class="sol-step">\(\frac{a+b}{3} = \sqrt{ab} \implies (a+b)^2 = 9ab \implies a^2 + 2ab + b^2 = 9ab \implies a^2+b^2 = 7ab\).</div><div class="ans-pill">Answer: Proved</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [4M]: Solve: \(\dfrac{5}{x-1} + \dfrac{1}{y-2} = 2,\; \dfrac{6}{x-1} - \dfrac{3}{y-2} = 1\).</div><div class="sol-step">Let \(u=\frac{1}{x-1}, v=\frac{1}{y-2}\): \(5u+v=2,\; 6u-3v=1\).</div><div class="sol-step">\(3(1)+(2) \implies 21u = 7 \implies u = \frac{1}{3}, v = \frac{1}{3} \implies x = 4,\; y = 5\).</div><div class="ans-pill">Answer: \(x = 4,\; y = 5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q13 [3M]: If \(x = \log_2 3\) and \(y = \log_2 5\), express \(\log_2 75\) in terms of \(x, y\).</div><div class="sol-step">\(75 = 3 \times 5^2 \implies \log_2 75 = \log_2 3 + 2\log_2 5 = x + 2y\).</div><div class="ans-pill">Answer: \(x + 2y\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q14 [3M]: Find \(a\) and \(b\) if \(x = 3, y = -2\) is the solution of \(ax + by = 1\) and \(bx - ay = 5\).</div><div class="sol-step">Substitute \(x = 3, y = -2\): \(3a - 2b = 1 \;\text{...(1)}\) and \(2a + 3b = 5 \;\text{...(2)}\).</div><div class="sol-step">Multiply (1) by \(3\) and (2) by \(2\), then add:</div><div class="sol-step"><div class="elim-block">\[\begin{array}{rrl} 9a & {}- 6b & {}= 3 \\ +\quad 4a & {}+ 6b & {}= 10 \\ \hline 13a & & {}= 13 \end{array}\]</div></div><div class="sol-step">\(a = 1\). Substituting \(a = 1\) in (1): \(3(1) - 2b = 1 \implies b = 1\).</div><div class="ans-pill">Answer: \(a = 1,\; b = 1\)</div></div>
+    <div class="tier-h">Tier 1 — Trap Check (4 Qs) — Solutions</div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 1</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Evaluate \(\log_{10} 0.0001 + \log_2 32\).</div><div class="sol-step">\(-4 + 5 = 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 2</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Find \(x\): \(\log_5(3x - 2) = 2\).</div><div class="sol-step">\(3x - 2 = 25 \implies 3x = 27 \implies x = 9\).</div><div class="ans-pill">Answer: \(x = 9\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 3</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Solve: \(7x - 3y = 15,\; 2x + 3y = 12\).</div><div class="sol-step">Adding: \(9x = 27 \implies x = 3,\; y = 2\).</div><div class="ans-pill">Answer: \(x = 3,\; y = 2\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 4</span><span class="sol-badge">2M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Simplify: \(3\log 2 + \log 5 - \log 4\).</div><div class="sol-step">\(\log(8 \times 5 \div 4) = \log 10 = 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="tier-h">Tier 2 — T1-Error Correction (6 Qs) — Solutions</div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 5</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Solve: \(\dfrac{4}{x} + 3y = 14,\; \dfrac{3}{x} - 4y = 23\).</div><div class="sol-step">Let \(\frac{1}{x} = u\): \(4u+3y=14,\; 3u-4y=23\).</div><div class="sol-step">\(4(1)+3(2) \implies 25u = 125 \implies u = 5 \implies x = \frac{1}{5},\; y = -2\).</div><div class="ans-pill">Answer: \(x = \frac{1}{5},\; y = -2\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 6</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Given \(\log 2 = 0.3010, \log 3 = 0.4771\), find \(\log\sqrt{12}\).</div><div class="sol-step">\(\frac{1}{2}\log(4\times 3) = \frac{1}{2}(2\log 2 + \log 3) = \frac{1}{2}(0.6020+0.4771) = 0.53955\).</div><div class="ans-pill">Answer: \(0.53955\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 7</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Solve the symmetric system: \(23x - 29y = 98,\; 29x - 23y = 110\).</div><div class="sol-step">Adding (1) and (2): \(52x - 52y = 208 \implies x - y = 4 \;\text{...(3)}\).</div><div class="sol-step">Subtracting (1) from (2): \(6x + 6y = 12 \implies x + y = 2 \;\text{...(4)}\).</div><div class="sol-step">Adding (3) and (4): \(2x = 6 \implies x = 3\). Substituting in (4): \(3 + y = 2 \implies y = -1\).</div><div class="ans-pill">Answer: \(x = 3,\; y = -1\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 8</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Solve for \(x\): \(\log_{10}(x+5) + \log_{10}(x-4) = 1\).</div><div class="sol-step">\(\log_{10}[(x+5)(x-4)] = 1 \implies (x+5)(x-4) = 10\).</div><div class="sol-step">\(x^2 + x - 30 = 0 \implies (x+6)(x-5) = 0\).</div><div class="sol-step">Reject \(x = -6\) (domain \(x > 4\)) \(\implies x = 5\).</div><div class="ans-pill">Answer: \(x = 5\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 9</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Evaluate without tables: \(\dfrac{\log 64 - \log 8}{\log 4}\).</div><div class="sol-step">\(= \dfrac{\log(64/8)}{\log 4} = \dfrac{\log 8}{\log 4} = \dfrac{3\log 2}{2\log 2} = \dfrac{3}{2}\).</div><div class="ans-pill">Answer: \(\dfrac{3}{2}\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 10</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Solve by cross-multiplication: \(5x - 2y = 11,\; 3x + 4y = 17\).</div><div class="sol-step">\(2(1)+(2) \implies 13x = 39 \implies x = 3,\; y = 2\).</div><div class="ans-pill">Answer: \(x = 3,\; y = 2\)</div></div><div class="tier-h">Tier 3 — Exam-Level Challenge (4 Qs) — Solutions</div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 11</span><span class="sol-badge">4M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> If \(\log\left(\frac{a+b}{3}\right) = \frac{1}{2}(\log a + \log b)\), prove \(a^2 + b^2 = 7ab\).</div><div class="sol-step">\(\frac{a+b}{3} = \sqrt{ab} \implies (a+b)^2 = 9ab \implies a^2 + 2ab + b^2 = 9ab \implies a^2+b^2 = 7ab\).</div><div class="ans-pill">Answer: Proved</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 12</span><span class="sol-badge">4M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Solve: \(\dfrac{5}{x-1} + \dfrac{1}{y-2} = 2,\; \dfrac{6}{x-1} - \dfrac{3}{y-2} = 1\).</div><div class="sol-step">Let \(u=\frac{1}{x-1}, v=\frac{1}{y-2}\): \(5u+v=2,\; 6u-3v=1\).</div><div class="sol-step">\(3(1)+(2) \implies 21u = 7 \implies u = \frac{1}{3}, v = \frac{1}{3} \implies x = 4,\; y = 5\).</div><div class="ans-pill">Answer: \(x = 4,\; y = 5\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 13</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> If \(x = \log_2 3\) and \(y = \log_2 5\), express \(\log_2 75\) in terms of \(x, y\).</div><div class="sol-step">\(75 = 3 \times 5^2 \implies \log_2 75 = \log_2 3 + 2\log_2 5 = x + 2y\).</div><div class="ans-pill">Answer: \(x + 2y\)</div></div><div class="sol-card"><div class="sol-head"><span class="sol-title">Solution 14</span><span class="sol-badge">3M &bull; Step-by-Step</span></div><div class="given-box"><span class="given-lbl">Question:</span> Find \(a\) and \(b\) if \(x = 3, y = -2\) is the solution of \(ax + by = 1\) and \(bx - ay = 5\).</div><div class="sol-step">Substitute \(x = 3, y = -2\): \(3a - 2b = 1 \;\text{...(1)}\) and \(2a + 3b = 5 \;\text{...(2)}\).</div><div class="sol-step">Multiply (1) by \(3\) and (2) by \(2\), then add:</div><div class="sol-step"><div class="elim-block">\[\begin{array}{rrl} 9a & {}- 6b & {}= 3 \\ +\quad 4a & {}+ 6b & {}= 10 \\ \hline 13a & & {}= 13 \end{array}\]</div></div><div class="sol-step">\(a = 1\). Substituting \(a = 1\) in (1): \(3(1) - 2b = 1 \implies b = 1\).</div><div class="ans-pill">Answer: \(a = 1,\; b = 1\)</div></div>
     
     <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
