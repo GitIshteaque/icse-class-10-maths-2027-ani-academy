@@ -6,15 +6,15 @@
   const KEY_PIN = 'ani_c9_pin_ok_v1';
   const KEY_THEME = 'ani_maths_theme_v1';
 
-  const res = await fetch('./data/schedule.json?v=2');
+  const res = await fetch('./data/schedule.json?v=3');
   const DATA = await res.json();
 
   const LEVELS = [
-    { num: 1, title: 'Level 1: Algebra Core', sub: '27–29 Dec • Logarithms & Simultaneous Equations + Boss T1-A', color: '#f6dc84', start: 0, end: 3 },
-    { num: 2, title: 'Level 2: Data & Trig Foundations', sub: '30 Dec – 1 Jan • Statistics & Trigonometry + Boss T1-B', color: '#aee3c6', start: 3, end: 6 },
-    { num: 3, title: 'Level 3: Word Problems & T1 Mastery', sub: '2–6 Jan • Word Problems + Mistake Drills + Bosses T1-C, T1-D, T2-A', color: '#a9b5ef', start: 6, end: 11 },
-    { num: 4, title: 'Level 4: Exam-Week Sprint & RT-1', sub: '7–14 Jan • Light Maintenance + Bosses T2-B, T2-C, RT-1', color: '#f4c79a', start: 11, end: 19 },
-    { num: 5, title: 'Level 5: Final Mock & 95+ Arena', sub: '15–18 Jan • Top-15 Must-Do + Error Audit + Final Boss MOCK', color: '#f3b1a8', start: 19, end: 23 },
+    { num: 1, title: 'Level 1: Algebra Core', sub: '27–29 Dec • Logarithms & Simultaneous Linear Equations + Boss: Test 1A', color: '#f6dc84', start: 0, end: 3 },
+    { num: 2, title: 'Level 2: Statistics & Trigonometry Foundations', sub: '30 Dec – 1 Jan • Statistics & Trigonometry + Boss: Test 1B', color: '#aee3c6', start: 3, end: 6 },
+    { num: 3, title: 'Level 3: Word Problems & Test 1 Mastery', sub: '2–6 Jan • Word Problems + Mistake Drills + Bosses: Test 1C, Test 1D, Test 2A', color: '#a9b5ef', start: 6, end: 11 },
+    { num: 4, title: 'Level 4: Exam-Week Sprint & Revision Test 1', sub: '7–14 Jan • Light Maintenance + Bosses: Test 2B, Test 2C, Revision Test 1', color: '#f4c79a', start: 11, end: 19 },
+    { num: 5, title: 'Level 5: Final Mock & 95+ Arena', sub: '15–18 Jan • Top-15 Must-Do + Error Audit + Final Boss: Full Mock Test', color: '#f3b1a8', start: 19, end: 23 },
   ];
 
   let checks = JSON.parse(localStorage.getItem(KEY_CHK) || '{}');
@@ -97,7 +97,7 @@
         <div>
           <span class="badge-yellow">TODAY'S QUEST &bull; ${esc(dayObj.day)}</span>
           ${dayObj.liveClass ? `<span class="badge-green" style="margin-left:6px;">Live Class</span>` : ''}
-          ${test ? `<span class="badge-red" style="margin-left:6px;">Boss Test: ${esc(test.id)}</span>` : ''}
+          ${test ? `<span class="badge-red" style="margin-left:6px;">Boss Test: ${esc(test.label || test.id)}</span>` : ''}
         </div>
         <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;">Budget: ${esc(dayObj.budget)}</span>
       </div>
@@ -123,7 +123,7 @@
         <div class="m-box">
           <h4>3. Test / Boss Battle</h4>
           ${test
-            ? `<p style="margin:0 0 8px;font-size:13px;font-weight:600;">${esc(test.id)}: ${esc(test.chapters)} (${test.marks}M)</p>
+            ? `<p style="margin:0 0 8px;font-size:13px;font-weight:600;">${esc(test.label || test.id)}: ${esc(test.chapters)} (${test.marks}M)</p>
                <div style="display:flex;gap:6px;flex-wrap:wrap;">
                  <a class="btn-inv" href="${esc(test.paperUrl)}" target="_blank">Open Test</a>
                  <a class="btn-sec" href="${esc(test.keyUrl)}" target="_blank">Marking Key</a>
@@ -146,7 +146,7 @@
       out.innerHTML = LEVELS.map((lv) => {
         const slice = DATA.days.slice(lv.start, lv.end);
         const cleared = slice.filter((d) => checks[d.date]?.wb).length;
-        return `<section class="level-card">
+        return `<section class="level-card" id="lv-${lv.num}">
           <div class="level-head" style="background:${lv.color}" data-toggle-lv>
             <div>
               <h3>${esc(lv.title)}</h3>
@@ -176,7 +176,7 @@
                 </div>
                 <div class="card-actions">
                   ${wb ? `<a class="btn-yellow" href="${esc(wb.url)}" target="_blank">${esc(wb.id)}</a><a class="btn-sec" href="${esc(wb.solUrl)}" target="_blank">Solutions</a>` : ''}
-                  ${test ? `<a class="btn-inv" href="${esc(test.paperUrl)}" target="_blank">${esc(test.id)}</a><a class="btn-sec" href="${esc(test.keyUrl)}" target="_blank">Key</a>` : ''}
+                  ${test ? `<a class="btn-inv" href="${esc(test.paperUrl)}" target="_blank">${esc(test.label || test.id)}</a><a class="btn-sec" href="${esc(test.keyUrl)}" target="_blank">Key</a>` : ''}
                 </div>
               </article>`;
             }).join('')}
@@ -343,6 +343,24 @@
   document.getElementById('themeBtn').addEventListener('click', () => {
     const cur = document.documentElement.getAttribute('data-theme') || 'light';
     applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('duoNav').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-jump]');
+    if (!btn) return;
+    const tgt = btn.dataset.jump;
+    if (tgt === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (tgt === 'bottom') { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); return; }
+    if (activeTab !== 'levels') {
+      activeTab = 'levels';
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === 'levels'));
+      renderTabContent();
+    }
+    const el = document.getElementById(tgt);
+    if (el) {
+      el.classList.remove('collapsed');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 
   applyTheme(localStorage.getItem(KEY_THEME) || 'light');

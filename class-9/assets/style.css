@@ -193,3 +193,52 @@ th { background: var(--paper-2); font-size: 12px; text-transform: uppercase; let
   .hud-grid { grid-template-columns: repeat(3, 1fr); }
   .level-body, .grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* Duolingo-Style Animations & Smooth Up/Down Navigator */
+@keyframes duoPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes xpShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+html { scroll-behavior: smooth; }
+.prog-fill {
+  background: linear-gradient(90deg, #16a34a, #2563eb, #16a34a);
+  background-size: 200% 100%;
+  animation: xpShimmer 3s linear infinite;
+}
+.level-card, .card, .mission-card {
+  animation: duoPop 0.28s ease-out both;
+}
+.btn-inv, .btn-yellow, .btn-sec, .tab-btn, .duo-pill {
+  transition: transform 0.16s cubic-bezier(.34,1.56,.64,1), box-shadow 0.16s ease;
+}
+.btn-inv:active, .btn-yellow:active, .btn-sec:active, .tab-btn:active, .duo-pill:active {
+  transform: scale(0.95);
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-md);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.duo-nav {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(22, 21, 19, 0.92); backdrop-filter: blur(10px);
+  padding: 6px 8px; border-radius: 999px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.duo-pill {
+  color: #f8fafc; font-size: 12px; font-weight: 800;
+  padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+}
+.duo-pill:hover { background: rgba(255, 255, 255, 0.15); }
+.duo-pill[data-jump^="lv-"] { background: rgba(246, 220, 132, 0.16); color: #f6dc84; }
+@media (max-width: 480px) {
+  .duo-nav { bottom: 10px; padding: 5px 6px; gap: 3px; }
+  .duo-pill { font-size: 11px; padding: 5px 8px; }
+}

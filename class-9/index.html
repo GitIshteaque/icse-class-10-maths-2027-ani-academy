@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css?v=2" />
+  <link rel="stylesheet" href="./assets/style.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -76,6 +76,17 @@
     </div>
   </div>
 
-  <script src="./assets/app.js?v=2"></script>
+  <!-- Floating Duolingo-Style Up/Down & Level Quick-Jump Bar -->
+  <nav class="duo-nav" id="duoNav" aria-label="Quick Level Navigation">
+    <button type="button" class="duo-pill" data-jump="top" title="Scroll to Top">&#9650; Top</button>
+    <button type="button" class="duo-pill" data-jump="lv-1">L1</button>
+    <button type="button" class="duo-pill" data-jump="lv-2">L2</button>
+    <button type="button" class="duo-pill" data-jump="lv-3">L3</button>
+    <button type="button" class="duo-pill" data-jump="lv-4">L4</button>
+    <button type="button" class="duo-pill" data-jump="lv-5">L5</button>
+    <button type="button" class="duo-pill" data-jump="bottom" title="Scroll to Bottom">&#9660;</button>
+  </nav>
+
+  <script src="./assets/app.js?v=3"></script>
 </body>
 </html>
