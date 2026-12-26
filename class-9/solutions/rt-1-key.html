@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT-1 Marking Scheme — A&amp;I Academy</title>
+  <style>
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px 12px 48px;
+  background: #f2efe8; color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65;
+}
+.sheet {
+  max-width: 860px; margin: 0 auto;
+  background-color: #fffdf6;
+  background-image:
+    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
+    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+  border: 1px solid #cbd5e1; border-radius: 8px;
+  padding: 20px 22px 24px 48px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.top-actions {
+  max-width: 860px; margin: 0 auto 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;
+  border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer;
+}
+.btn-dark { background: #161513; color: #f7f5f0; border-color: #161513; }
+.btn-yellow { background: #f6dc84; color: #111; border-color: #ca8a04; }
+.hdr { border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
+.hdr-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; text-transform: uppercase; }
+.hdr h1 { margin: 4px 0 4px; font-family: "Segoe Print", "Segoe UI", cursive, sans-serif; font-size: 22px; color: #1e3a8a; }
+.hdr-sub { font-size: 13.5px; color: #334155; }
+.formula-box {
+  background: rgba(254, 249, 195, 0.55); border: 1.5px solid #ca8a04; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 18px;
+}
+.formula-box h3 {
+  margin: 0 0 8px; font-family: "Segoe Print", cursive, sans-serif; font-size: 15px;
+  color: #713f12; border-bottom: 1.5px solid #eab308; display: inline-block;
+}
+.formula-box ul { margin: 4px 0 0 18px; padding: 0; }
+.formula-box li { margin-bottom: 5px; }
+.tier-h {
+  font-family: "Segoe Print", cursive, sans-serif; font-size: 16px; font-weight: 700;
+  color: #1e3a8a; border-bottom: 2px solid #1e3a8a; display: inline-block; margin: 16px 0 10px;
+}
+.q-card {
+  background: rgba(255,255,255,0.88); border-left: 4px solid #2563eb;
+  border-bottom: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.q-num { font-weight: 800; color: #1e3a8a; margin-right: 6px; }
+.q-marks { float: right; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 1px 8px; border-radius: 999px; }
+.sol-card {
+  background: rgba(236, 253, 245, 0.9); border-left: 4px solid #047857;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.sol-step { margin: 3px 0; }
+.ans-pill {
+  display: inline-block; margin-top: 6px; background: #fef08a; border: 1px solid #ca8a04;
+  color: #713f12; padding: 2px 10px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+}
+.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12.5px; margin-left: 6px; }
+.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13.5px; }
+.data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: center; }
+.data-tbl th { background: #eff6ff; color: #1e3a8a; }
+.footer-box {
+  margin-top: 22px; border: 1.5px dashed #dc2626; background: rgba(254, 242, 242, 0.88);
+  border-radius: 8px; padding: 12px 16px; font-family: "Segoe Print", cursive, sans-serif;
+  font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
+}
+.svg-wrap { margin: 8px 0; text-align: center; }
+@media (max-width: 640px) {
+  .sheet { padding: 14px 12px 18px 40px; }
+  .hdr h1 { font-size: 18px; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .top-actions { display: none; }
+  .sheet { box-shadow: none; border: 0; max-width: 100%; }
+}
+</style>
+  
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+
+</head>
+<body>
+  <div class="top-actions">
+    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+  </div>
+  <div class="sheet">
+    
+    <div class="hdr">
+      <div class="hdr-meta">
+        <span>A&amp;I Academy &bull; Official Marking Scheme &amp; Solution Key</span>
+        <span>RT-1 &bull; 30 Marks</span>
+      </div>
+      <h1>RT-1 Marking Scheme: Logarithms + Simultaneous + Statistics</h1>
+      <div class="hdr-sub">Step-by-step ICSE process marks shown in red tags for fast grading.</div>
+    </div>
+    <div class="tier-h">Section A — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [3M]: Evaluate: \(\log_2 16 + \log_3 81 - \log_7 7\).</div><div class="sol-step">\(4 + 4 - 1 = 7\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(7\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: Solve: \(3x - 2y = 7,\; 2x + 3y = 9\).</div><div class="sol-step">\(x = 3,\; y = 1\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(x=3,\; y=1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [4M]: Find median of \(15, 8, 22, 11, 19, 25, 13, 17\).</div><div class="sol-step">Sorted: \(8,11,13,15,17,19,22,25 \implies \frac{15+17}{2}=16\) <span class="mark-tag">[4M]</span></div><div class="ans-pill">Final Answer: \(16\)</div></div>
+    <div class="tier-h">Section B — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [5M]: Solve: \(\log_{10}(x+4) + \log_{10}(x-5) = 1\).</div><div class="sol-step">\((x+4)(x-5)=10 \implies x^2-x-30=0 \implies (x-6)(x+5)=0 \implies x=6\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(x = 6\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [5M]: Solve: \(\dfrac{6}{x} + \dfrac{4}{y} = 4,\; \dfrac{9}{x} - \dfrac{2}{y} = 1\).</div><div class="sol-step">\(x = 4,\; y = 1.6\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(x=4,\; y=1.6\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [5M]: Find grouped mean: 0–10(5), 10–20(7), 20–30(5), 30–40(3).</div><div class="sol-step">\(\frac{25+105+125+105}{20} = \frac{360}{20} = 18\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(18\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [5M]: Mean of 10 numbers is 24. One number 42 is excluded. Find new mean.</div><div class="sol-step">\(\frac{240 - 42}{9} = \frac{198}{9} = 22\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(22\)</div></div>
+    
+  </div>
+</body>
+</html>

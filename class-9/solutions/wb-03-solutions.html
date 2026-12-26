@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WB-3 Solutions: Logarithms + Simultaneous Mixed Drill — A&amp;I Academy</title>
+  <style>
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px 12px 48px;
+  background: #f2efe8; color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65;
+}
+.sheet {
+  max-width: 860px; margin: 0 auto;
+  background-color: #fffdf6;
+  background-image:
+    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
+    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+  border: 1px solid #cbd5e1; border-radius: 8px;
+  padding: 20px 22px 24px 48px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.top-actions {
+  max-width: 860px; margin: 0 auto 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;
+  border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer;
+}
+.btn-dark { background: #161513; color: #f7f5f0; border-color: #161513; }
+.btn-yellow { background: #f6dc84; color: #111; border-color: #ca8a04; }
+.hdr { border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
+.hdr-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; text-transform: uppercase; }
+.hdr h1 { margin: 4px 0 4px; font-family: "Segoe Print", "Segoe UI", cursive, sans-serif; font-size: 22px; color: #1e3a8a; }
+.hdr-sub { font-size: 13.5px; color: #334155; }
+.formula-box {
+  background: rgba(254, 249, 195, 0.55); border: 1.5px solid #ca8a04; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 18px;
+}
+.formula-box h3 {
+  margin: 0 0 8px; font-family: "Segoe Print", cursive, sans-serif; font-size: 15px;
+  color: #713f12; border-bottom: 1.5px solid #eab308; display: inline-block;
+}
+.formula-box ul { margin: 4px 0 0 18px; padding: 0; }
+.formula-box li { margin-bottom: 5px; }
+.tier-h {
+  font-family: "Segoe Print", cursive, sans-serif; font-size: 16px; font-weight: 700;
+  color: #1e3a8a; border-bottom: 2px solid #1e3a8a; display: inline-block; margin: 16px 0 10px;
+}
+.q-card {
+  background: rgba(255,255,255,0.88); border-left: 4px solid #2563eb;
+  border-bottom: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.q-num { font-weight: 800; color: #1e3a8a; margin-right: 6px; }
+.q-marks { float: right; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 1px 8px; border-radius: 999px; }
+.sol-card {
+  background: rgba(236, 253, 245, 0.9); border-left: 4px solid #047857;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.sol-step { margin: 3px 0; }
+.ans-pill {
+  display: inline-block; margin-top: 6px; background: #fef08a; border: 1px solid #ca8a04;
+  color: #713f12; padding: 2px 10px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+}
+.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12.5px; margin-left: 6px; }
+.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13.5px; }
+.data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: center; }
+.data-tbl th { background: #eff6ff; color: #1e3a8a; }
+.footer-box {
+  margin-top: 22px; border: 1.5px dashed #dc2626; background: rgba(254, 242, 242, 0.88);
+  border-radius: 8px; padding: 12px 16px; font-family: "Segoe Print", cursive, sans-serif;
+  font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
+}
+.svg-wrap { margin: 8px 0; text-align: center; }
+@media (max-width: 640px) {
+  .sheet { padding: 14px 12px 18px 40px; }
+  .hdr h1 { font-size: 18px; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .top-actions { display: none; }
+  .sheet { box-shadow: none; border: 0; max-width: 100%; }
+}
+</style>
+  
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+
+</head>
+<body>
+  <div class="top-actions">
+    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+  </div>
+  <div class="sheet">
+    
+    <div class="hdr">
+      <div class="hdr-meta">
+        <span>A&amp;I Academy &bull; Teacher Solution Key</span>
+        <span>WB-3 &bull; Tue, 29 Dec 2026</span>
+      </div>
+      <h1>WB-3 Solutions: Logarithms + Simultaneous Mixed Drill</h1>
+      <div class="hdr-sub">ICSE Step-by-Step Process-Marking Format &bull; Ch 1 & Ch 2</div>
+    </div>
+    <div class="tier-h">Tier 1 — Warm-Up (3 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: Find \(x\) if \(\log_4(x - 1) = 2\).</div><div class="sol-step">\(x - 1 = 4^2 = 16 \implies x = 17\).</div><div class="ans-pill">Answer: \(x = 17\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: Solve: \(5x + 3y = 19,\; 2x - 3y = 2\).</div><div class="sol-step">Adding: \(7x = 21 \implies x = 3,\; y = \frac{4}{3}\).</div><div class="ans-pill">Answer: \(x = 3,\; y = \frac{4}{3}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [2M]: Simplify: \(\log_{10} 25 + \log_{10} 4\).</div><div class="sol-step">\(= \log_{10}(25 \times 4) = \log_{10} 100 = 2\).</div><div class="ans-pill">Answer: \(2\)</div></div><div class="tier-h">Tier 2 — Pre-T1 Standard (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: Solve: \(\dfrac{6}{x} + \dfrac{4}{y} = 4,\; \dfrac{9}{x} - \dfrac{2}{y} = 1\).</div><div class="sol-step">Let \(u = \frac{1}{x}, v = \frac{1}{y}\): \(6u+4v=4,\; 9u-2v=1\).</div><div class="sol-step">\(24u = 6 \implies u = \frac{1}{4},\; v = \frac{5}{8} \implies x = 4,\; y = \frac{8}{5}\).</div><div class="ans-pill">Answer: \(x = 4,\; y = 1.6\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [3M]: If \(\log(x + y) = \log 8\) and \(\log_2(x - y) = 2\), find \(x, y\).</div><div class="sol-step">\(x + y = 8\) and \(x - y = 2^2 = 4\).</div><div class="sol-step">Adding: \(2x = 12 \implies x = 6,\; y = 2\).</div><div class="ans-pill">Answer: \(x = 6,\; y = 2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: Evaluate: \(\dfrac{\log 8 + \log 27}{\log 6}\).</div><div class="sol-step">\(= \dfrac{\log(8 \times 27)}{\log 6} = \dfrac{\log 216}{\log 6} = \dfrac{\log 6^3}{\log 6} = 3\).</div><div class="ans-pill">Answer: \(3\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [3M]: Solve by cross-multiplication: \(3x - 4y = 10,\; 4x + 3y = 5\).</div><div class="sol-step">\(3(1)+4(2) \implies 25x = 50 \implies x = 2,\; y = -1\).</div><div class="ans-pill">Answer: \(x = 2,\; y = -1\)</div></div><div class="tier-h">Tier 3 — Exam-Level Challenge (3 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [4M]: If \(\log_2 x + \log_2 y = 5\) and \(\log_2 x - \log_2 y = 1\), find \(x\) and \(y\).</div><div class="sol-step">Adding: \(2\log_2 x = 6 \implies \log_2 x = 3 \implies x = 8\).</div><div class="sol-step">\(\log_2 y = 2 \implies y = 4\).</div><div class="ans-pill">Answer: \(x = 8,\; y = 4\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [4M]: Solve: \(101x + 99y = 501,\; 99x + 101y = 499\).</div><div class="sol-step">Add: \(200(x+y)=1000 \implies x+y=5\). Sub: \(2(x-y)=2 \implies x-y=1\).</div><div class="sol-step">\(x = 3,\; y = 2\).</div><div class="ans-pill">Answer: \(x = 3,\; y = 2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [4M]: Prove: \(2\log\dfrac{15}{18} - \log\dfrac{25}{162} + \log\dfrac{4}{9} = \log 2\).</div><div class="sol-step">\(\log\left(\dfrac{25}{36} \times \dfrac{162}{25} \times \dfrac{4}{9}\right) = \log\left(\dfrac{162 \times 4}{36 \times 9}\right) = \log 2\).</div><div class="ans-pill">Answer: Proved (\(\log 2\))</div></div>
+    
+  </div>
+</body>
+</html>

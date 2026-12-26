@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T1-D Marking Scheme — A&amp;I Academy</title>
+  <style>
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px 12px 48px;
+  background: #f2efe8; color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65;
+}
+.sheet {
+  max-width: 860px; margin: 0 auto;
+  background-color: #fffdf6;
+  background-image:
+    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
+    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+  border: 1px solid #cbd5e1; border-radius: 8px;
+  padding: 20px 22px 24px 48px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.top-actions {
+  max-width: 860px; margin: 0 auto 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;
+  border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer;
+}
+.btn-dark { background: #161513; color: #f7f5f0; border-color: #161513; }
+.btn-yellow { background: #f6dc84; color: #111; border-color: #ca8a04; }
+.hdr { border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
+.hdr-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; text-transform: uppercase; }
+.hdr h1 { margin: 4px 0 4px; font-family: "Segoe Print", "Segoe UI", cursive, sans-serif; font-size: 22px; color: #1e3a8a; }
+.hdr-sub { font-size: 13.5px; color: #334155; }
+.formula-box {
+  background: rgba(254, 249, 195, 0.55); border: 1.5px solid #ca8a04; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 18px;
+}
+.formula-box h3 {
+  margin: 0 0 8px; font-family: "Segoe Print", cursive, sans-serif; font-size: 15px;
+  color: #713f12; border-bottom: 1.5px solid #eab308; display: inline-block;
+}
+.formula-box ul { margin: 4px 0 0 18px; padding: 0; }
+.formula-box li { margin-bottom: 5px; }
+.tier-h {
+  font-family: "Segoe Print", cursive, sans-serif; font-size: 16px; font-weight: 700;
+  color: #1e3a8a; border-bottom: 2px solid #1e3a8a; display: inline-block; margin: 16px 0 10px;
+}
+.q-card {
+  background: rgba(255,255,255,0.88); border-left: 4px solid #2563eb;
+  border-bottom: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.q-num { font-weight: 800; color: #1e3a8a; margin-right: 6px; }
+.q-marks { float: right; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 1px 8px; border-radius: 999px; }
+.sol-card {
+  background: rgba(236, 253, 245, 0.9); border-left: 4px solid #047857;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.sol-step { margin: 3px 0; }
+.ans-pill {
+  display: inline-block; margin-top: 6px; background: #fef08a; border: 1px solid #ca8a04;
+  color: #713f12; padding: 2px 10px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+}
+.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12.5px; margin-left: 6px; }
+.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13.5px; }
+.data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: center; }
+.data-tbl th { background: #eff6ff; color: #1e3a8a; }
+.footer-box {
+  margin-top: 22px; border: 1.5px dashed #dc2626; background: rgba(254, 242, 242, 0.88);
+  border-radius: 8px; padding: 12px 16px; font-family: "Segoe Print", cursive, sans-serif;
+  font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
+}
+.svg-wrap { margin: 8px 0; text-align: center; }
+@media (max-width: 640px) {
+  .sheet { padding: 14px 12px 18px 40px; }
+  .hdr h1 { font-size: 18px; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .top-actions { display: none; }
+  .sheet { box-shadow: none; border: 0; max-width: 100%; }
+}
+</style>
+  
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+
+</head>
+<body>
+  <div class="top-actions">
+    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+  </div>
+  <div class="sheet">
+    
+    <div class="hdr">
+      <div class="hdr-meta">
+        <span>A&amp;I Academy &bull; Official Marking Scheme &amp; Solution Key</span>
+        <span>T1-D &bull; 25 Marks</span>
+      </div>
+      <h1>T1-D Marking Scheme: Problems on Linear Equations</h1>
+      <div class="hdr-sub">Step-by-step ICSE process marks shown in red tags for fast grading.</div>
+    </div>
+    <div class="tier-h">Section A — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [3M]: Sum of two numbers is 35 and difference is 13. Find them.</div><div class="sol-step">\(x+y=35, x-y=13 \implies x=24, y=11\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(24,\; 11\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: Two complementary angles differ by \(18^\circ\). Find them.</div><div class="sol-step">\(x+y=90, x-y=18 \implies x=54^\circ, y=36^\circ\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(54^\circ,\; 36^\circ\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [4M]: 4 chairs and 3 tables cost ₹2,100; 5 chairs and 2 tables cost ₹1,750. Find cost of 1 chair.</div><div class="sol-step">\(2(1)-3(2) \implies -7x = -1050 \implies x = 150\) <span class="mark-tag">[4M]</span></div><div class="ans-pill">Final Answer: ₹150</div></div>
+    <div class="tier-h">Section B — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [5M]: A 2-digit number is 4 times the sum of its digits. If 18 is added, digits reverse. Find number.</div><div class="sol-step">\(10x+y=4(x+y) \implies y=2x\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(y-x=2 \implies x=2, y=4\) <span class="mark-tag">[2M]</span></div><div class="sol-step">Number \(= 24\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(24\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [5M]: A fraction becomes \(\frac{2}{3}\) if 1 is added to both; becomes \(\frac{1}{2}\) if 1 is subtracted from both. Find fraction.</div><div class="sol-step">\(3x-2y=-1,\; 2x-y=1\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(y=2x-1 \implies 3x-2(2x-1)=-1 \implies x=3, y=5\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(\dfrac{3}{5}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [5M]: A boat goes \(16\text{ km}\) downstream in 2 hrs and \(8\text{ km}\) upstream in 2 hrs. Find boat & stream speeds.</div><div class="sol-step">\(x+y=8,\; x-y=4\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(x=6\text{ km/h},\; y=2\text{ km/h}\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: Boat \(6\text{ km/h}\), Stream \(2\text{ km/h}\)</div></div>
+    
+  </div>
+</body>
+</html>

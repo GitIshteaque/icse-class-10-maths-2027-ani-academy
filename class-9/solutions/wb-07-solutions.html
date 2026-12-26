@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WB-7 Solutions: Problems on Linear Eq. Pt 1 — Numbers, Ages, Fractions — A&amp;I Academy</title>
+  <style>
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px 12px 48px;
+  background: #f2efe8; color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65;
+}
+.sheet {
+  max-width: 860px; margin: 0 auto;
+  background-color: #fffdf6;
+  background-image:
+    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
+    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+  border: 1px solid #cbd5e1; border-radius: 8px;
+  padding: 20px 22px 24px 48px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.top-actions {
+  max-width: 860px; margin: 0 auto 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;
+  border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer;
+}
+.btn-dark { background: #161513; color: #f7f5f0; border-color: #161513; }
+.btn-yellow { background: #f6dc84; color: #111; border-color: #ca8a04; }
+.hdr { border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
+.hdr-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; text-transform: uppercase; }
+.hdr h1 { margin: 4px 0 4px; font-family: "Segoe Print", "Segoe UI", cursive, sans-serif; font-size: 22px; color: #1e3a8a; }
+.hdr-sub { font-size: 13.5px; color: #334155; }
+.formula-box {
+  background: rgba(254, 249, 195, 0.55); border: 1.5px solid #ca8a04; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 18px;
+}
+.formula-box h3 {
+  margin: 0 0 8px; font-family: "Segoe Print", cursive, sans-serif; font-size: 15px;
+  color: #713f12; border-bottom: 1.5px solid #eab308; display: inline-block;
+}
+.formula-box ul { margin: 4px 0 0 18px; padding: 0; }
+.formula-box li { margin-bottom: 5px; }
+.tier-h {
+  font-family: "Segoe Print", cursive, sans-serif; font-size: 16px; font-weight: 700;
+  color: #1e3a8a; border-bottom: 2px solid #1e3a8a; display: inline-block; margin: 16px 0 10px;
+}
+.q-card {
+  background: rgba(255,255,255,0.88); border-left: 4px solid #2563eb;
+  border-bottom: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.q-num { font-weight: 800; color: #1e3a8a; margin-right: 6px; }
+.q-marks { float: right; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 1px 8px; border-radius: 999px; }
+.sol-card {
+  background: rgba(236, 253, 245, 0.9); border-left: 4px solid #047857;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.sol-step { margin: 3px 0; }
+.ans-pill {
+  display: inline-block; margin-top: 6px; background: #fef08a; border: 1px solid #ca8a04;
+  color: #713f12; padding: 2px 10px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+}
+.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12.5px; margin-left: 6px; }
+.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13.5px; }
+.data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: center; }
+.data-tbl th { background: #eff6ff; color: #1e3a8a; }
+.footer-box {
+  margin-top: 22px; border: 1.5px dashed #dc2626; background: rgba(254, 242, 242, 0.88);
+  border-radius: 8px; padding: 12px 16px; font-family: "Segoe Print", cursive, sans-serif;
+  font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
+}
+.svg-wrap { margin: 8px 0; text-align: center; }
+@media (max-width: 640px) {
+  .sheet { padding: 14px 12px 18px 40px; }
+  .hdr h1 { font-size: 18px; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .top-actions { display: none; }
+  .sheet { box-shadow: none; border: 0; max-width: 100%; }
+}
+</style>
+  
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+
+</head>
+<body>
+  <div class="top-actions">
+    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+  </div>
+  <div class="sheet">
+    
+    <div class="hdr">
+      <div class="hdr-meta">
+        <span>A&amp;I Academy &bull; Teacher Solution Key</span>
+        <span>WB-7 &bull; Sat, 2 Jan 2027</span>
+      </div>
+      <h1>WB-7 Solutions: Problems on Linear Eq. Pt 1 — Numbers, Ages, Fractions</h1>
+      <div class="hdr-sub">ICSE Step-by-Step Process-Marking Format &bull; Ch 5. Word Problems</div>
+    </div>
+    <div class="tier-h">Tier 1 — Direct / Foundation (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: The sum of two numbers is 45 and their difference is 9. Find the numbers.</div><div class="sol-step">Let numbers be \(x, y\): \(x+y=45,\; x-y=9 \implies 2x=54 \implies x=27, y=18\).</div><div class="ans-pill">Answer: \(27,\; 18\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: A fraction becomes \(\frac{1}{2}\) if 1 is added to both numerator and denominator, and \(\frac{1}{3}\) if 1 is subtracted from both. Find the fraction.</div><div class="sol-step">\(\frac{x+1}{y+1}=\frac{1}{2} \implies 2x-y=-1\); \(\frac{x-1}{y-1}=\frac{1}{3} \implies 3x-y=2\).</div><div class="sol-step">Subtracting: \(x=3, y=7\).</div><div class="ans-pill">Answer: \(\dfrac{3}{7}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: Five years ago, Nuri was thrice as old as Sonu. Ten years later, Nuri will be twice as old as Sonu. Find their present ages.</div><div class="sol-step">\(x-5 = 3(y-5) \implies x-3y=-10\); \(x+10 = 2(y+10) \implies x-2y=10\).</div><div class="sol-step">Subtracting: \(y = 20,\; x = 50\).</div><div class="ans-pill">Answer: Nuri: \(50\) yrs, Sonu: \(20\) yrs</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: The cost of 3 pens and 5 pencils is ₹55; 5 pens and 3 pencils cost ₹65. Find cost of 1 pen and 1 pencil.</div><div class="sol-step">\(3x+5y=55,\; 5x+3y=65 \implies 8(x+y)=120 \implies x+y=15\).</div><div class="sol-step">\(2x-2y=10 \implies x-y=5 \implies x=10, y=5\).</div><div class="ans-pill">Answer: Pen ₹10, Pencil ₹5</div></div><div class="tier-h">Tier 2 — Standard ICSE Application (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [4M]: The sum of digits of a 2-digit number is 9. When digits are reversed, the new number is 27 more than the original. Find the number.</div><div class="sol-step">\(x+y=9\); \((10y+x) - (10x+y) = 27 \implies y - x = 3\).</div><div class="sol-step">Adding: \(2y = 12 \implies y = 6, x = 3\). Number \(= 36\).</div><div class="ans-pill">Answer: \(36\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [4M]: A two-digit number is 4 times the sum of its digits and twice the product of its digits. Find the number.</div><div class="sol-step">\(10x+y = 4(x+y) \implies 6x = 3y \implies y = 2x\).</div><div class="sol-step">\(10x+2x = 2x(2x) \implies 12x = 4x^2 \implies x = 3, y = 6\).</div><div class="ans-pill">Answer: \(36\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [4M]: A father\'s age is 3 times the sum of ages of his two children. After 5 years, his age will be twice the sum of their ages. Find father\'s present age.</div><div class="sol-step">Let father \(= x\), sum of children \(= y\). \(x = 3y\).</div><div class="sol-step">After 5 yrs, sum of 2 children increases by \(10\): \(x+5 = 2(y+10) \implies 3y+5 = 2y+20 \implies y = 15, x = 45\).</div><div class="ans-pill">Answer: \(45\) years</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [4M]: Denominator of a fraction is 4 more than twice the numerator. When both are decreased by 6, denominator becomes 12 times numerator. Find the fraction.</div><div class="sol-step">\(y = 2x+4\); \(y-6 = 12(x-6) \implies 2x-2 = 12x-72 \implies 10x = 70 \implies x = 7, y = 18\).</div><div class="ans-pill">Answer: \(\dfrac{7}{18}\)</div></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: In a 2-digit number, the units digit is twice the tens digit. If 27 is added to the number, its digits interchange. Find the number.</div><div class="sol-step">\(y = 2x\); \((10x+y) + 27 = 10y+x \implies 9y - 9x = 27 \implies y - x = 3 \implies x = 3, y = 6\).</div><div class="ans-pill">Answer: \(36\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [4M]: A lending library has a fixed charge for the first 3 days and an additional charge for each day thereafter. Saritha paid ₹27 for 7 days, Susy paid ₹21 for 5 days. Find fixed charge and per-day charge.</div><div class="sol-step">\(x + 4y = 27\) and \(x + 2y = 21\).</div><div class="sol-step">Subtracting: \(2y = 6 \implies y = 3,\; x = 15\).</div><div class="ans-pill">Answer: Fixed ₹15, Extra ₹3/day</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [4M]: Students of a class are made to stand in rows. If 3 students are extra in a row, there would be 1 row less. If 3 students are less in a row, there would be 2 rows more. Find total students.</div><div class="sol-step">Let students/row \(= x\), rows \(= y \implies\) Total \(= xy\).</div><div class="sol-step">\((x+3)(y-1) = xy \implies -x + 3y = 3\); \((x-3)(y+2) = xy \implies 2x - 3y = 6\).</div><div class="sol-step">Adding: \(x = 9,\; y = 4 \implies\) Total \(= 36\).</div><div class="ans-pill">Answer: \(36\) students</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [4M]: One says "Give me a hundred, friend! I shall then become twice as rich as you." The other replies "If you give me ten, I shall be six times as rich as you." Find their capitals.</div><div class="sol-step">\(x+100 = 2(y-100) \implies x-2y = -300\); \(y+10 = 6(x-10) \implies 6x-y = 70\).</div><div class="sol-step">Solving: \(x = 40,\; y = 170\).</div><div class="ans-pill">Answer: ₹40 and ₹170</div></div>
+    
+  </div>
+</body>
+</html>

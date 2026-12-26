@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WB-8: Problems on Linear Eq. Pt 2 — Speed, Geometry, Mixed — A&amp;I Academy</title>
+  <style>
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px 12px 48px;
+  background: #f2efe8; color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65;
+}
+.sheet {
+  max-width: 860px; margin: 0 auto;
+  background-color: #fffdf6;
+  background-image:
+    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
+    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+  border: 1px solid #cbd5e1; border-radius: 8px;
+  padding: 20px 22px 24px 48px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.top-actions {
+  max-width: 860px; margin: 0 auto 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;
+  border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer;
+}
+.btn-dark { background: #161513; color: #f7f5f0; border-color: #161513; }
+.btn-yellow { background: #f6dc84; color: #111; border-color: #ca8a04; }
+.hdr { border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
+.hdr-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; text-transform: uppercase; }
+.hdr h1 { margin: 4px 0 4px; font-family: "Segoe Print", "Segoe UI", cursive, sans-serif; font-size: 22px; color: #1e3a8a; }
+.hdr-sub { font-size: 13.5px; color: #334155; }
+.formula-box {
+  background: rgba(254, 249, 195, 0.55); border: 1.5px solid #ca8a04; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 18px;
+}
+.formula-box h3 {
+  margin: 0 0 8px; font-family: "Segoe Print", cursive, sans-serif; font-size: 15px;
+  color: #713f12; border-bottom: 1.5px solid #eab308; display: inline-block;
+}
+.formula-box ul { margin: 4px 0 0 18px; padding: 0; }
+.formula-box li { margin-bottom: 5px; }
+.tier-h {
+  font-family: "Segoe Print", cursive, sans-serif; font-size: 16px; font-weight: 700;
+  color: #1e3a8a; border-bottom: 2px solid #1e3a8a; display: inline-block; margin: 16px 0 10px;
+}
+.q-card {
+  background: rgba(255,255,255,0.88); border-left: 4px solid #2563eb;
+  border-bottom: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.q-num { font-weight: 800; color: #1e3a8a; margin-right: 6px; }
+.q-marks { float: right; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 1px 8px; border-radius: 999px; }
+.sol-card {
+  background: rgba(236, 253, 245, 0.9); border-left: 4px solid #047857;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.sol-step { margin: 3px 0; }
+.ans-pill {
+  display: inline-block; margin-top: 6px; background: #fef08a; border: 1px solid #ca8a04;
+  color: #713f12; padding: 2px 10px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+}
+.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12.5px; margin-left: 6px; }
+.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13.5px; }
+.data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: center; }
+.data-tbl th { background: #eff6ff; color: #1e3a8a; }
+.footer-box {
+  margin-top: 22px; border: 1.5px dashed #dc2626; background: rgba(254, 242, 242, 0.88);
+  border-radius: 8px; padding: 12px 16px; font-family: "Segoe Print", cursive, sans-serif;
+  font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
+}
+.svg-wrap { margin: 8px 0; text-align: center; }
+@media (max-width: 640px) {
+  .sheet { padding: 14px 12px 18px 40px; }
+  .hdr h1 { font-size: 18px; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .top-actions { display: none; }
+  .sheet { box-shadow: none; border: 0; max-width: 100%; }
+}
+</style>
+  
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+
+</head>
+<body>
+  <div class="top-actions">
+    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+  </div>
+  <div class="sheet">
+    
+    <div class="hdr">
+      <div class="hdr-meta">
+        <span>A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+        <span>Sun, 3 Jan 2027 &bull; 85 min</span>
+      </div>
+      <h1>WB-8: Problems on Linear Eq. Pt 2 — Speed, Geometry, Mixed</h1>
+      <div class="hdr-sub">
+        <b>Chapter(s):</b> Ch 5. Word Problems &nbsp;|&nbsp; <b>Total Questions:</b> 12 &nbsp;|&nbsp;
+        <b>Video Link:</b> Math by Kumar Sanjay – Imp. Word Problems (46m at 1.25x = 37m)
+      </div>
+    </div>
+    <div class="formula-box">
+      <h3>Quick Concept &amp; Formula Box (10–15 min read)</h3>
+      <ul>
+      <li><b>Upstream / Downstream:</b> Boat speed \(x\), Stream \(y \implies\) Downstream \(= x+y\), Upstream \(= x-y\).</li>
+      <li><b>Geometry:</b> Supplementary angles: \(x+y=180^\circ\); Cyclic quad opp. angles: sum \(= 180^\circ\); Rectangle: \(P=2(l+b)\).</li>
+    </ul>
+    </div>
+    <div class="tier-h">Tier 1 — Direct / Foundation (4 Qs)</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q1.</span> Two supplementary angles differ by \(36^\circ\). Find the angles.</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q2.</span> Perimeter of a rectangle is \(40\text{ cm}\). Its length is \(4\text{ cm}\) more than its breadth. Find dimensions.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q3.</span> In \(\triangle ABC\), \(\angle C = 3\angle B = 2(\angle A + \angle B)\). Find the three angles.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q4.</span> A man travels \(120\text{ km}\) in \(2\text{ hrs}\) partly by car and partly by bus. If car speed is \(x\) and bus speed is \(y\)... (or simpler: Places A and B are \(100\text{ km}\) apart. One car starts from A and another from B. Same direction: meet in 5 hrs; opposite: meet in 1 hr. Find speeds.)</div><div class="tier-h">Tier 2 — Standard ICSE Application (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q5.</span> Ritu can row downstream \(20\text{ km}\) in 2 hours, and upstream \(4\text{ km}\) in 2 hours. Find her speed in still water and speed of current.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q6.</span> A boat goes \(30\text{ km}\) upstream and \(44\text{ km}\) downstream in 10 hours. In 13 hours, it can go \(40\text{ km}\) upstream and \(55\text{ km}\) downstream. Find speed of stream and boat.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q7.</span> Area of a rectangle gets reduced by \(9\text{ sq. units}\) if length is reduced by 5 and breadth increased by 3. If length increases by 3 and breadth by 2, area increases by 67. Find dimensions.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q8.</span> Roohi travels \(300\text{ km}\) partly by train and partly by bus. She takes 4 hours if she travels \(60\text{ km}\) by train and rest by bus; 4 hrs 10 min if \(100\text{ km}\) by train and rest by bus. Find speeds.</div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q9.</span> 2 women and 5 men can finish an embroidery work in 4 days, while 3 women and 6 men finish it in 3 days. Find time taken by 1 woman alone and 1 man alone.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q10.</span> A train covered a certain distance at uniform speed. If it were \(10\text{ km/h}\) faster, it would take 2 hours less; if \(10\text{ km/h}\) slower, 3 hours more. Find distance.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q11.</span> In a cyclic quadrilateral \(ABCD\), \(\angle A = (2x+4)^\circ, \angle B = (y+3)^\circ, \angle C = (2y+10)^\circ, \angle D = (4x-5)^\circ\). Find all four angles.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q12.</span> Points A and B are \(90\text{ km}\) apart on a highway. A car starts from A and another from B at the same time. Same direction: meet in 9 hrs; opposite: meet in \(\frac{9}{7}\) hrs. Find speeds.</div>
+    <div class="footer-box">
+      <b>Student Submission &amp; Doubt-Flag Footer:</b><br>
+      &#9744; Video Completed &nbsp;&nbsp; &#9744; All 12 Questions Attempted &nbsp;&nbsp;
+      <b>Time Taken:</b> _______ min<br>
+      <b>Top 3 Doubt Questions (Circle for Weekend Class):</b> &nbsp; Q_____, &nbsp; Q_____, &nbsp; Q_____
+    </div>
+    
+  </div>
+</body>
+</html>

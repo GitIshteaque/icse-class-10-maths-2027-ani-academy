@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WB-10: Statistics T1-Mistake Drill — A&amp;I Academy</title>
+  <style>
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px 12px 48px;
+  background: #f2efe8; color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65;
+}
+.sheet {
+  max-width: 860px; margin: 0 auto;
+  background-color: #fffdf6;
+  background-image:
+    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
+    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+  border: 1px solid #cbd5e1; border-radius: 8px;
+  padding: 20px 22px 24px 48px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.top-actions {
+  max-width: 860px; margin: 0 auto 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;
+  border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer;
+}
+.btn-dark { background: #161513; color: #f7f5f0; border-color: #161513; }
+.btn-yellow { background: #f6dc84; color: #111; border-color: #ca8a04; }
+.hdr { border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
+.hdr-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; text-transform: uppercase; }
+.hdr h1 { margin: 4px 0 4px; font-family: "Segoe Print", "Segoe UI", cursive, sans-serif; font-size: 22px; color: #1e3a8a; }
+.hdr-sub { font-size: 13.5px; color: #334155; }
+.formula-box {
+  background: rgba(254, 249, 195, 0.55); border: 1.5px solid #ca8a04; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 18px;
+}
+.formula-box h3 {
+  margin: 0 0 8px; font-family: "Segoe Print", cursive, sans-serif; font-size: 15px;
+  color: #713f12; border-bottom: 1.5px solid #eab308; display: inline-block;
+}
+.formula-box ul { margin: 4px 0 0 18px; padding: 0; }
+.formula-box li { margin-bottom: 5px; }
+.tier-h {
+  font-family: "Segoe Print", cursive, sans-serif; font-size: 16px; font-weight: 700;
+  color: #1e3a8a; border-bottom: 2px solid #1e3a8a; display: inline-block; margin: 16px 0 10px;
+}
+.q-card {
+  background: rgba(255,255,255,0.88); border-left: 4px solid #2563eb;
+  border-bottom: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.q-num { font-weight: 800; color: #1e3a8a; margin-right: 6px; }
+.q-marks { float: right; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 1px 8px; border-radius: 999px; }
+.sol-card {
+  background: rgba(236, 253, 245, 0.9); border-left: 4px solid #047857;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; break-inside: avoid;
+}
+.sol-step { margin: 3px 0; }
+.ans-pill {
+  display: inline-block; margin-top: 6px; background: #fef08a; border: 1px solid #ca8a04;
+  color: #713f12; padding: 2px 10px; border-radius: 5px; font-weight: 700; font-size: 13.5px;
+}
+.mark-tag { font-weight: 700; color: #b91c1c; font-size: 12.5px; margin-left: 6px; }
+.data-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; font-size: 13.5px; }
+.data-tbl th, .data-tbl td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: center; }
+.data-tbl th { background: #eff6ff; color: #1e3a8a; }
+.footer-box {
+  margin-top: 22px; border: 1.5px dashed #dc2626; background: rgba(254, 242, 242, 0.88);
+  border-radius: 8px; padding: 12px 16px; font-family: "Segoe Print", cursive, sans-serif;
+  font-size: 13.5px; color: #7f1d1d; break-inside: avoid;
+}
+.svg-wrap { margin: 8px 0; text-align: center; }
+@media (max-width: 640px) {
+  .sheet { padding: 14px 12px 18px 40px; }
+  .hdr h1 { font-size: 18px; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .top-actions { display: none; }
+  .sheet { box-shadow: none; border: 0; max-width: 100%; }
+}
+</style>
+  
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+
+</head>
+<body>
+  <div class="top-actions">
+    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+  </div>
+  <div class="sheet">
+    
+    <div class="hdr">
+      <div class="hdr-meta">
+        <span>A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+        <span>Tue, 5 Jan 2027 &bull; 90 min</span>
+      </div>
+      <h1>WB-10: Statistics T1-Mistake Drill</h1>
+      <div class="hdr-sub">
+        <b>Chapter(s):</b> Ch 3. Statistics &nbsp;|&nbsp; <b>Total Questions:</b> 12 &nbsp;|&nbsp;
+        <b>Video Link:</b> None (before Online T1-D)
+      </div>
+    </div>
+    <div class="formula-box">
+      <h3>Quick Concept &amp; Formula Box (10–15 min read)</h3>
+      <ul>
+      <li><b>Top Statistics Errors:</b> Forgetting to sort before Median, using lower limit instead of class mark for grouped Mean, and missing continuous boundaries in Histograms.</li>
+    </ul>
+    </div>
+    <div class="tier-h">Tier 1 — Accuracy Check (4 Qs)</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q1.</span> Find the mean of first 7 prime numbers.</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q2.</span> Find the median of first 10 even natural numbers.</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q3.</span> If the mean of \(6, 8, 5, 7, x, 4\) is \(7\), find \(x\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q4.</span> Find the range and class mark of \(15.5\text{–}25.5\).</div><div class="tier-h">Tier 2 — Standard ICSE Practice (4 Qs)</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q5.</span> Find mean of: <table class="data-tbl"><tr><th>Marks</th><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td></tr><tr><th>Students</th><td>4</td><td>7</td><td>9</td><td>6</td><td>4</td></tr></table></div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q6.</span> Find median of: \(18, 22, 14, 29, 25, 16, 20, 31\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q7.</span> Mean of 20 numbers is 18. If 3 is added to each of the first 10 numbers, find the new mean of all 20.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q8.</span> Find grouped mean: 0–20 (5), 20–40 (8), 40–60 (12), 60–80 (10), 80–100 (5).</div><div class="tier-h">Tier 3 — Exam-Level Challenge (4 Qs)</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q9.</span> The median of \(11, 13, 15, 19, x+2, x+4, 30, 35, 39, 46\) (in ascending order) is \(25\). Find \(x\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q10.</span> Mean of 50 observations is 36. Two observations 30 and 42 were deleted. Find the mean of the remaining 48.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q11.</span> Prepare a continuous frequency table & Histogram for: 1–5 (4), 6–10 (7), 11–15 (10), 16–20 (6), 21–25 (3).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q12.</span> If the mean of \(x_1, x_2, \dots, x_n\) is \(\bar{x}\), prove \(\sum_{i=1}^n (x_i - \bar{x}) = 0\).</div>
+    <div class="footer-box">
+      <b>Student Submission &amp; Doubt-Flag Footer:</b><br>
+      &#9744; Video Completed &nbsp;&nbsp; &#9744; All 12 Questions Attempted &nbsp;&nbsp;
+      <b>Time Taken:</b> _______ min<br>
+      <b>Top 3 Doubt Questions (Circle for Weekend Class):</b> &nbsp; Q_____, &nbsp; Q_____, &nbsp; Q_____
+    </div>
+    
+  </div>
+</body>
+</html>
