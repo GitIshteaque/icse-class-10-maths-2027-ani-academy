@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Algebra & Log Audit (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [3M]: Solve: \(\log_3(x+4) - \log_3(x-2) = 1\).</div><div class="sol-step">\(\frac{x+4}{x-2} = 3 \implies x+4 = 3x-6 \implies 2x = 10 \implies x = 5\).</div><div class="ans-pill">Answer: \(x = 5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: Evaluate without tables: \(\log_{10} 20 + \log_{10} 50\).</div><div class="sol-step">\(\log_{10} 1000 = 3\).</div><div class="ans-pill">Answer: \(3\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: Solve: \(\dfrac{x}{3} + \dfrac{y}{4} = 4,\; \dfrac{5x}{6} - \dfrac{y}{8} = 4\).</div><div class="sol-step">\(4x+3y=48,\; 20x-3y=96 \implies 24x = 144 \implies x=6, y=8\).</div><div class="ans-pill">Answer: \(x=6,\; y=8\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [4M]: Solve: \(\dfrac{1}{x+y} + \dfrac{2}{x-y} = 2,\; \dfrac{2}{x+y} - \dfrac{1}{x-y} = \frac{3}{2}\).</div><div class="sol-step">\(u=1, v=\frac{1}{2} \implies x+y=1, x-y=2 \implies x=1.5, y=-0.5\).</div><div class="ans-pill">Answer: \(x=1.5,\; y=-0.5\)</div></div><div class="tier-h">Statistics & Trig Audit (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [3M]: Find mean of \(10, 20, 30, 40, 50\) with weights/frequencies \(2, 3, 5, 4, 1\).</div><div class="sol-step">\(\frac{20+60+150+160+50}{15} = \frac{440}{15} = 29.33\).</div><div class="ans-pill">Answer: \(29.33\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [2M]: Mean of 15 numbers is 25. If 5 is subtracted from each, find new mean.</div><div class="sol-step">\(25 - 5 = 20\).</div><div class="ans-pill">Answer: \(20\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [3M]: Evaluate: \(\dfrac{\tan^2 60^\circ + 4\cos^2 45^\circ + 3\sec^2 30^\circ}{5\sin 90^\circ}\).</div><div class="sol-step">\(\frac{3 + 4(1/2) + 3(4/3)}{5} = \frac{3+2+4}{5} = \frac{9}{5} = 1.8\).</div><div class="ans-pill">Answer: \(1.8\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [3M]: Prove: \(\cot 12^\circ \cot 38^\circ \cot 52^\circ \cot 60^\circ \cot 78^\circ = \frac{1}{\sqrt{3}}\).</div><div class="sol-step">\((\cot 12^\circ \tan 12^\circ)(\cot 38^\circ \tan 38^\circ)\cot 60^\circ = 1 \cdot 1 \cdot \frac{1}{\sqrt{3}}\).</div><div class="ans-pill">Answer: Proved (\(\frac{1}{\sqrt{3}}\))</div></div><div class="tier-h">Word Problems Audit (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: A father is 30 years older than his son. In 12 years, he will be 3 times as old as his son. Find present ages.</div><div class="sol-step">\(x=y+30,\; x+12=3(y+12) \implies y+42=3y+36 \implies y=3, x=33\).</div><div class="ans-pill">Answer: Father 33, Son 3</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [3M]: If 1 is added to numerator, fraction becomes 1. If 1 is added to denominator, it becomes \(\frac{1}{2}\). Find fraction.</div><div class="sol-step">\(x+1=y,\; 2x=y+1 \implies 2x=x+2 \implies x=2, y=3\).</div><div class="ans-pill">Answer: \(\dfrac{2}{3}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [2M]: Two angles of a triangle are in ratio \(2:3\) and the third angle is \(60^\circ\). Find the two angles.</div><div class="sol-step">\(2k+3k=120 \implies k=24 \implies 48^\circ, 72^\circ\).</div><div class="ans-pill">Answer: \(48^\circ,\; 72^\circ\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [3M]: 5 pens and 6 pencils cost ₹90; 3 pens and 2 pencils cost ₹46. Find cost of 1 pen and 1 pencil.</div><div class="sol-step">\(3(2)-(1) \implies 4x = 48 \implies x=12, y=5\).</div><div class="ans-pill">Answer: Pen ₹12, Pencil ₹5</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

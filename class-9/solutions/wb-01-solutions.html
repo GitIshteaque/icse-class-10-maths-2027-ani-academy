@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Tier 1 — Direct / Foundation (5 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: Express \(2^5 = 32\) in logarithmic form.</div><div class="sol-step">Using \(a^x = N \iff \log_a N = x\):</div><div class="ans-pill">Answer: \(\log_2 32 = 5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: Express \(\log_{10} 0.001 = -3\) in exponential form.</div><div class="sol-step">Base \(= 10\), exponent \(= -3\):</div><div class="ans-pill">Answer: \(10^{-3} = 0.001\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [2M]: Evaluate \(\log_3 81\).</div><div class="sol-step">Let \(\log_3 81 = x \implies 3^x = 81 = 3^4\).</div><div class="ans-pill">Answer: \(4\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [2M]: Find \(x\) if \(\log_x 64 = 3\).</div><div class="sol-step">\(x^3 = 64 = 4^3 \implies x = 4\).</div><div class="ans-pill">Answer: \(x = 4\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [2M]: Evaluate \(\log_5 1 + \log_7 7\).</div><div class="sol-step">\(\log_5 1 = 0\) and \(\log_7 7 = 1\).</div><div class="sol-step">Sum \(= 0 + 1 = 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="tier-h">Tier 2 — Standard ICSE Application (6 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: Evaluate \(\log_2 16 + \log_3 27 - \log_5 125\).</div><div class="sol-step">\(\log_2 2^4 + \log_3 3^3 - \log_5 5^3 = 4 + 3 - 3 = 4\).</div><div class="ans-pill">Answer: \(4\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [3M]: Express as a single logarithm: \(2\log 3 + 3\log 2 - \log 12\).</div><div class="sol-step">\(= \log 3^2 + \log 2^3 - \log 12 = \log 9 + \log 8 - \log 12\)</div><div class="sol-step">\(= \log\left(\dfrac{9 \times 8}{12}\right) = \log 6\).</div><div class="ans-pill">Answer: \(\log 6\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [3M]: Solve for \(x\): \(\log_{10}(2x + 1) = 2\).</div><div class="sol-step">\(2x + 1 = 10^2 = 100 \implies 2x = 99 \implies x = 49.5\).</div><div class="ans-pill">Answer: \(x = 49.5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: Evaluate \(\dfrac{\log 27}{\log 9}\) without tables.</div><div class="sol-step">\(= \dfrac{\log 3^3}{\log 3^2} = \dfrac{3\log 3}{2\log 3} = \dfrac{3}{2}\).</div><div class="ans-pill">Answer: \(\dfrac{3}{2}\) or \(1.5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [3M]: If \(\log 2 = 0.3010\) and \(\log 3 = 0.4771\), find \(\log 18\).</div><div class="sol-step">\(18 = 2 \times 3^2 \implies \log 18 = \log 2 + 2\log 3\)</div><div class="sol-step">\(= 0.3010 + 2(0.4771) = 0.3010 + 0.9542 = 1.2552\).</div><div class="ans-pill">Answer: \(1.2552\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [3M]: Find \(x\) if \(\log x = \log 5 + \log 4 - \log 2\).</div><div class="sol-step">\(\log x = \log\left(\dfrac{5 \times 4}{2}\right) = \log 10 \implies x = 10\).</div><div class="ans-pill">Answer: \(x = 10\)</div></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [4M]: Prove that \(\log\dfrac{75}{16} - 2\log\dfrac{5}{9} + \log\dfrac{32}{243} = \log 2\).</div><div class="sol-step">LHS \(= \log\left(\dfrac{75}{16} \div \dfrac{25}{81} \times \dfrac{32}{243}\right)\)</div><div class="sol-step">\(= \log\left(\dfrac{75}{16} \times \dfrac{81}{25} \times \dfrac{32}{243}\right) = \log(3 \times 2 \div 3) = \log 2 =\) RHS.</div><div class="ans-pill">Answer: Proved (\(\log 2\))</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q13 [4M]: Solve for \(x\): \(\log_{10}(x + 1) + \log_{10}(x - 2) = 1\).</div><div class="sol-step">\(\log_{10}[(x+1)(x-2)] = 1 \implies x^2 - x - 2 = 10^1 = 10\)</div><div class="sol-step">\(x^2 - x - 12 = 0 \implies (x - 4)(x + 3) = 0\).</div><div class="sol-step">Reject \(x = -3\) since \(\log\) of negative is undefined \(\implies x = 4\).</div><div class="ans-pill">Answer: \(x = 4\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q14 [4M]: If \(\log\left(\dfrac{a+b}{2}\right) = \dfrac{1}{2}(\log a + \log b)\), prove \(a = b\).</div><div class="sol-step">\(\log\left(\dfrac{a+b}{2}\right) = \log\sqrt{ab} \implies \dfrac{a+b}{2} = \sqrt{ab}\)</div><div class="sol-step">\((a+b)^2 = 4ab \implies (a-b)^2 = 0 \implies a = b\).</div><div class="ans-pill">Answer: Proved (\(a = b\))</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q15 [3M]: Given \(\log 2 = 0.3010\), find \(\log 5\) and \(\log 25\).</div><div class="sol-step">\(\log 5 = \log\left(\dfrac{10}{2}\right) = 1 - 0.3010 = 0.6990\).</div><div class="sol-step">\(\log 25 = 2\log 5 = 2(0.6990) = 1.3980\).</div><div class="ans-pill">Answer: \(0.6990,\; 1.3980\)</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

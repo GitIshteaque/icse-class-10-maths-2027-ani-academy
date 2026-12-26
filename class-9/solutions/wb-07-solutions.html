@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Tier 1 — Direct / Foundation (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: The sum of two numbers is 45 and their difference is 9. Find the numbers.</div><div class="sol-step">Let numbers be \(x, y\): \(x+y=45,\; x-y=9 \implies 2x=54 \implies x=27, y=18\).</div><div class="ans-pill">Answer: \(27,\; 18\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: A fraction becomes \(\frac{1}{2}\) if 1 is added to both numerator and denominator, and \(\frac{1}{3}\) if 1 is subtracted from both. Find the fraction.</div><div class="sol-step">\(\frac{x+1}{y+1}=\frac{1}{2} \implies 2x-y=-1\); \(\frac{x-1}{y-1}=\frac{1}{3} \implies 3x-y=2\).</div><div class="sol-step">Subtracting: \(x=3, y=7\).</div><div class="ans-pill">Answer: \(\dfrac{3}{7}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: Five years ago, Nuri was thrice as old as Sonu. Ten years later, Nuri will be twice as old as Sonu. Find their present ages.</div><div class="sol-step">\(x-5 = 3(y-5) \implies x-3y=-10\); \(x+10 = 2(y+10) \implies x-2y=10\).</div><div class="sol-step">Subtracting: \(y = 20,\; x = 50\).</div><div class="ans-pill">Answer: Nuri: \(50\) yrs, Sonu: \(20\) yrs</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: The cost of 3 pens and 5 pencils is ₹55; 5 pens and 3 pencils cost ₹65. Find cost of 1 pen and 1 pencil.</div><div class="sol-step">\(3x+5y=55,\; 5x+3y=65 \implies 8(x+y)=120 \implies x+y=15\).</div><div class="sol-step">\(2x-2y=10 \implies x-y=5 \implies x=10, y=5\).</div><div class="ans-pill">Answer: Pen ₹10, Pencil ₹5</div></div><div class="tier-h">Tier 2 — Standard ICSE Application (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [4M]: The sum of digits of a 2-digit number is 9. When digits are reversed, the new number is 27 more than the original. Find the number.</div><div class="sol-step">\(x+y=9\); \((10y+x) - (10x+y) = 27 \implies y - x = 3\).</div><div class="sol-step">Adding: \(2y = 12 \implies y = 6, x = 3\). Number \(= 36\).</div><div class="ans-pill">Answer: \(36\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [4M]: A two-digit number is 4 times the sum of its digits and twice the product of its digits. Find the number.</div><div class="sol-step">\(10x+y = 4(x+y) \implies 6x = 3y \implies y = 2x\).</div><div class="sol-step">\(10x+2x = 2x(2x) \implies 12x = 4x^2 \implies x = 3, y = 6\).</div><div class="ans-pill">Answer: \(36\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [4M]: A father\'s age is 3 times the sum of ages of his two children. After 5 years, his age will be twice the sum of their ages. Find father\'s present age.</div><div class="sol-step">Let father \(= x\), sum of children \(= y\). \(x = 3y\).</div><div class="sol-step">After 5 yrs, sum of 2 children increases by \(10\): \(x+5 = 2(y+10) \implies 3y+5 = 2y+20 \implies y = 15, x = 45\).</div><div class="ans-pill">Answer: \(45\) years</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [4M]: Denominator of a fraction is 4 more than twice the numerator. When both are decreased by 6, denominator becomes 12 times numerator. Find the fraction.</div><div class="sol-step">\(y = 2x+4\); \(y-6 = 12(x-6) \implies 2x-2 = 12x-72 \implies 10x = 70 \implies x = 7, y = 18\).</div><div class="ans-pill">Answer: \(\dfrac{7}{18}\)</div></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: In a 2-digit number, the units digit is twice the tens digit. If 27 is added to the number, its digits interchange. Find the number.</div><div class="sol-step">\(y = 2x\); \((10x+y) + 27 = 10y+x \implies 9y - 9x = 27 \implies y - x = 3 \implies x = 3, y = 6\).</div><div class="ans-pill">Answer: \(36\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [4M]: A lending library has a fixed charge for the first 3 days and an additional charge for each day thereafter. Saritha paid ₹27 for 7 days, Susy paid ₹21 for 5 days. Find fixed charge and per-day charge.</div><div class="sol-step">\(x + 4y = 27\) and \(x + 2y = 21\).</div><div class="sol-step">Subtracting: \(2y = 6 \implies y = 3,\; x = 15\).</div><div class="ans-pill">Answer: Fixed ₹15, Extra ₹3/day</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [4M]: Students of a class are made to stand in rows. If 3 students are extra in a row, there would be 1 row less. If 3 students are less in a row, there would be 2 rows more. Find total students.</div><div class="sol-step">Let students/row \(= x\), rows \(= y \implies\) Total \(= xy\).</div><div class="sol-step">\((x+3)(y-1) = xy \implies -x + 3y = 3\); \((x-3)(y+2) = xy \implies 2x - 3y = 6\).</div><div class="sol-step">Adding: \(x = 9,\; y = 4 \implies\) Total \(= 36\).</div><div class="ans-pill">Answer: \(36\) students</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [4M]: One says "Give me a hundred, friend! I shall then become twice as rich as you." The other replies "If you give me ten, I shall be six times as rich as you." Find their capitals.</div><div class="sol-step">\(x+100 = 2(y-100) \implies x-2y = -300\); \(y+10 = 6(x-10) \implies 6x-y = 70\).</div><div class="sol-step">Solving: \(x = 40,\; y = 170\).</div><div class="ans-pill">Answer: ₹40 and ₹170</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

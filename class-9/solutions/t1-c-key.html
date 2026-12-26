@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -119,6 +123,10 @@ body {
     <div class="tier-h">Section A — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [3M]: If \(\sin\theta = \frac{8}{17}\), find \(\cos\theta\) and \(\tan\theta\).</div><div class="sol-step">\(B = \sqrt{289-64} = 15\) <span class="mark-tag">[1M]</span></div><div class="sol-step">\(\cos\theta = \frac{15}{17},\; \tan\theta = \frac{8}{15}\) <span class="mark-tag">[2M]</span></div><div class="ans-pill">Final Answer: \(\frac{15}{17},\; \frac{8}{15}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: Evaluate: \(\sin^2 30^\circ + \cos^2 60^\circ + \tan^2 45^\circ\).</div><div class="sol-step">\(\frac{1}{4} + \frac{1}{4} + 1\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(= \frac{3}{2} = 1.5\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(1.5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: Evaluate: \(\dfrac{\sin 27^\circ}{\cos 63^\circ} + \tan 35^\circ \tan 55^\circ\).</div><div class="sol-step">\(1 + 1\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(= 2\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: Find \(\theta\): \(\tan 3\theta = \cot(\theta + 10^\circ)\).</div><div class="sol-step">\(3\theta + \theta + 10 = 90 \implies 4\theta = 80\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(\theta = 20^\circ\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(20^\circ\)</div></div>
     <div class="tier-h">Section B — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [4M]: In right \(\triangle ABC\) (\(\angle B=90^\circ\)), \(AB = 8\text{ cm}, \angle C = 30^\circ\). Find \(BC\) and \(AC\).<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="135" viewBox="0 0 220 135" style="background:#fff;border:1px solid #cbd5e1;border-radius:6px;"><polygon points="45,20 45,118 175,118" fill="rgba(59,130,246,0.06)" stroke="#1e3a8a" stroke-width="2"/><polyline points="45,104 59,104 59,118" fill="none" stroke="#dc2626" stroke-width="1.5"/><text x="36" y="18" font-size="12" font-weight="700">A</text><text x="32" y="124" font-size="12" font-weight="700">B</text><text x="180" y="124" font-size="12" font-weight="700">C</text><text x="20" y="72" font-size="11" font-weight="700" fill="#047857">8</text><text x="108" y="131" font-size="11" font-weight="700" fill="#047857">?</text><text x="116" y="64" font-size="11" font-weight="700" fill="#1e3a8a">?</text><text x="148" y="114" font-size="11" font-weight="700" fill="#dc2626">30°</text></svg></div></div><div class="sol-step">\(\tan 30^\circ = \frac{8}{BC} \implies BC = 8\sqrt{3}\text{ cm}\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(\sin 30^\circ = \frac{8}{AC} \implies AC = 16\text{ cm}\) <span class="mark-tag">[2M]</span></div><div class="ans-pill">Final Answer: \(8\sqrt{3}\text{ cm},\; 16\text{ cm}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [4M]: If \(5\tan\theta = 4\), evaluate \(\dfrac{5\sin\theta - 3\cos\theta}{5\sin\theta + 2\cos\theta}\).</div><div class="sol-step">Divide by \(\cos\theta\): \(\frac{5\tan\theta - 3}{5\tan\theta + 2}\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(= \frac{4-3}{4+2} = \frac{1}{6}\) <span class="mark-tag">[2M]</span></div><div class="ans-pill">Final Answer: \(\dfrac{1}{6}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [5M]: Evaluate: \(\dfrac{4}{\cot^2 30^\circ} + \dfrac{1}{\sin^2 60^\circ} - \cos^2 45^\circ\).</div><div class="sol-step">\(\frac{4}{3} + \frac{4}{3} - \frac{1}{2}\) <span class="mark-tag">[3M]</span></div><div class="sol-step">\(= \frac{8}{3} - \frac{1}{2} = \frac{13}{6}\) <span class="mark-tag">[2M]</span></div><div class="ans-pill">Final Answer: \(\dfrac{13}{6}\)</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

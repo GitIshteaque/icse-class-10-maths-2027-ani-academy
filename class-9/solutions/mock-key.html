@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -119,6 +123,10 @@ body {
     <div class="tier-h">Section A — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [3M]: Evaluate: \(\log_{10} 25 + \log_{10} 40 - \log_2 8\).</div><div class="sol-step">\(\log_{10} 1000 - 3 = 3 - 3 = 0\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(0\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: Solve: \(5x + 2y = 19,\; 3x - 2y = 5\).</div><div class="sol-step">\(8x = 24 \implies x=3,\; y=2\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(x=3,\; y=2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: Find median of \(12, 19, 8, 25, 16, 10, 21\).</div><div class="sol-step">Sorted: \(8,10,12,16,19,21,25 \implies 16\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(16\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: Evaluate: \(\dfrac{\sin 36^\circ}{\cos 54^\circ} + \tan^2 60^\circ - 2\cos 60^\circ\).</div><div class="sol-step">\(1 + 3 - 1 = 3\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(3\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [3M]: If \(4\tan\theta = 3\), find \(\sin\theta + \cos\theta\).</div><div class="sol-step">\(\frac{3}{5}+\frac{4}{5} = \frac{7}{5} = 1.4\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(1.4\)</div></div>
     <div class="tier-h">Section B — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [5M]: Prove: \(\log\frac{75}{16} - 2\log\frac{5}{9} + \log\frac{32}{243} = \log 2\).</div><div class="sol-step">Combine laws: \(\log\left(\frac{75}{16}\times\frac{81}{25}\times\frac{32}{243}\right) = \log 2\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: Proved</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [5M]: Solve: \(\dfrac{5}{x-1} + \dfrac{1}{y-2} = 2,\; \dfrac{6}{x-1} - \dfrac{3}{y-2} = 1\).</div><div class="sol-step">\(u=\frac{1}{3}, v=\frac{1}{3} \implies x=4,\; y=5\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(x=4,\; y=5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [5M]: Find grouped mean: 0–10(4), 10–20(6), 20–30(7), 30–40(3).</div><div class="sol-step">\(\frac{20+90+175+105}{20} = \frac{390}{20} = 19.5\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(19.5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [5M]: In \(\triangle PQR\) (\(\angle Q=90^\circ\)), \(PR = 10\text{ cm}, \angle P = 60^\circ\). Find \(PQ, QR\) and area.</div><div class="sol-step">\(PQ = 5\text{ cm}, QR = 5\sqrt{3}\text{ cm}\) <span class="mark-tag">[3M]</span></div><div class="sol-step">Area \(= \frac{25\sqrt{3}}{2}\text{ cm}^2\) <span class="mark-tag">[2M]</span></div><div class="ans-pill">Final Answer: \(5\text{ cm},\; 5\sqrt{3}\text{ cm},\; 12.5\sqrt{3}\text{ cm}^2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [5M]: Ritu rows \(20\text{ km}\) downstream in 2 hrs and \(4\text{ km}\) upstream in 2 hrs. Find still-water speed and current speed.</div><div class="sol-step">\(x+y=10, x-y=2 \implies x=6\text{ km/h}, y=4\text{ km/h}\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: Boat \(6\text{ km/h}\), Stream \(4\text{ km/h}\)</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

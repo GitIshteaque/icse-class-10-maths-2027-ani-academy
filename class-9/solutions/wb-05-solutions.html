@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Tier 1 — Direct / Foundation (5 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: In right \(\triangle ABC\) (\(\angle B = 90^\circ\)), \(AB = 3\text{ cm}, BC = 4\text{ cm}\). Find \(\sin C\) and \(\cos C\).<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="135" viewBox="0 0 220 135" style="background:#fff;border:1px solid #cbd5e1;border-radius:6px;"><polygon points="45,20 45,118 175,118" fill="rgba(59,130,246,0.06)" stroke="#1e3a8a" stroke-width="2"/><polyline points="45,104 59,104 59,118" fill="none" stroke="#dc2626" stroke-width="1.5"/><text x="36" y="18" font-size="12" font-weight="700">A</text><text x="32" y="124" font-size="12" font-weight="700">B</text><text x="180" y="124" font-size="12" font-weight="700">C</text><text x="20" y="72" font-size="11" font-weight="700" fill="#047857">3</text><text x="108" y="131" font-size="11" font-weight="700" fill="#047857">4</text><text x="116" y="64" font-size="11" font-weight="700" fill="#1e3a8a">5</text><text x="148" y="114" font-size="11" font-weight="700" fill="#dc2626">C</text></svg></div></div><div class="sol-step">\(AC = \sqrt{3^2+4^2} = 5\text{ cm}\).</div><div class="sol-step">\(\sin C = \frac{3}{5},\; \cos C = \frac{4}{5}\).</div><div class="ans-pill">Answer: \(\frac{3}{5},\; \frac{4}{5}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: If \(\sin\theta = \frac{5}{13}\), find \(\cos\theta\) and \(\tan\theta\) (\(\theta\) acute).</div><div class="sol-step">\(B = \sqrt{13^2-5^2} = 12\).</div><div class="sol-step">\(\cos\theta = \frac{12}{13},\; \tan\theta = \frac{5}{12}\).</div><div class="ans-pill">Answer: \(\frac{12}{13},\; \frac{5}{12}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [2M]: Evaluate \(\sin 30^\circ + \cos 60^\circ\).</div><div class="sol-step">\(= \frac{1}{2} + \frac{1}{2} = 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [2M]: Evaluate \(\tan^2 45^\circ + \sec^2 60^\circ\).</div><div class="sol-step">\(= 1^2 + 2^2 = 1 + 4 = 5\).</div><div class="ans-pill">Answer: \(5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [2M]: If \(\tan\theta = 1\), find \(\theta\) (\(0^\circ \le \theta \le 90^\circ\)).</div><div class="sol-step">\(\tan 45^\circ = 1 \implies \theta = 45^\circ\).</div><div class="ans-pill">Answer: \(45^\circ\)</div></div><div class="tier-h">Tier 2 — Standard ICSE Application (6 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: If \(5\cos\theta = 3\), find \(\dfrac{4\sin\theta - 3\cos\theta}{4\sin\theta + 3\cos\theta}\).</div><div class="sol-step">\(\cos\theta = \frac{3}{5} \implies \sin\theta = \frac{4}{5}\).</div><div class="sol-step">\(\dfrac{4(4/5) - 3(3/5)}{4(4/5) + 3(3/5)} = \dfrac{16-9}{16+9} = \dfrac{7}{25}\).</div><div class="ans-pill">Answer: \(\dfrac{7}{25}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [4M]: Evaluate: \(\dfrac{\sin 30^\circ + \tan 45^\circ - \csc 60^\circ}{\sec 30^\circ + \cos 60^\circ + \cot 45^\circ}\).</div><div class="sol-step">Num \(= \frac{1}{2} + 1 - \frac{2}{\sqrt{3}} = \frac{3\sqrt{3}-4}{2\sqrt{3}}\); Den \(= \frac{2}{\sqrt{3}} + \frac{1}{2} + 1 = \frac{3\sqrt{3}+4}{2\sqrt{3}}\).</div><div class="sol-step">Ratio \(= \dfrac{3\sqrt{3}-4}{3\sqrt{3}+4} = \dfrac{43 - 24\sqrt{3}}{11}\).</div><div class="ans-pill">Answer: \(\dfrac{43 - 24\sqrt{3}}{11}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [3M]: In \(\triangle PQR\) (\(\angle Q = 90^\circ\)), \(PQ = 6\text{ cm}, \angle R = 30^\circ\). Find \(QR\) and \(PR\).</div><div class="sol-step">\(\tan 30^\circ = \frac{6}{QR} \implies QR = 6\sqrt{3}\text{ cm}\).</div><div class="sol-step">\(\sin 30^\circ = \frac{6}{PR} \implies PR = 12\text{ cm}\).</div><div class="ans-pill">Answer: \(QR = 6\sqrt{3}\text{ cm},\; PR = 12\text{ cm}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: If \(\sin(A+B) = 1\) and \(\cos(A-B) = \frac{\sqrt{3}}{2}\), find acute angles \(A, B\).</div><div class="sol-step">\(A + B = 90^\circ\) and \(A - B = 30^\circ\).</div><div class="sol-step">Adding: \(2A = 120^\circ \implies A = 60^\circ,\; B = 30^\circ\).</div><div class="ans-pill">Answer: \(A = 60^\circ,\; B = 30^\circ\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [3M]: If \(4\tan\theta = 3\), evaluate \(\dfrac{4\sin\theta - \cos\theta}{4\sin\theta + \cos\theta}\).</div><div class="sol-step">Divide num & den by \(\cos\theta\): \(\dfrac{4\tan\theta - 1}{4\tan\theta + 1} = \dfrac{3-1}{3+1} = \dfrac{2}{4} = \dfrac{1}{2}\).</div><div class="ans-pill">Answer: \(\dfrac{1}{2}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [3M]: Solve for \(x\) (\(0^\circ < x < 90^\circ\)): \(2\sin 2x = \sqrt{3}\).</div><div class="sol-step">\(\sin 2x = \frac{\sqrt{3}}{2} = \sin 60^\circ \implies 2x = 60^\circ \implies x = 30^\circ\).</div><div class="ans-pill">Answer: \(x = 30^\circ\)</div></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (5 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [4M]: If \(\sec\theta = \frac{17}{8}\), verify that \(\dfrac{3 - 4\sin^2\theta}{4\cos^2\theta - 3} = \dfrac{3 - \tan^2\theta}{1 - 3\tan^2\theta}\).</div><div class="sol-step">\(\cos\theta = \frac{8}{17}, \sin\theta = \frac{15}{17}, \tan\theta = \frac{15}{8}\).</div><div class="sol-step">LHS \(= \dfrac{3 - 4(225/289)}{4(64/289) - 3} = \dfrac{-33}{-611} = \dfrac{33}{611}\). RHS \(= \dfrac{3 - 225/64}{1 - 675/64} = \dfrac{-33}{-611} = \dfrac{33}{611}\).</div><div class="ans-pill">Answer: Verified (\(\frac{33}{611}\))</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q13 [3M]: In \(\triangle ABC\), \(\angle B = 90^\circ, \angle C = 45^\circ\) and \(AC = 8\sqrt{2}\text{ cm}\). Find \(AB, BC\) and area.</div><div class="sol-step">\(AB = AC\sin 45^\circ = 8\sqrt{2} \cdot \frac{1}{\sqrt{2}} = 8\text{ cm}\), \(BC = 8\text{ cm}\).</div><div class="sol-step">Area \(= \frac{1}{2}(8)(8) = 32\text{ cm}^2\).</div><div class="ans-pill">Answer: \(8\text{ cm},\; 8\text{ cm},\; 32\text{ cm}^2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q14 [4M]: Evaluate: \(\dfrac{5\cos^2 60^\circ + 4\sec^2 30^\circ - \tan^2 45^\circ}{\sin^2 30^\circ + \cos^2 30^\circ}\).</div><div class="sol-step">Num \(= 5(\frac{1}{4}) + 4(\frac{4}{3}) - 1 = \frac{5}{4} + \frac{16}{3} - 1 = \frac{67}{12}\). Den \(= \frac{1}{4} + \frac{3}{4} = 1\).</div><div class="ans-pill">Answer: \(\dfrac{67}{12}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q15 [3M]: If \(\tan A = \frac{1}{\sqrt{3}}\) in right \(\triangle ABC\) (\(\angle C = 90^\circ\)), find \(\sin A\cos B + \cos A\sin B\).</div><div class="sol-step">\(A = 30^\circ \implies B = 60^\circ\).</div><div class="sol-step">\(\sin 30^\circ\cos 60^\circ + \cos 30^\circ\sin 60^\circ = \frac{1}{4} + \frac{3}{4} = 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q16 [4M]: Solve for \(\theta\): \(2\cos^2\theta + \sin\theta - 2 = 0\) (\(0^\circ \le \theta \le 90^\circ\)) using \(\cos^2\theta = 1 - \sin^2\theta\).</div><div class="sol-step">\(2(1-\sin^2\theta) + \sin\theta - 2 = 0 \implies \sin\theta(1 - 2\sin\theta) = 0\).</div><div class="sol-step">\(\sin\theta = 0 \implies \theta = 0^\circ\) or \(\sin\theta = \frac{1}{2} \implies \theta = 30^\circ\).</div><div class="ans-pill">Answer: \(0^\circ,\; 30^\circ\)</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

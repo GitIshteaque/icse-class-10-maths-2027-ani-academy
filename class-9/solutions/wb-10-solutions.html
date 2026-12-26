@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Tier 1 — Accuracy Check (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: Find the mean of first 7 prime numbers.</div><div class="sol-step">Primes: \(2, 3, 5, 7, 11, 13, 17\). Sum \(= 58\).</div><div class="sol-step">Mean \(= \frac{58}{7} = 8\frac{2}{7} \approx 8.29\).</div><div class="ans-pill">Answer: \(\frac{58}{7} \approx 8.29\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: Find the median of first 10 even natural numbers.</div><div class="sol-step">\(2, 4, 6, 8, 10, 12, 14, 16, 18, 20\) (\(n=10\)).</div><div class="sol-step">Median \(= \frac{10+12}{2} = 11\).</div><div class="ans-pill">Answer: \(11\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [2M]: If the mean of \(6, 8, 5, 7, x, 4\) is \(7\), find \(x\).</div><div class="sol-step">\(\frac{30 + x}{6} = 7 \implies x = 12\).</div><div class="ans-pill">Answer: \(x = 12\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [2M]: Find the range and class mark of \(15.5\text{–}25.5\).</div><div class="sol-step">Class mark \(= 20.5\), width \(= 10\).</div><div class="ans-pill">Answer: \(20.5,\; 10\)</div></div><div class="tier-h">Tier 2 — Standard ICSE Practice (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [3M]: Find mean of: <table class="data-tbl"><tr><th>Marks</th><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td></tr><tr><th>Students</th><td>4</td><td>7</td><td>9</td><td>6</td><td>4</td></tr></table></div><div class="sol-step">\(\sum fx = 60+140+225+180+140 = 745\), \(\sum f = 30\).</div><div class="sol-step">\(\bar{x} = \frac{745}{30} = 24.83\).</div><div class="ans-pill">Answer: \(24.83\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: Find median of: \(18, 22, 14, 29, 25, 16, 20, 31\).</div><div class="sol-step">Sorted: \(14, 16, 18, 20, 22, 25, 29, 31\) (\(n=8\)).</div><div class="sol-step">Median \(= \frac{20+22}{2} = 21\).</div><div class="ans-pill">Answer: \(21\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [3M]: Mean of 20 numbers is 18. If 3 is added to each of the first 10 numbers, find the new mean of all 20.</div><div class="sol-step">Old sum \(= 360\). Added \(= 30\). New sum \(= 390\).</div><div class="sol-step">New mean \(= \frac{390}{20} = 19.5\).</div><div class="ans-pill">Answer: \(19.5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [4M]: Find grouped mean: 0–20 (5), 20–40 (8), 40–60 (12), 60–80 (10), 80–100 (5).</div><div class="sol-step">\(x_i\): 10, 30, 50, 70, 90. \(\sum fx = 50+240+600+700+450 = 2040\), \(\sum f = 40\).</div><div class="sol-step">\(\bar{x} = \frac{2040}{40} = 51\).</div><div class="ans-pill">Answer: \(51\)</div></div><div class="tier-h">Tier 3 — Exam-Level Challenge (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: The median of \(11, 13, 15, 19, x+2, x+4, 30, 35, 39, 46\) (in ascending order) is \(25\). Find \(x\).</div><div class="sol-step">\(n=10 \implies \frac{(x+2)+(x+4)}{2} = 25 \implies x + 3 = 25 \implies x = 22\).</div><div class="ans-pill">Answer: \(x = 22\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [3M]: Mean of 50 observations is 36. Two observations 30 and 42 were deleted. Find the mean of the remaining 48.</div><div class="sol-step">Old sum \(= 1800\). New sum \(= 1800 - 72 = 1728\).</div><div class="sol-step">New mean \(= \frac{1728}{48} = 36\).</div><div class="ans-pill">Answer: \(36\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [4M]: Prepare a continuous frequency table & Histogram for: 1–5 (4), 6–10 (7), 11–15 (10), 16–20 (6), 21–25 (3).</div><div class="sol-step">Continuous classes: \(0.5\text{–}5.5,\; 5.5\text{–}10.5,\; 10.5\text{–}15.5,\; 15.5\text{–}20.5,\; 20.5\text{–}25.5\).</div><div class="sol-step">Plot bars of width 5 with heights 4, 7, 10, 6, 3.</div><div class="ans-pill">Answer: Continuous table + Histogram</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [3M]: If the mean of \(x_1, x_2, \dots, x_n\) is \(\bar{x}\), prove \(\sum_{i=1}^n (x_i - \bar{x}) = 0\).</div><div class="sol-step">\(\sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0\).</div><div class="ans-pill">Answer: Proved (\(0\))</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

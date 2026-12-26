@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Tier 1 (2 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: If \(\cos A = \frac{4}{5}\), find \(\tan A + \sec A\).</div><div class="sol-step">\(\sin A = \frac{3}{5} \implies \frac{3}{4} + \frac{5}{4} = 2\).</div><div class="ans-pill">Answer: \(2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: Evaluate \(\sin^2 45^\circ + \cos^2 45^\circ + \tan^2 60^\circ\).</div><div class="sol-step">\(\frac{1}{2} + \frac{1}{2} + 3 = 4\).</div><div class="ans-pill">Answer: \(4\)</div></div><div class="tier-h">Tier 2 (3 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: Evaluate \(\dfrac{\sin 18^\circ}{\cos 72^\circ} + \dfrac{\sqrt{3}\tan 10^\circ \tan 80^\circ}{\sec 60^\circ}\).</div><div class="sol-step">\(1 + \frac{\sqrt{3}(1)}{2} = 1 + \frac{\sqrt{3}}{2}\).</div><div class="ans-pill">Answer: \(1 + \frac{\sqrt{3}}{2}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: Solve: \(\sec(2\theta - 10^\circ) = \csc(\theta + 40^\circ)\).</div><div class="sol-step">\(2\theta - 10 + \theta + 40 = 90 \implies 3\theta = 60 \implies \theta = 20^\circ\).</div><div class="ans-pill">Answer: \(20^\circ\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [3M]: In right \(\triangle PQR\) (\(\angle Q=90^\circ\)), \(PR = 20\text{ cm}, \angle P = 30^\circ\). Find \(PQ, QR\).</div><div class="sol-step">\(QR = 20\sin 30^\circ = 10\text{ cm},\; PQ = 10\sqrt{3}\text{ cm}\).</div><div class="ans-pill">Answer: \(10\sqrt{3}\text{ cm},\; 10\text{ cm}\)</div></div><div class="tier-h">Tier 3 (3 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: If \(3\cot\theta = 4\), find \(\dfrac{5\sin\theta - 3\cos\theta}{5\sin\theta + 3\cos\theta}\).</div><div class="sol-step">\(\tan\theta = \frac{3}{4} \implies \frac{5(3/4)-3}{5(3/4)+3} = \frac{3/4}{27/4} = \frac{1}{9}\).</div><div class="ans-pill">Answer: \(\dfrac{1}{9}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [2M]: Evaluate: \(\cos 1^\circ \cos 2^\circ \cos 3^\circ \cdots \cos 90^\circ\).</div><div class="sol-step">Since \(\cos 90^\circ = 0\), entire product \(= 0\).</div><div class="ans-pill">Answer: \(0\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [4M]: In trapezium \(ABCD\) (\(AB \parallel DC\)), \(AD = BC = 8\text{ cm}, \angle A = \angle B = 60^\circ, DC = 10\text{ cm}\). Find height and \(AB\).</div><div class="sol-step">Height \(= 8\sin 60^\circ = 4\sqrt{3}\text{ cm}\).</div><div class="sol-step">Base projections \(= 8\cos 60^\circ = 4\text{ cm}\) each \(\implies AB = 4 + 10 + 4 = 18\text{ cm}\).</div><div class="ans-pill">Answer: \(4\sqrt{3}\text{ cm},\; 18\text{ cm}\)</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

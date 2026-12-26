@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -126,7 +130,7 @@ body {
       <li><b>Geometry:</b> Supplementary angles: \(x+y=180^\circ\); Cyclic quad opp. angles: sum \(= 180^\circ\); Rectangle: \(P=2(l+b)\).</li>
     </ul>
     </div>
-    <div class="tier-h">Tier 1 — Direct / Foundation (4 Qs)</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q1.</span> Two supplementary angles differ by \(36^\circ\). Find the angles.</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q2.</span> Perimeter of a rectangle is \(40\text{ cm}\). Its length is \(4\text{ cm}\) more than its breadth. Find dimensions.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q3.</span> In \(\triangle ABC\), \(\angle C = 3\angle B = 2(\angle A + \angle B)\). Find the three angles.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q4.</span> A man travels \(120\text{ km}\) in \(2\text{ hrs}\) partly by car and partly by bus. If car speed is \(x\) and bus speed is \(y\)... (or simpler: Places A and B are \(100\text{ km}\) apart. One car starts from A and another from B. Same direction: meet in 5 hrs; opposite: meet in 1 hr. Find speeds.)</div><div class="tier-h">Tier 2 — Standard ICSE Application (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q5.</span> Ritu can row downstream \(20\text{ km}\) in 2 hours, and upstream \(4\text{ km}\) in 2 hours. Find her speed in still water and speed of current.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q6.</span> A boat goes \(30\text{ km}\) upstream and \(44\text{ km}\) downstream in 10 hours. In 13 hours, it can go \(40\text{ km}\) upstream and \(55\text{ km}\) downstream. Find speed of stream and boat.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q7.</span> Area of a rectangle gets reduced by \(9\text{ sq. units}\) if length is reduced by 5 and breadth increased by 3. If length increases by 3 and breadth by 2, area increases by 67. Find dimensions.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q8.</span> Roohi travels \(300\text{ km}\) partly by train and partly by bus. She takes 4 hours if she travels \(60\text{ km}\) by train and rest by bus; 4 hrs 10 min if \(100\text{ km}\) by train and rest by bus. Find speeds.</div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q9.</span> 2 women and 5 men can finish an embroidery work in 4 days, while 3 women and 6 men finish it in 3 days. Find time taken by 1 woman alone and 1 man alone.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q10.</span> A train covered a certain distance at uniform speed. If it were \(10\text{ km/h}\) faster, it would take 2 hours less; if \(10\text{ km/h}\) slower, 3 hours more. Find distance.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q11.</span> In a cyclic quadrilateral \(ABCD\), \(\angle A = (2x+4)^\circ, \angle B = (y+3)^\circ, \angle C = (2y+10)^\circ, \angle D = (4x-5)^\circ\). Find all four angles.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q12.</span> Points A and B are \(90\text{ km}\) apart on a highway. A car starts from A and another from B at the same time. Same direction: meet in 9 hrs; opposite: meet in \(\frac{9}{7}\) hrs. Find speeds.</div>
+    <div class="tier-h">Tier 1 — Direct / Foundation (4 Qs)</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q1.</span> Two supplementary angles differ by \(36^\circ\). Find the angles.</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q2.</span> Perimeter of a rectangle is \(40\text{ cm}\). Its length is \(4\text{ cm}\) more than its breadth. Find dimensions.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q3.</span> In \(\triangle ABC\), \(\angle C = 3\angle B = 2(\angle A + \angle B)\). Find the three angles.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q4.</span> Places A and B are \(100\text{ km}\) apart on a highway. One car starts from A and another from B at the same time. If they travel in the same direction, they meet in 5 hours; if towards each other, they meet in 1 hour. Find their speeds.</div><div class="tier-h">Tier 2 — Standard ICSE Application (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q5.</span> Ritu can row downstream \(20\text{ km}\) in 2 hours, and upstream \(4\text{ km}\) in 2 hours. Find her speed in still water and speed of current.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q6.</span> A boat goes \(30\text{ km}\) upstream and \(44\text{ km}\) downstream in 10 hours. In 13 hours, it can go \(40\text{ km}\) upstream and \(55\text{ km}\) downstream. Find speed of stream and boat.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q7.</span> Area of a rectangle gets reduced by \(9\text{ sq. units}\) if length is reduced by 5 and breadth increased by 3. If length increases by 3 and breadth by 2, area increases by 67. Find dimensions.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q8.</span> Roohi travels \(300\text{ km}\) partly by train and partly by bus. She takes 4 hours if she travels \(60\text{ km}\) by train and rest by bus; 4 hrs 10 min if \(100\text{ km}\) by train and rest by bus. Find speeds.</div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q9.</span> 2 women and 5 men can finish an embroidery work in 4 days, while 3 women and 6 men finish it in 3 days. Find time taken by 1 woman alone and 1 man alone.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q10.</span> A train covered a certain distance at uniform speed. If it were \(10\text{ km/h}\) faster, it would take 2 hours less; if \(10\text{ km/h}\) slower, 3 hours more. Find distance.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q11.</span> In a cyclic quadrilateral \(ABCD\), \(\angle A = (2x+4)^\circ, \angle B = (y+3)^\circ, \angle C = (2y+10)^\circ, \angle D = (4x-5)^\circ\). Find all four angles.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q12.</span> Points A and B are \(90\text{ km}\) apart on a highway. A car starts from A and another from B at the same time. Same direction: meet in 9 hrs; opposite: meet in \(\frac{9}{7}\) hrs. Find speeds.</div>
     <div class="footer-box">
       <b>Student Submission &amp; Doubt-Flag Footer:</b><br>
       &#9744; Video Completed &nbsp;&nbsp; &#9744; All 12 Questions Attempted &nbsp;&nbsp;
@@ -134,6 +138,10 @@ body {
       <b>Top 3 Doubt Questions (Circle for Weekend Class):</b> &nbsp; Q_____, &nbsp; Q_____, &nbsp; Q_____
     </div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

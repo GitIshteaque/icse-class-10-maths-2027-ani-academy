@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Tier 1 — Direct / Foundation (5 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: Solve by elimination: \(x + y = 14,\; x - y = 4\).</div><div class="sol-step">Write the two equations one below the other:</div><div class="sol-step"><div class="elim-block">\[\begin{array}{r@{}r@{}l} x & {}+ y & {}= 14 \quad \text{...(1)} \\ +\quad x & {}- y & {}= 4 \quad \text{...(2)} \\ \hline 2x & & {}= 18 \end{array}\]</div></div><div class="sol-step">Adding (1) and (2) cancels \(+y\) and \(-y\): \(2x = 18 \implies x = 9\).</div><div class="sol-step">Substituting \(x = 9\) in equation (1): \(9 + y = 14 \implies y = 5\).</div><div class="ans-pill">Answer: \(x = 9,\; y = 5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: Solve by substitution: \(2x + y = 7,\; 4x - 3y + 1 = 0\).</div><div class="sol-step">From (1): \(y = 7 - 2x\).</div><div class="sol-step">Substitute in (2): \(4x - 3(7 - 2x) + 1 = 0 \implies 4x - 21 + 6x + 1 = 0\).</div><div class="sol-step">\(10x = 20 \implies x = 2\). Then \(y = 7 - 2(2) = 3\).</div><div class="ans-pill">Answer: \(x = 2,\; y = 3\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [2M]: Solve by elimination: \(3x + 2y = 12,\; 5x - 2y = 4\).</div><div class="sol-step">Coefficients of \(y\) are \(+2\) and \(-2\) (opposite signs), so add (1) and (2):</div><div class="sol-step"><div class="elim-block">\[\begin{array}{r@{}r@{}l} 3x & {}+ 2y & {}= 12 \quad \text{...(1)} \\ +\quad 5x & {}- 2y & {}= 4 \quad \text{...(2)} \\ \hline 8x & & {}= 16 \end{array}\]</div></div><div class="sol-step">\(x = \dfrac{16}{8} = 2\).</div><div class="sol-step">Substituting \(x = 2\) in (1): \(3(2) + 2y = 12 \implies 2y = 6 \implies y = 3\).</div><div class="ans-pill">Answer: \(x = 2,\; y = 3\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: Solve by elimination: \(4x + 3y = 18,\; 3x - 2y = 5\).</div><div class="sol-step">Multiply (1) by \(2\) and (2) by \(3\) to make \(y\)-coefficients equal (\(6y\) and \(-6y\)):</div><div class="sol-step"><div class="elim-block">\[\begin{array}{r@{}r@{}l} 8x & {}+ 6y & {}= 36 \quad \text{...(3)} \\ +\quad 9x & {}- 6y & {}= 15 \quad \text{...(4)} \\ \hline 17x & & {}= 51 \end{array}\]</div></div><div class="sol-step">\(x = \dfrac{51}{17} = 3\).</div><div class="sol-step">Substituting \(x = 3\) in (1): \(4(3) + 3y = 18 \implies 3y = 6 \implies y = 2\).</div><div class="ans-pill">Answer: \(x = 3,\; y = 2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [2M]: Find \(k\) if \(x = 2, y = 1\) satisfies \(3x + ky = 11\).</div><div class="sol-step">Substitute \(x=2, y=1\): \(3(2) + k(1) = 11 \implies 6 + k = 11 \implies k = 5\).</div><div class="ans-pill">Answer: \(k = 5\)</div></div><div class="tier-h">Tier 2 — Standard ICSE Application (6 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: Solve by cross-multiplication: \(2x + y = 5,\; 3x + 2y = 8\).</div><div class="sol-step">Rewrite: \(2x+y-5=0,\; 3x+2y-8=0\).</div><div class="sol-step">\(\dfrac{x}{-8 - (-10)} = \dfrac{y}{-15 - (-16)} = \dfrac{1}{4 - 3} \implies x = 2,\; y = 1\).</div><div class="ans-pill">Answer: \(x = 2,\; y = 1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [3M]: Solve: \(\dfrac{x}{2} + \dfrac{y}{3} = 4,\; \dfrac{x}{4} - \dfrac{y}{6} = \dfrac{1}{2}\).</div><div class="sol-step">Multiply (1) by 6: \(3x + 2y = 24\). Multiply (2) by 12: \(3x - 2y = 6\).</div><div class="sol-step">Adding: \(6x = 30 \implies x = 5,\; y = 4.5\).</div><div class="ans-pill">Answer: \(x = 5,\; y = 4.5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [3M]: Solve: \(0.4x + 0.3y = 1.7,\; 0.7x - 0.2y = 0.8\).</div><div class="sol-step">Multiply both by 10: \(4x + 3y = 17,\; 7x - 2y = 8\).</div><div class="sol-step">\(2(1)+3(2) \implies 29x = 58 \implies x = 2,\; y = 3\).</div><div class="ans-pill">Answer: \(x = 2,\; y = 3\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [4M]: Solve the symmetric system: \(49x + 51y = 499,\; 51x + 49y = 501\).</div><div class="sol-step">Adding: \(100(x+y) = 1000 \implies x + y = 10\).</div><div class="sol-step">Subtracting: \(2x - 2y = 2 \implies x - y = 1\).</div><div class="sol-step">Solving: \(x = 5.5,\; y = 4.5\).</div><div class="ans-pill">Answer: \(x = 5.5,\; y = 4.5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [4M]: Solve: \(\dfrac{2}{x} + \dfrac{3}{y} = 13,\; \dfrac{5}{x} - \dfrac{4}{y} = -2\).</div><div class="sol-step">Let \(\frac{1}{x} = u,\; \frac{1}{y} = v\): \(2u + 3v = 13,\; 5u - 4v = -2\).</div><div class="sol-step">Solving: \(u = 2, v = 3 \implies x = \frac{1}{2},\; y = \frac{1}{3}\).</div><div class="ans-pill">Answer: \(x = \frac{1}{2},\; y = \frac{1}{3}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [3M]: Solve: \(3x - \dfrac{4}{y} = 5,\; 4x + \dfrac{3}{y} = 15\).</div><div class="sol-step">Let \(\frac{1}{y} = v\): \(3x - 4v = 5,\; 4x + 3v = 15\).</div><div class="sol-step">\(3(1)+4(2) \implies 25x = 75 \implies x = 3,\; v = 1 \implies y = 1\).</div><div class="ans-pill">Answer: \(x = 3,\; y = 1\)</div></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (5 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [4M]: Solve: \(\dfrac{10}{x+y} + \dfrac{2}{x-y} = 4,\; \dfrac{15}{x+y} - \dfrac{5}{x-y} = -2\).</div><div class="sol-step">Let \(\frac{1}{x+y} = u,\; \frac{1}{x-y} = v\): \(10u + 2v = 4,\; 15u - 5v = -2\).</div><div class="sol-step">Solving: \(u = \frac{1}{5} \implies x+y = 5\); \(v = 1 \implies x-y = 1\).</div><div class="sol-step">Hence \(x = 3,\; y = 2\).</div><div class="ans-pill">Answer: \(x = 3,\; y = 2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q13 [4M]: Solve: \(\dfrac{x+y}{xy} = 2,\; \dfrac{x-y}{xy} = 6\).</div><div class="sol-step">Split fractions: \(\frac{1}{y} + \frac{1}{x} = 2,\; \frac{1}{y} - \frac{1}{x} = 6\).</div><div class="sol-step">Adding: \(\frac{2}{y} = 8 \implies y = \frac{1}{4}\); \(\frac{1}{x} = -2 \implies x = -\frac{1}{2}\).</div><div class="ans-pill">Answer: \(x = -\frac{1}{2},\; y = \frac{1}{4}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q14 [4M]: Solve for \(x, y\): \(ax + by = a - b,\; bx - ay = a + b\).</div><div class="sol-step">\(a(1) + b(2) \implies (a^2+b^2)x = a^2 - ab + ab + b^2 = a^2 + b^2 \implies x = 1\).</div><div class="sol-step">Put \(x=1\): \(a + by = a - b \implies y = -1\).</div><div class="ans-pill">Answer: \(x = 1,\; y = -1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q15 [3M]: If \(y = mx + c\) passes through \((1, 5)\) and \((3, 11)\), find \(m\) and \(c\).</div><div class="sol-step">\(m + c = 5\) and \(3m + c = 11\).</div><div class="sol-step">Subtracting: \(2m = 6 \implies m = 3,\; c = 2\).</div><div class="ans-pill">Answer: \(m = 3,\; c = 2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q16 [4M]: Solve: \(\dfrac{1}{2x} - \dfrac{1}{y} = -1,\; \dfrac{1}{x} + \dfrac{1}{2y} = 8\).</div><div class="sol-step">Let \(\frac{1}{x} = u, \frac{1}{y} = v\): \(\frac{u}{2} - v = -1,\; u + \frac{v}{2} = 8\).</div><div class="sol-step">\(u = 6,\; v = 4 \implies x = \frac{1}{6},\; y = \frac{1}{4}\).</div><div class="ans-pill">Answer: \(x = \frac{1}{6},\; y = \frac{1}{4}\)</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

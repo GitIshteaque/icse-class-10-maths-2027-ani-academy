@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Tier 1 (2 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: Sum of two numbers is 60 and their ratio is \(2:3\). Find the numbers.</div><div class="sol-step">\(2k+3k=60 \implies k=12 \implies 24, 36\).</div><div class="ans-pill">Answer: \(24,\; 36\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: 10 years ago, father was 4 times as old as son. Now he is twice as old. Find present ages.</div><div class="sol-step">\(x=2y,\; x-10=4(y-10) \implies 2y-10=4y-40 \implies y=15, x=30\).</div><div class="ans-pill">Answer: Father 30, Son 15</div></div><div class="tier-h">Tier 2 (3 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: A 2-digit number is 7 times the sum of its digits. When 27 is subtracted, digits reverse. Find number.</div><div class="sol-step">\(10x+y=7(x+y) \implies x=2y\); \(x-y=3 \implies y=3, x=6\).</div><div class="ans-pill">Answer: \(63\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [4M]: If numerator is multiplied by 2 and denominator increased by 2, fraction becomes \(\frac{6}{7}\). If denominator is multiplied by 2 and numerator increased by 2, it becomes \(\frac{1}{2}\). Find fraction.</div><div class="sol-step">\(\frac{2x}{y+2}=\frac{6}{7} \implies 7x-3y=6\); \(\frac{x+2}{2y}=\frac{1}{2} \implies y=x+2\).</div><div class="sol-step">\(7x-3(x+2)=6 \implies 4x=12 \implies x=3, y=5\).</div><div class="ans-pill">Answer: \(\dfrac{3}{5}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [3M]: 5 books and 7 pens cost ₹79; 7 books and 5 pens cost ₹77. Find cost of 1 book and 2 pens.</div><div class="sol-step">Add: \(12(x+y)=156 \implies x+y=13\). Sub: \(2(y-x)=2 \implies y-x=1 \implies x=6, y=7\).</div><div class="sol-step">1 book + 2 pens \(= 6 + 14 = ₹20\).</div><div class="ans-pill">Answer: ₹20</div></div><div class="tier-h">Tier 3 (3 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: A boat takes 2 hrs to go \(16\text{ km}\) downstream and 4 hrs to return upstream. Find boat & stream speeds.</div><div class="sol-step">\(x+y=8,\; x-y=4 \implies x=6\text{ km/h},\; y=2\text{ km/h}\).</div><div class="ans-pill">Answer: \(6\text{ km/h},\; 2\text{ km/h}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [4M]: Monthly incomes of A and B are in ratio \(9:7\), expenditures in ratio \(4:3\). Each saves ₹2,000/month. Find incomes.</div><div class="sol-step">\(9x-4y=2000,\; 7x-3y=2000 \implies x=2000\).</div><div class="sol-step">Incomes: ₹18,000 and ₹14,000.</div><div class="ans-pill">Answer: ₹18,000, ₹14,000</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [3M]: In \(\triangle ABC\), \(\angle A = x^\circ, \angle B = 3x^\circ, \angle C = y^\circ\). If \(3y - 5x = 30\), prove \(\triangle ABC\) is right-angled.</div><div class="sol-step">\(4x+y=180\) and \(3y-5x=30 \implies 3(180-4x)-5x=30 \implies 17x=510 \implies x=30^\circ\).</div><div class="sol-step">\(B = 3(30^\circ) = 90^\circ \implies\) right-angled.</div><div class="ans-pill">Answer: Proved (\(\angle B = 90^\circ\))</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

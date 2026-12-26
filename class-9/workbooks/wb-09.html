@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -125,7 +129,7 @@ body {
       <li><b>Common T1 Traps Fixed Here:</b> Domain check (\(N > 0\)), base-change/power cancellation, fractional reducible equations, and cross-multiplication signs.</li>
     </ul>
     </div>
-    <div class="tier-h">Tier 1 — Trap Check (4 Qs)</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q1.</span> Evaluate \(\log_{10} 0.0001 + \log_2 32\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q2.</span> Find \(x\): \(\log_5(3x - 2) = 2\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q3.</span> Solve: \(7x - 3y = 15,\; 2x + 3y = 12\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q4.</span> Simplify: \(3\log 2 + \log 5 - \log 4\).</div><div class="tier-h">Tier 2 — T1-Error Correction (6 Qs)</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q5.</span> Solve: \(\dfrac{4}{x} + 3y = 14,\; \dfrac{3}{x} - 4y = 23\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q6.</span> Given \(\log 2 = 0.3010, \log 3 = 0.4771\), find \(\log\sqrt{12}\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q7.</span> Solve: \(23x - 29y = 98,\; 29x - 23y = 110\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q8.</span> Solve for \(x\): \(\log_{10}(x+5) + \log_{10}(x-4) = 1\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q9.</span> Evaluate without tables: \(\dfrac{\log 64 - \log 8}{\log 4}\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q10.</span> Solve by cross-multiplication: \(5x - 2y = 11,\; 3x + 4y = 17\).</div><div class="tier-h">Tier 3 — Exam-Level Challenge (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q11.</span> If \(\log\left(\frac{a+b}{3}\right) = \frac{1}{2}(\log a + \log b)\), prove \(a^2 + b^2 = 7ab\).</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q12.</span> Solve: \(\dfrac{5}{x-1} + \dfrac{1}{y-2} = 2,\; \dfrac{6}{x-1} - \dfrac{3}{y-2} = 1\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q13.</span> If \(x = \log_2 3\) and \(y = \log_2 5\), express \(\log_2 75\) in terms of \(x, y\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q14.</span> Find \(a\) and \(b\) if \(x = 3, y = -2\) is the solution of \(ax + by = 1\) and \(bx - ay = 5\).</div>
+    <div class="tier-h">Tier 1 — Trap Check (4 Qs)</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q1.</span> Evaluate \(\log_{10} 0.0001 + \log_2 32\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q2.</span> Find \(x\): \(\log_5(3x - 2) = 2\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q3.</span> Solve: \(7x - 3y = 15,\; 2x + 3y = 12\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q4.</span> Simplify: \(3\log 2 + \log 5 - \log 4\).</div><div class="tier-h">Tier 2 — T1-Error Correction (6 Qs)</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q5.</span> Solve: \(\dfrac{4}{x} + 3y = 14,\; \dfrac{3}{x} - 4y = 23\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q6.</span> Given \(\log 2 = 0.3010, \log 3 = 0.4771\), find \(\log\sqrt{12}\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q7.</span> Solve the symmetric system: \(23x - 29y = 98,\; 29x - 23y = 110\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q8.</span> Solve for \(x\): \(\log_{10}(x+5) + \log_{10}(x-4) = 1\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q9.</span> Evaluate without tables: \(\dfrac{\log 64 - \log 8}{\log 4}\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q10.</span> Solve by cross-multiplication: \(5x - 2y = 11,\; 3x + 4y = 17\).</div><div class="tier-h">Tier 3 — Exam-Level Challenge (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q11.</span> If \(\log\left(\frac{a+b}{3}\right) = \frac{1}{2}(\log a + \log b)\), prove \(a^2 + b^2 = 7ab\).</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q12.</span> Solve: \(\dfrac{5}{x-1} + \dfrac{1}{y-2} = 2,\; \dfrac{6}{x-1} - \dfrac{3}{y-2} = 1\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q13.</span> If \(x = \log_2 3\) and \(y = \log_2 5\), express \(\log_2 75\) in terms of \(x, y\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q14.</span> Find \(a\) and \(b\) if \(x = 3, y = -2\) is the solution of \(ax + by = 1\) and \(bx - ay = 5\).</div>
     <div class="footer-box">
       <b>Student Submission &amp; Doubt-Flag Footer:</b><br>
       &#9744; Video Completed &nbsp;&nbsp; &#9744; All 14 Questions Attempted &nbsp;&nbsp;
@@ -133,6 +137,10 @@ body {
       <b>Top 3 Doubt Questions (Circle for Weekend Class):</b> &nbsp; Q_____, &nbsp; Q_____, &nbsp; Q_____
     </div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -127,7 +131,7 @@ body {
       <li><b>Continuous Class Conversion:</b> Subtract \(0.5\) from lower limit, add \(0.5\) to upper limit (e.g. \(10\text{–}19 \to 9.5\text{–}19.5\)).</li>
     </ul>
     </div>
-    <div class="tier-h">Tier 1 — Direct / Foundation (5 Qs)</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q1.</span> Find the mean of \(12, 18, 25, 15, 20\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q2.</span> Find the median of \(9, 3, 14, 7, 11, 5, 18\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q3.</span> Find the median of \(24, 16, 30, 12, 20, 28\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q4.</span> Find the class mark and class size of the interval \(25\text{–}35\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q5.</span> Convert discontinuous classes \(1\text{–}10,\; 11\text{–}20,\; 21\text{–}30\) into continuous form.</div><div class="tier-h">Tier 2 — Standard ICSE Application (6 Qs)</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q6.</span> The mean of \(6\) numbers is \(24\). If one number is excluded, the mean becomes \(22\). Find the excluded number.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q7.</span> If the mean of \(x, x+2, x+4, x+6, x+8\) is \(15\), find \(x\) and the mean of the first 3 observations.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q8.</span> Find the mean of the distribution: <table class="data-tbl"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><th>\(f\)</th><td>3</td><td>5</td><td>8</td><td>3</td><td>1</td></tr></table></div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q9.</span> Observations \(12, 15, x+1, x+3, 24, 30\) are in ascending order with median \(20\). Find \(x\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q10.</span> The mean of 10 observations was calculated as 40. Later it was found 52 was misread as 32. Find the correct mean.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q11.</span> Find the mean of grouped data: <table class="data-tbl"><tr><th>Class</th><td>0–10</td><td>10–20</td><td>20–30</td><td>30–40</td></tr><tr><th>\(f\)</th><td>4</td><td>6</td><td>7</td><td>3</td></tr></table></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q12.</span> If the mean of the following distribution is \(24\), find \(p\): <table class="data-tbl"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><th>\(f\)</th><td>3</td><td>\(p\)</td><td>5</td><td>2</td></tr></table></div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q13.</span> The mean weight of 25 students is \(48\text{ kg}\). The mean of the first 12 is \(45\text{ kg}\) and the last 12 is \(50\text{ kg}\). Find the \(13^{\text{th}}\) student\'s weight.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q14.</span> Draw a Histogram for: 10–20 (5), 20–30 (8), 30–40 (12), 40–50 (7), 50–60 (3). State the modal class.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q15.</span> The mean of \(n\) numbers is \(\bar{x}\). If each observation is multiplied by \(2\) and increased by \(5\), find the new mean in terms of \(\bar{x}\).</div>
+    <div class="tier-h">Tier 1 — Direct / Foundation (5 Qs)</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q1.</span> Find the mean of \(12, 18, 25, 15, 20\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q2.</span> Find the median of \(9, 3, 14, 7, 11, 5, 18\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q3.</span> Find the median of \(24, 16, 30, 12, 20, 28\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q4.</span> Find the class mark and class size of the interval \(25\text{–}35\).</div><div class="q-card"><span class="q-marks">[2M]</span><span class="q-num">Q5.</span> Convert discontinuous classes \(1\text{–}10,\; 11\text{–}20,\; 21\text{–}30\) into continuous form.</div><div class="tier-h">Tier 2 — Standard ICSE Application (6 Qs)</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q6.</span> The mean of \(6\) numbers is \(24\). If one number is excluded, the mean becomes \(22\). Find the excluded number.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q7.</span> If the mean of \(x, x+2, x+4, x+6, x+8\) is \(15\), find \(x\) and the mean of the first 3 observations.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q8.</span> Find the mean of the distribution: <table class="data-tbl"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><th>\(f\)</th><td>3</td><td>5</td><td>8</td><td>3</td><td>1</td></tr></table></div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q9.</span> Observations \(12, 15, x+1, x+3, 24, 30\) are in ascending order with median \(20\). Find \(x\).</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q10.</span> The mean of 10 observations was calculated as 40. Later it was found 52 was misread as 32. Find the correct mean.</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q11.</span> Find the mean of grouped data:<div style="overflow-x:auto;"><table class="data-tbl"><tr><th>Class</th><th>0–10</th><th>10–20</th><th>20–30</th><th>30–40</th></tr><tr><td>\(f\)</td><td>4</td><td>6</td><td>7</td><td>3</td></tr></table></div></div><div class="tier-h">Tier 3 — Exam-Level / Tricky (4 Qs)</div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q12.</span> If the mean of the following distribution is \(24\), find \(p\): <table class="data-tbl"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><th>\(f\)</th><td>3</td><td>\(p\)</td><td>5</td><td>2</td></tr></table></div><div class="q-card"><span class="q-marks">[4M]</span><span class="q-num">Q13.</span> The mean weight of 25 students is \(48\text{ kg}\). The mean of the first 12 is \(45\text{ kg}\) and the last 12 is \(50\text{ kg}\). Find the \(13^{\text{th}}\) student\'s weight.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q14.</span> Draw a Histogram for: 10–20 (5), 20–30 (8), 30–40 (12), 40–50 (7), 50–60 (3). State the modal class.</div><div class="q-card"><span class="q-marks">[3M]</span><span class="q-num">Q15.</span> The mean of \(n\) numbers is \(\bar{x}\). If each observation is multiplied by \(2\) and increased by \(5\), find the new mean in terms of \(\bar{x}\).</div>
     <div class="footer-box">
       <b>Student Submission &amp; Doubt-Flag Footer:</b><br>
       &#9744; Video Completed &nbsp;&nbsp; &#9744; All 15 Questions Attempted &nbsp;&nbsp;
@@ -135,6 +139,10 @@ body {
       <b>Top 3 Doubt Questions (Circle for Weekend Class):</b> &nbsp; Q_____, &nbsp; Q_____, &nbsp; Q_____
     </div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

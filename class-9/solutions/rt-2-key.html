@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -119,6 +123,10 @@ body {
     <div class="tier-h">Section A — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [3M]: If \(\sin A = \frac{3}{5}\), find \(\tan A + \sec A\).</div><div class="sol-step">\(\cos A = \frac{4}{5} \implies \frac{3}{4}+\frac{5}{4} = 2\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: Evaluate: \(\sin 25^\circ \cos 65^\circ + \cos 25^\circ \sin 65^\circ\).</div><div class="sol-step">\(\sin^2 25^\circ + \cos^2 25^\circ = 1\) <span class="mark-tag">[3M]</span></div><div class="ans-pill">Final Answer: \(1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [4M]: 5 years hence, father\'s age will be 3 times son\'s age. 5 years ago, he was 7 times as old. Find present ages.</div><div class="sol-step">\(x+5=3(y+5),\; x-5=7(y-5) \implies y=10, x=40\) <span class="mark-tag">[4M]</span></div><div class="ans-pill">Final Answer: Father 40, Son 10</div></div>
     <div class="tier-h">Section B — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [5M]: In rectangle \(PQRS\), \(PQ = 12\text{ cm}, \angle QPR = 30^\circ\). Find \(QR\) and diagonal \(PR\).</div><div class="sol-step">\(QR = 12\tan 30^\circ = 4\sqrt{3}\text{ cm}\) <span class="mark-tag">[2.5M]</span></div><div class="sol-step">\(PR = \frac{12}{\cos 30^\circ} = 8\sqrt{3}\text{ cm}\) <span class="mark-tag">[2.5M]</span></div><div class="ans-pill">Final Answer: \(4\sqrt{3}\text{ cm},\; 8\sqrt{3}\text{ cm}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [5M]: Fraction becomes \(\frac{4}{5}\) if 1 is added to both; becomes \(\frac{1}{2}\) if 5 is subtracted from both. Find fraction.</div><div class="sol-step">\(x=7,\; y=9\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(\dfrac{7}{9}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [5M]: If \(\sec(3\theta - 15^\circ) = \csc(2\theta + 5^\circ)\), find \(\theta\).</div><div class="sol-step">\(5\theta - 10 = 90 \implies \theta = 20^\circ\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(20^\circ\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [5M]: A and B are \(100\text{ km}\) apart. Same direction: meet in 5 hrs; opposite: meet in 1 hr. Find speeds.</div><div class="sol-step">\(x-y=20, x+y=100 \implies x=60\text{ km/h}, y=40\text{ km/h}\) <span class="mark-tag">[5M]</span></div><div class="ans-pill">Final Answer: \(60\text{ km/h},\; 40\text{ km/h}\)</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

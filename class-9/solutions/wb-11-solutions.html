@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -118,6 +122,10 @@ body {
     </div>
     <div class="tier-h">Tier 1 — Foundation Mix (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [2M]: Evaluate \(\cos^2 30^\circ + \sin^2 30^\circ + \tan 45^\circ\).</div><div class="sol-step">\(1 + 1 = 2\).</div><div class="ans-pill">Answer: \(2\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [2M]: Evaluate \(\dfrac{\tan 52^\circ}{\cot 38^\circ}\).</div><div class="sol-step">\(\cot 38^\circ = \tan 52^\circ \implies 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: Two numbers are in ratio \(5:6\). If 8 is subtracted from each, ratio becomes \(4:5\). Find numbers.</div><div class="sol-step">\(5k-8 : 6k-8 = 4:5 \implies 25k-40 = 24k-32 \implies k = 8\).</div><div class="ans-pill">Answer: \(40,\; 48\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: If \(\sin\theta = \frac{12}{13}\), find \(\sec\theta + \tan\theta\).</div><div class="sol-step">\(\cos\theta = \frac{5}{13} \implies \frac{13}{5} + \frac{12}{5} = \frac{25}{5} = 5\).</div><div class="ans-pill">Answer: \(5\)</div></div><div class="tier-h">Tier 2 — Standard ICSE Mix (6 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [3M]: In \(\triangle ABC\), \(\angle B = 90^\circ, \angle A = 30^\circ, AC = 16\text{ cm}\). Find \(AB, BC\).<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="135" viewBox="0 0 220 135" style="background:#fff;border:1px solid #cbd5e1;border-radius:6px;"><polygon points="45,20 45,118 175,118" fill="rgba(59,130,246,0.06)" stroke="#1e3a8a" stroke-width="2"/><polyline points="45,104 59,104 59,118" fill="none" stroke="#dc2626" stroke-width="1.5"/><text x="36" y="18" font-size="12" font-weight="700">A</text><text x="32" y="124" font-size="12" font-weight="700">B</text><text x="180" y="124" font-size="12" font-weight="700">C</text><text x="20" y="72" font-size="11" font-weight="700" fill="#047857">?</text><text x="108" y="131" font-size="11" font-weight="700" fill="#047857">?</text><text x="116" y="64" font-size="11" font-weight="700" fill="#1e3a8a">16</text></svg></div></div><div class="sol-step">\(BC = 16\sin 30^\circ = 8\text{ cm},\; AB = 16\cos 30^\circ = 8\sqrt{3}\text{ cm}\).</div><div class="ans-pill">Answer: \(8\sqrt{3}\text{ cm},\; 8\text{ cm}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [3M]: Sum of digits of a 2-digit number is 12. Number obtained by interchanging digits exceeds original by 18. Find number.</div><div class="sol-step">\(x+y=12,\; y-x=2 \implies y=7, x=5\).</div><div class="ans-pill">Answer: \(57\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [3M]: Evaluate: \(\dfrac{\sin 35^\circ \cos 55^\circ + \cos 35^\circ \sin 55^\circ}{\tan 10^\circ \tan 80^\circ}\).</div><div class="sol-step">Num \(= \sin^2 35^\circ + \cos^2 35^\circ = 1\); Den \(= \tan 10^\circ \cot 10^\circ = 1\).</div><div class="ans-pill">Answer: \(1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q8 [3M]: 5 years ago, A was thrice as old as B. 10 years later, A will be twice as old as B. Find present ages.</div><div class="sol-step">\(A-5=3(B-5),\; A+10=2(B+10) \implies B=20, A=50\).</div><div class="ans-pill">Answer: A: 50 yrs, B: 20 yrs</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q9 [3M]: If \(\tan(A+B) = \sqrt{3}\) and \(\tan(A-B) = \frac{1}{\sqrt{3}}\), find \(A, B\).</div><div class="sol-step">\(A+B=60^\circ,\; A-B=30^\circ \implies A=45^\circ, B=15^\circ\).</div><div class="ans-pill">Answer: \(45^\circ,\; 15^\circ\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q10 [3M]: Fraction becomes \(\frac{4}{5}\) if 1 is added to both; becomes \(\frac{1}{2}\) if 5 is subtracted from both. Find fraction.</div><div class="sol-step">\(5x-4y=-1,\; 2x-y=5 \implies y=2x-5 \implies 5x-4(2x-5)=-1 \implies 3x=21 \implies x=7, y=9\).</div><div class="ans-pill">Answer: \(\dfrac{7}{9}\)</div></div><div class="tier-h">Tier 3 — Exam-Level Mix (4 Qs) — Solutions</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q11 [4M]: Boat goes \(24\text{ km}\) upstream and \(28\text{ km}\) downstream in 6 hrs; \(30\text{ km}\) upstream and \(21\text{ km}\) downstream in 6.5 hrs. Find boat & stream speeds.</div><div class="sol-step">\(\frac{24}{u}+\frac{28}{v}=6,\; \frac{30}{u}+\frac{21}{v}=\frac{13}{2}\). Solving: \(u=6, v=14\).</div><div class="sol-step">Boat \(= \frac{14+6}{2}=10\text{ km/h}\), Stream \(= 4\text{ km/h}\).</div><div class="ans-pill">Answer: Boat \(10\text{ km/h}\), Stream \(4\text{ km/h}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q12 [3M]: In \(\triangle ABC\), \(AB = AC = 10\text{ cm}, \angle B = 60^\circ\). Find altitude \(AD\) and base \(BC\).</div><div class="sol-step">Equilateral triangle! \(BC = 10\text{ cm}\), \(AD = 10\sin 60^\circ = 5\sqrt{3}\text{ cm}\).</div><div class="ans-pill">Answer: \(5\sqrt{3}\text{ cm},\; 10\text{ cm}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q13 [2M]: Find \(\theta\): \(2\sin 3\theta = 1\) (\(0^\circ < \theta < 30^\circ\)).</div><div class="sol-step">\(\sin 3\theta = \frac{1}{2} = \sin 30^\circ \implies 3\theta = 30^\circ \implies \theta = 10^\circ\).</div><div class="ans-pill">Answer: \(10^\circ\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q14 [4M]: A man sold a chair and a table together for ₹1,520 making 25% profit on chair and 10% on table. If he made 10% on chair and 25% on table, he\'d get ₹1,535. Find CPs.</div><div class="sol-step">\(1.25x + 1.10y = 1520\); \(1.10x + 1.25y = 1535\).</div><div class="sol-step">Add: \(2.35(x+y)=3055 \implies x+y=1300\). Sub: \(0.15(y-x)=15 \implies y-x=100 \implies x=600, y=700\).</div><div class="ans-pill">Answer: Chair ₹600, Table ₹700</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>

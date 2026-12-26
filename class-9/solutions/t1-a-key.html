@@ -8,10 +8,10 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css');
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 14px 10px 48px;
+  margin: 0; padding: 0 10px 48px;
   background: #f2efe8; color: #1e293b;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 15.5px; line-height: 1.72;
+  font-size: 13.8px; line-height: 1.62;
   touch-action: pan-x pan-y pinch-zoom;
   overflow-x: clip;
 }
@@ -21,18 +21,22 @@ body {
   padding: 8px 12px; margin: 6px 0; overflow-x: auto;
 }
 .sheet {
-  max-width: 860px; margin: 0 auto;
+  max-width: 794px; margin: 10px auto 0;
   background-color: #fffdf6;
   background-image:
-    linear-gradient(90deg, transparent 34px, #fca5a5 34px, #fca5a5 35.5px, transparent 35.5px),
-    repeating-linear-gradient(transparent, transparent 27px, #e5e7eb 28px);
+    linear-gradient(90deg, transparent 32px, #fca5a5 32px, #fca5a5 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent, transparent 25px, #e5e7eb 26px);
   border: 1px solid #cbd5e1; border-radius: 8px;
-  padding: 20px 22px 24px 48px;
+  padding: 18px 20px 24px 44px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 .top-actions {
-  max-width: 860px; margin: 0 auto 12px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 25;
+  max-width: 794px; margin: 0 auto;
+  background: rgba(242, 239, 232, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 4px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
@@ -103,8 +107,8 @@ body {
 </head>
 <body>
   <div class="top-actions">
-    <a class="btn" href="../index.html">&larr; Back to Class 9 Portal</a>
-    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save as PDF</button>
+    <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+    <button class="btn btn-yellow" onclick="window.print()">&#128424; Print / Save A4 PDF</button>
   </div>
   <div class="sheet">
     
@@ -119,6 +123,10 @@ body {
     <div class="tier-h">Section A — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q1 [3M]: Evaluate: \(\log_2 32 + \log_5 1 - \log_3 9\).</div><div class="sol-step">\(5 + 0 - 2\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(= 3\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(3\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q2 [3M]: Solve: \(3x + 2y = 16,\; 5x - 2y = 0\).</div><div class="sol-step">Adding: \(8x = 16 \implies x = 2\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(y = 5\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(x = 2,\; y = 5\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q3 [3M]: Express as single log: \(2\log 5 + \log 4 - \log 10\).</div><div class="sol-step">\(\log(25 \times 4 \div 10)\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(= \log 10 = 1\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(1\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q4 [3M]: Solve for \(x\): \(\log_{10}(3x + 1) = 2\).</div><div class="sol-step">\(3x + 1 = 100\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(x = 33\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(x = 33\)</div></div>
     <div class="tier-h">Section B — Marking Scheme</div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q5 [4M]: Solve: \(\dfrac{4}{x} + \dfrac{3}{y} = 14,\; \dfrac{3}{x} - \dfrac{4}{y} = -2\).</div><div class="sol-step">Let \(u = \frac{1}{x}, v = \frac{1}{y}\): \(4u+3v=14,\; 3u-4v=-2\) <span class="mark-tag">[1M]</span></div><div class="sol-step">\(25u = 50 \implies u = 2, v = 2\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(x = \frac{1}{2},\; y = \frac{1}{2}\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(x = \frac{1}{2},\; y = \frac{1}{2}\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q6 [4M]: If \(\log 2 = 0.3010,\; \log 3 = 0.4771\), find \(\log 36\) and \(\log 1.5\).</div><div class="sol-step">\(\log 36 = 2\log 2 + 2\log 3 = 1.5562\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(\log 1.5 = \log 3 - \log 2 = 0.1761\) <span class="mark-tag">[2M]</span></div><div class="ans-pill">Final Answer: \(1.5562,\; 0.1761\)</div></div><div class="sol-card"><div style="font-weight:700;color:#065f46;margin-bottom:6px;">Q7 [5M]: Solve: \(\log_{10}(x + 3) + \log_{10}(x - 3) = \log_{10} 16\).</div><div class="sol-step">\((x+3)(x-3) = 16 \implies x^2 - 9 = 16\) <span class="mark-tag">[2M]</span></div><div class="sol-step">\(x^2 = 25 \implies x = \pm 5\) <span class="mark-tag">[2M]</span></div><div class="sol-step">Reject \(-5\) (domain \(x > 3\)) \(\implies x = 5\) <span class="mark-tag">[1M]</span></div><div class="ans-pill">Final Answer: \(x = 5\)</div></div>
     
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <a class="btn btn-dark" href="../index.html">&larr; Back to Class 9 Portal</a>
+      <span style="font-size:12px;color:#64748b;">A&amp;I Academy &bull; ICSE Class 9 Maths</span>
+    </div>
   </div>
 </body>
 </html>
